@@ -6,7 +6,7 @@ import { Linking, Platform, StyleSheet, Text, View } from 'react-native';
 import type { Metadata } from 'expo-router/server';
 
 import { AREA_BY_ID } from '@/data/areas';
-import { QUESTIONS, isFreeQuestion, questionById, questionsInArea } from '@/data/bank';
+import { QUESTIONS, chapterOf, isFreeQuestion, questionById, questionsInArea } from '@/data/bank';
 import type { Question } from '@/data/types';
 import { XpToast, buzz } from '@/game/Feedback';
 import { Robot } from '@/game/Robot';
@@ -104,6 +104,7 @@ function QuestionView({ question, reviewPick, flow }: { question: Question; revi
   const area = AREA_BY_ID[question.area];
   const siblings = questionsInArea(question.area);
   const position = siblings.findIndex((q) => q.id === question.id);
+  const place = chapterOf(question);
   const locked = !pro && !isFreeQuestion(question.id);
   const open = (q: Question) => pro || isFreeQuestion(q.id);
   const inQueue = flow === 'queue' ? queuePosition(queue, question.id) : null;
@@ -121,6 +122,8 @@ function QuestionView({ question, reviewPick, flow }: { question: Question; revi
   const reviewing = reviewPick !== null;
   const answered = picked !== null;
   const previous = progress.answers[question.id];
+  const nextPlace = next && flow === 'area' ? chapterOf(next) : undefined;
+  const startsNewChapter = !!nextPlace && !!place && nextPlace.chapter.id !== place.chapter.id;
 
   const choose = (index: 0 | 1 | 2 | 3) => {
     setPicked(index);
@@ -186,7 +189,9 @@ function QuestionView({ question, reviewPick, flow }: { question: Question; revi
   const title =
     inQueue && queue
       ? `${queue.title} · ${inQueue.index + 1} of ${inQueue.total}`
-      : `Question ${position + 1} of ${siblings.length}`;
+      : place
+        ? `Chapter ${place.chapter.number} · ${place.index + 1} of ${place.total}`
+        : `Question ${position + 1} of ${siblings.length}`;
   const blankInExam = reviewing && picked === -1;
   const sessionScore = inQueue && queue ? queueScore(queue, progress.answers) : null;
 
@@ -199,7 +204,9 @@ function QuestionView({ question, reviewPick, flow }: { question: Question; revi
       <Screen>
         <Row style={styles.topRow}>
           <Meta style={styles.flex}>
-            {area.name} · <Text style={styles.topic}>{question.topic}</Text> · {question.id}
+            {area.name}
+            {place ? ` · Chapter ${place.chapter.number}: ${place.chapter.title}` : ''} ·{' '}
+            <Text style={styles.topic}>{question.topic}</Text> · {question.id}
           </Meta>
           {reviewing && <Badge label="EXAM REVIEW" color={palette.warn} />}
           {!reviewing && previous && !answered && (
@@ -272,7 +279,16 @@ function QuestionView({ question, reviewPick, flow }: { question: Question; revi
         )}
 
         {answered && !reviewing && next && (
-          <Button title={flow === 'wrong' ? 'Next wrong one' : 'Next question'} onPress={goNext} />
+          <Button
+            title={
+              flow === 'wrong'
+                ? 'Next wrong one'
+                : startsNewChapter && nextPlace
+                  ? `Chapter ${place?.chapter.number} done · Next: ${nextPlace.chapter.title}`
+                  : 'Next question'
+            }
+            onPress={goNext}
+          />
         )}
         {Platform.OS === 'web' && !reviewing && (
           <Row style={styles.keys}>
@@ -307,7 +323,7 @@ function QuestionView({ question, reviewPick, flow }: { question: Question; revi
                 ? 'That was the last one you had wrong here.'
                 : 'That was the last open question in this area.'}
             </Meta>
-            <Button title="Back to areas" kind="secondary" onPress={() => router.dismissTo('/')} />
+            <Button title="Back to Learn" kind="secondary" onPress={() => router.dismissTo('/learn')} />
           </View>
         )}
         {reviewing && <Button title="Back to results" kind="secondary" onPress={() => router.back()} />}

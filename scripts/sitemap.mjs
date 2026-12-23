@@ -19,7 +19,8 @@ const pages = [];
   for (const name of readdirSync(dir)) {
     const full = join(dir, name);
     if (statSync(full).isDirectory()) {
-      if (name !== '_expo' && name !== 'assets') walk(full);
+      // Route groups such as (tabs) are exported as duplicate pages under their bracketed name; the real pages sit at the root.
+      if (name !== '_expo' && name !== 'assets' && !name.startsWith('(')) walk(full);
     } else if (name.endsWith('.html')) {
       const rel = relative(dist, full).split('\\').join('/');
       if (!skip.has(rel)) pages.push(rel);

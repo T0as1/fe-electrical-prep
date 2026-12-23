@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { AREA_BY_ID, type AreaId } from '@/data/areas';
-import { countsByArea, isFreeQuestion, questionById, questionsInArea } from '@/data/bank';
+import { chapterOf, countsByArea, isFreeQuestion, questionById, questionsInArea } from '@/data/bank';
 import {
   DAILY_SIZE,
   averagePace,
@@ -57,6 +57,8 @@ export function TodayCard({ progress, pro }: { progress: Progress; pro: boolean 
   const done = dailyDone(progress, daily, today);
   const due = dueReviews(progress, pro, today);
   const resume = continuePoint(progress, pro);
+  const resumeQuestion = resume ? questionById(resume.questionId) : undefined;
+  const resumeChapter = resumeQuestion ? chapterOf(resumeQuestion) : undefined;
   const weak = weakestAreas(progress);
   const pace = averagePace(progress);
 
@@ -98,7 +100,7 @@ export function TodayCard({ progress, pro }: { progress: Progress; pro: boolean 
       detail:
         due.length > 0
           ? 'Misses first, then the longest overdue. Each comes back later if you get it.'
-          : 'Answered questions come back after 1, 3, 7, 14 and 30 days.',
+          : 'Answered questions come back after 1, 3, 7, 14, 30 and 60 days.',
       onPress: due.length > 0 ? startReview : undefined,
       done: due.length === 0,
     },
@@ -110,7 +112,7 @@ export function TodayCard({ progress, pro }: { progress: Progress; pro: boolean 
           : 'Start practising'
         : 'All open questions answered',
       detail: resume
-        ? `${AREA_BY_ID[resume.areaId].name} · ${resume.done} of ${resume.open} done`
+        ? `${AREA_BY_ID[resume.areaId].name}${resumeChapter ? ` · Chapter ${resumeChapter.chapter.number}: ${resumeChapter.chapter.title}` : ''} · ${resume.done} of ${resume.open} done`
         : 'Pro opens the rest of the bank.',
       onPress: resume
         ? () => router.push({ pathname: '/question/[id]', params: { id: resume.questionId } })

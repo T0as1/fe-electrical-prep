@@ -15,6 +15,7 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const areas = JSON.parse(readFileSync(join(root, 'src/data/areas.json'), 'utf8'));
 const bank = JSON.parse(readFileSync(join(root, 'src/data/bank/questions.json'), 'utf8'));
+const chapters = JSON.parse(readFileSync(join(root, 'src/data/chapters.json'), 'utf8'));
 
 const areaById = new Map(areas.map((a) => [a.id, a]));
 const errors = [];
@@ -25,11 +26,41 @@ if (!Number.isInteger(bank.version) || bank.version < 1) {
 }
 if (!Array.isArray(bank.questions)) {
   errors.push('bank.questions must be an array');
-  report();
+  for (const [key, chapterId] of chapterOfTopic) {
+  if (!topicsUsed.has(key)) errors.push(`chapter ${key.split(':')[0]}/${chapterId}: topic "${key.split(':')[1]}" has no question`);
+}
+
+report();
 }
 
 const freeTotal = areas.reduce((n, a) => n + (a.free ?? 0), 0);
 if (freeTotal !== 30) errors.push(`free questions across areas must total 30, got ${freeTotal}`);
+
+// Chapters: every area has an ordered list, every topic sits in exactly one chapter.
+const chapterOfTopic = new Map();
+const sections = new Set(['foundations', 'circuits', 'power', 'computing']);
+for (const a of areas) {
+  if (!sections.has(a.section)) errors.push(`area ${a.id}: section must be one of ${[...sections].join(', ')}`);
+  const list = chapters[a.id];
+  if (!Array.isArray(list) || list.length === 0) {
+    errors.push(`area ${a.id}: no chapters in src/data/chapters.json`);
+    continue;
+  }
+  const ids = new Set();
+  for (const c of list) {
+    if (typeof c.id !== 'string' || !/^[a-z0-9-]+$/.test(c.id)) errors.push(`area ${a.id}: chapter id "${c.id}" must be a slug`);
+    if (ids.has(c.id)) errors.push(`area ${a.id}: chapter id "${c.id}" is used twice`);
+    ids.add(c.id);
+    if (typeof c.title !== 'string' || c.title.length < 3) errors.push(`area ${a.id}: chapter ${c.id} needs a title`);
+    if (!Array.isArray(c.topics) || c.topics.length === 0) errors.push(`area ${a.id}: chapter ${c.id} lists no topics`);
+    for (const t of c.topics ?? []) {
+      const key = `${a.id}:${t}`;
+      if (chapterOfTopic.has(key)) errors.push(`area ${a.id}: topic "${t}" is in two chapters`);
+      chapterOfTopic.set(key, c.id);
+    }
+  }
+}
+const topicsUsed = new Set();
 
 const seen = new Set();
 const textFields = ['topic', 'stem', 'explanation', 'handbook'];
@@ -44,6 +75,10 @@ for (const q of bank.questions) {
   }
 
   if (!areaById.has(q.area)) fail(q, `unknown area "${q.area}"`);
+  else if (typeof q.topic === 'string') {
+    if (!chapterOfTopic.has(`${q.area}:${q.topic}`)) fail(q, `topic "${q.topic}" is not in any chapter of ${q.area} (src/data/chapters.json)`);
+    topicsUsed.add(`${q.area}:${q.topic}`);
+  }
 
   for (const field of textFields) {
     if (typeof q[field] !== 'string' || q[field].trim().length === 0) {

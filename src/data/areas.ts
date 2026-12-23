@@ -10,7 +10,8 @@ import areasJson from './areas.json';
  * total), `month3` the size at the end of month 3 (600 in total): three and
  * six times the lower end of the official range, so the bank is weighted the
  * way the exam is. `free` is how many of the area's questions (the first ones
- * in bank order) are open without Pro; the free counts add up to 30.
+ * in study order, which is the start of chapter 1) are open without Pro; the
+ * free counts add up to 30. `section` groups the areas on the Learn screen.
  */
 export type AreaId =
   | 'math'
@@ -42,7 +43,21 @@ export type Area = {
   month3: number;
   /** Questions in this area that are free to practise. */
   free: number;
+  /** The part of the Learn screen the area is listed under. */
+  section: SectionId;
 };
+
+export type SectionId = 'foundations' | 'circuits' | 'power' | 'computing';
+
+export type Section = { id: SectionId; title: string; blurb: string };
+
+/** The 17 areas grouped the way the exam specification runs, for the Learn screen. */
+export const SECTIONS: readonly Section[] = [
+  { id: 'foundations', title: 'Foundations', blurb: 'Mathematics, statistics, ethics, economics and materials.' },
+  { id: 'circuits', title: 'Circuits and signals', blurb: 'Circuit analysis, linear systems, signal processing and electronics.' },
+  { id: 'power', title: 'Power, fields and control', blurb: 'Power systems, electromagnetics, control systems and communications.' },
+  { id: 'computing', title: 'Computing', blurb: 'Networks, digital systems, computer systems and software engineering.' },
+];
 
 export const AREAS: readonly Area[] = areasJson as Area[];
 

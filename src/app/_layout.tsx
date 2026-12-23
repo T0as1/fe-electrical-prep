@@ -1,14 +1,19 @@
-import { Link, Stack } from 'expo-router';
+import { Stack, type Href } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { Pressable, StyleSheet, Text } from 'react-native';
 
 import { displayFont, usePalette } from '@/theme';
+import { HeaderLink } from '@/ui/HeaderLink';
 
+/**
+ * The app is four tabs (Today, Learn, Exam, Volt) with the focused screens
+ * (an area, a question, a running exam, results, Pro, Settings) pushed on
+ * top of them, full-screen, so the tab bar never competes with a question.
+ */
 export default function RootLayout() {
   const palette = usePalette();
 
-  /** A page opened directly (a shared link on the web) has no history to go back through, so every inner screen carries a Home link. */
-  const inner = { headerRight: () => <HeaderLink href="/" label="Home" /> };
+  /** A page opened directly (a shared link on the web) has no history to go back through, so every inner screen carries a link out. */
+  const inner = (href: Href, label: string) => ({ headerRight: () => <HeaderLink href={href} label={label} /> });
 
   return (
     <>
@@ -23,37 +28,14 @@ export default function RootLayout() {
           headerBackButtonDisplayMode: 'minimal',
         }}
       >
-        <Stack.Screen
-          name="index"
-          options={{
-            title: 'FE Electrical Exam Prep',
-            headerRight: () => <HeaderLink href="/settings" label="Settings" />,
-          }}
-        />
-        <Stack.Screen name="area/[id]" options={{ title: 'Area', ...inner }} />
-        <Stack.Screen name="question/[id]" options={{ title: 'Question', ...inner }} />
-        <Stack.Screen name="exam/index" options={{ title: 'Mock exam', ...inner }} />
+        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen name="area/[id]" options={{ title: 'Area', ...inner('/learn', 'Learn') }} />
+        <Stack.Screen name="question/[id]" options={{ title: 'Question', ...inner('/learn', 'Learn') }} />
         <Stack.Screen name="exam/run" options={{ title: 'Exam', headerShown: false, gestureEnabled: false }} />
-        <Stack.Screen name="exam/result/[id]" options={{ title: 'Results', ...inner }} />
-        <Stack.Screen name="robot" options={{ title: 'Your robot', ...inner }} />
-        <Stack.Screen name="pro" options={{ title: 'Pro', ...inner }} />
-        <Stack.Screen name="settings" options={{ title: 'Settings', ...inner }} />
+        <Stack.Screen name="exam/result/[id]" options={{ title: 'Results', ...inner('/exam', 'Exams') }} />
+        <Stack.Screen name="pro" options={{ title: 'Pro', ...inner('/', 'Home') }} />
+        <Stack.Screen name="settings" options={{ title: 'Settings', ...inner('/', 'Home') }} />
       </Stack>
     </>
   );
 }
-
-function HeaderLink({ href, label }: { href: '/' | '/settings' | '/pro' | '/robot'; label: string }) {
-  const palette = usePalette();
-  return (
-    <Link href={href} asChild>
-      <Pressable accessibilityRole="link" hitSlop={8}>
-        <Text style={[styles.headerLink, { color: palette.accent }]}>{label}</Text>
-      </Pressable>
-    </Link>
-  );
-}
-
-const styles = StyleSheet.create({
-  headerLink: { fontSize: 16, fontWeight: '600', paddingHorizontal: 4 },
-});

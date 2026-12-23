@@ -53,6 +53,10 @@ In practice: A to D (or 1 to 4) answer, Enter, → or N moves on. In an exam: A 
 
 Stems, options and explanations use a light notation that `src/ui/RichText.tsx` renders as real sub- and superscripts: `V_DS`, `R_{eq}`, `x^2`, `e^(−t/τ)`. The same rule draws labels in the figures (`tools/bank/fig.py`), so a symbol reads the same in the text and in the diagram. Unicode sub- and superscripts (`10⁻⁶`, `I₁`) are fine too.
 
+## Chapters
+
+Every area is a short course. `src/data/chapters.json` lists its chapters in teaching order, each as a list of question topics (the `topic` field), and `src/data/bank.ts` orders the area by chapter, then by difficulty inside the chapter, then by the order the chapter lists its topics. Everything that walks an area follows that order: the area screen (numbered sections with progress), Next on the question screen (which announces the next chapter), the Continue row, and the free sample, which is the start of chapter 1 of every area. The validator refuses a question whose topic is not in a chapter of its area, so a new topic has to be placed before it can ship.
+
 ## Figures
 
 A question may carry `figure: {svg, width, height, alt}`. The SVGs are drawn in code by `tools/bank/fig.py` (resistors, sources, op amps, transistors, gates, flip-flops, block diagrams, axes and plots), rendered by `src/ui/Figure.tsx`, recoloured for dark mode, and open enlarged on a tap. The validator checks that every figure is well-formed and has alt text.
@@ -78,27 +82,31 @@ On the web, Pro is a license key sold through [Polar](https://polar.sh) (merchan
 ```
 app.json                     app name, package name, icons, splash
 src/app/                     screens (Expo Router: one file per screen)
-  _layout.tsx                navigation stack
+  _layout.tsx                the root stack: the tabs, with the focused screens pushed on top
   +html.tsx                  the HTML shell of the web pages
-  index.tsx                  home: Today card (Daily 10, review, continue), progress, mock exam, the 17 areas
-  area/[id].tsx              questions in one area (pre-rendered per area on the web)
+  (tabs)/_layout.tsx         the four tabs: Today, Learn, Exam, the robot
+  (tabs)/index.tsx           Today: Daily 10, review due, continue, the robot card
+  (tabs)/learn.tsx           Learn: the 17 areas in four sections, each a course of chapters
+  (tabs)/exam.tsx            pick an exam size; past exams
+  (tabs)/robot.tsx           the robot: level, upgrades, cosmetics, achievements
+  area/[id].tsx              one area: numbered chapters, each easy to hard (pre-rendered per area on the web)
   question/[id].tsx          one question: answer, explanation, next (pre-rendered per question)
-  exam/index.tsx             pick an exam size; past exams
   exam/run.tsx               the timed exam
   exam/result/[id].tsx       score, results by area, review every question
-  robot.tsx                  the robot: level, upgrades, cosmetics, achievements
   pro.tsx                    plans, license key
-  settings.tsx               about, reset, privacy, contact
+  settings.tsx               about, transfer code, reset, privacy, contact
 src/home/TodayCard.tsx       the Today card (Daily 10, review due, continue, pace, weak spots)
-src/data/areas.json          the 17 exam areas, official ranges, bank targets, free counts
+src/data/areas.json          the 17 exam areas, official ranges, bank targets, free counts, Learn sections
+src/data/chapters.json       every area's chapters in teaching order, as lists of question topics
+src/data/chapters.ts         chapter lookups; src/data/bank.ts orders each area by chapter, then easy to hard
 src/data/bank/questions.json the question bank
 src/data/types.ts            the question record, documented
-src/data/bank.ts             loads the bank (drafts in development and in the web beta)
+src/data/bank.ts             loads the bank (drafts in development and in the web beta) in study order
 src/exam/                    exam generator (exam proportions, timing) and the in-progress session
 src/game/                    XP, levels, streaks, mastery, achievements, cosmetics (rules.ts); the robot (Robot.tsx)
 src/pro/                     free/Pro entitlements, Polar license keys, config.json
 src/store/                   progress saved on the device (AsyncStorage; localStorage on the web): answers, review boxes, Daily 10, the session queue, transfer codes
-src/ui/                      shared components: Screen, Card, Button, Options, Figure, RichText, Chip, keyboard shortcuts
+src/ui/                      shared components: Screen, Card, Button, Options, Figure, RichText, Chip, tab icons, keyboard shortcuts
 src/theme.ts                 colours, spacing and the display font, light and dark
 public/                      copied as-is into the web build: privacy.html, robots.txt, fonts, favicons, og.png
 assets/images/               app icon, Android adaptive and themed icons, splash mark (generated)
