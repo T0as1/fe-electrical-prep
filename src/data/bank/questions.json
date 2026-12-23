@@ -884,6 +884,397 @@
       "handbook": "Circuit Analysis, AC power (average power with sinusoidal excitation)",
       "difficulty": 1,
       "status": "draft"
+    },
+    {
+      "id": "digital-002",
+      "area": "digital",
+      "topic": "number systems",
+      "stem": "The binary number 1011 0110 1100 written in hexadecimal is:",
+      "options": [
+        "0xB6C",
+        "0xD6C",
+        "0xB3C",
+        "0x5B6"
+      ],
+      "answer": 0,
+      "explanation": "Group the bits in fours from the right and convert each group: 1011 = B, 0110 = 6, 1100 = C, so the number is 0xB6C (2,924 in decimal). 0xD6C misreads the first group as 1101; 0x5B6 is what you get by shifting the grouping one bit.",
+      "handbook": "Digital Systems, number systems (binary and hexadecimal)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "digital-003",
+      "area": "digital",
+      "topic": "two's complement range",
+      "stem": "The range of integers that an 8-bit two's-complement word can represent is:",
+      "options": [
+        "−127 to +127",
+        "−128 to +127",
+        "−128 to +128",
+        "0 to 255"
+      ],
+      "answer": 1,
+      "explanation": "An n-bit two's-complement word covers −2ⁿ⁻¹ to 2ⁿ⁻¹ − 1, so 8 bits cover −128 (1000 0000) to +127 (0111 1111). The negative side has one more value because zero takes one of the non-negative patterns. 0 to 255 is the unsigned range of the same 8 bits; −127 to +127 is the sign-magnitude range, which wastes a pattern on negative zero.",
+      "handbook": "Digital Systems, number systems (two's complement)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "digital-004",
+      "area": "digital",
+      "topic": "binary-coded decimal",
+      "stem": "The decimal number 59 written in 8421 BCD is:",
+      "options": [
+        "0011 1011",
+        "0101 1001",
+        "0101 1010",
+        "1001 0101"
+      ],
+      "answer": 1,
+      "explanation": "BCD codes each decimal digit separately in four bits: 5 = 0101 and 9 = 1001, so 59 is 0101 1001. 0011 1011 is the plain binary value of 59, which is not BCD; 1001 0101 is the digits in the wrong order (95); 0101 1010 contains 1010, which is not a valid BCD digit.",
+      "handbook": "Digital Systems, number systems (BCD)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "digital-005",
+      "area": "digital",
+      "topic": "two's complement overflow",
+      "stem": "In 8-bit two's-complement arithmetic, 0x7F + 0x01 gives the bit pattern 0x80. The result:",
+      "options": [
+        "is +128, correct",
+        "is −128, an overflow has occurred",
+        "is −1, correct",
+        "is 0 with a carry out, correct"
+      ],
+      "answer": 1,
+      "explanation": "0x7F is +127, the largest positive 8-bit value. Adding 1 produces 1000 0000, which in two's complement is −128: two positive operands gave a negative sum, the signature of signed overflow. No carry out of the top bit occurs, so the carry flag does not catch it; the overflow flag (carry into the sign bit XOR carry out) does.",
+      "handbook": "Digital Systems, number systems (overflow detection)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "digital-006",
+      "area": "digital",
+      "topic": "Boolean simplification",
+      "stem": "The Boolean expression AB + AB′ simplifies to:",
+      "options": [
+        "A",
+        "B",
+        "A + B",
+        "AB"
+      ],
+      "answer": 0,
+      "explanation": "Factor out A: A(B + B′). Since B + B′ = 1, the expression is A. This is the combining theorem, and it is the whole basis of Karnaugh-map grouping: two minterms that differ in one variable merge and that variable drops out.",
+      "handbook": "Digital Systems, Boolean algebra (combining theorem)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "digital-007",
+      "area": "digital",
+      "topic": "De Morgan's theorem",
+      "stem": "By De Morgan's theorem, the complement of (A + B) equals:",
+      "options": [
+        "A′ + B′",
+        "A′B′",
+        "AB",
+        "A′ + B"
+      ],
+      "answer": 1,
+      "explanation": "De Morgan: the complement of a sum is the product of the complements, (A + B)′ = A′B′, and the complement of a product is the sum of the complements, (AB)′ = A′ + B′. In gate terms, a NOR gate is the same as an AND gate with inverted inputs. A′ + B′ is the complement of AB, not of A + B.",
+      "handbook": "Digital Systems, Boolean algebra (De Morgan's theorems)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "digital-008",
+      "area": "digital",
+      "topic": "Boolean simplification",
+      "stem": "The Boolean expression A + A′B simplifies to:",
+      "options": [
+        "A",
+        "B",
+        "A + B",
+        "A′B"
+      ],
+      "answer": 2,
+      "explanation": "Expand A as A(1 + B) = A + AB, then A + AB + A′B = A + B(A + A′) = A + B. Check with A = 1, B = 0: the expression is 1, which rules out B and A′B; with A = 0, B = 1 it is 1, which rules out A. The identity A + A′B = A + B is one of the most used in simplification.",
+      "handbook": "Digital Systems, Boolean algebra (absorption and simplification)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "digital-009",
+      "area": "digital",
+      "topic": "absorption",
+      "stem": "The Boolean expression A(A + B) simplifies to:",
+      "options": [
+        "A",
+        "B",
+        "AB",
+        "A + B"
+      ],
+      "answer": 0,
+      "explanation": "Distribute: AA + AB = A + AB = A(1 + B) = A. This is the absorption theorem: a term absorbs any product that contains it. The dual form, A + AB = A, is proved the same way.",
+      "handbook": "Digital Systems, Boolean algebra (absorption theorem)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "digital-010",
+      "area": "digital",
+      "topic": "exclusive OR",
+      "stem": "The output of a two-input XOR gate is 1 when:",
+      "options": [
+        "both inputs are 1",
+        "both inputs are 0",
+        "the inputs are different",
+        "at least one input is 1"
+      ],
+      "answer": 2,
+      "explanation": "XOR is 1 only when exactly one input is 1, that is, when the inputs differ: A ⊕ B = A′B + AB′. Both inputs 1 gives 0 (that is what separates XOR from OR), and both 0 gives 0. At least one input 1 describes OR. XOR is the sum bit of a half adder and the building block of parity circuits.",
+      "handbook": "Digital Systems, logic gates (XOR)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "digital-011",
+      "area": "digital",
+      "topic": "NAND as a universal gate",
+      "stem": "The minimum number of two-input NAND gates needed to build a two-input AND gate is:",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 1,
+      "explanation": "A NAND gate followed by an inverter is an AND gate, and an inverter is one NAND gate with its inputs tied together, so two NAND gates suffice: the first produces (AB)′ and the second inverts it to AB. An OR gate takes three NAND gates (invert each input, then NAND them), and an XOR takes four.",
+      "handbook": "Digital Systems, logic gates (universal gates)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "digital-012",
+      "area": "digital",
+      "topic": "Karnaugh maps",
+      "stem": "The function F(A, B, C) = Σm(0, 2, 4, 6) has the minimal sum-of-products form:",
+      "options": [
+        "C′",
+        "A′C′ + AC′",
+        "B′",
+        "A′B′ + AB′"
+      ],
+      "answer": 0,
+      "explanation": "Write the minterms in binary: m0 = 000, m2 = 010, m4 = 100, m6 = 110. A and B take every combination while C is always 0, so the four cells form one group of four on the K-map and F = C′. A′C′ + AC′ covers the same cells but is not minimal: it is two groups of two instead of one group of four.",
+      "handbook": "Digital Systems, logic minimization (Karnaugh maps)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "digital-013",
+      "area": "digital",
+      "topic": "Karnaugh maps",
+      "stem": "The function F(A, B, C, D) = Σm(0, 1, 2, 3, 8, 9, 10, 11) has the minimal sum-of-products form:",
+      "options": [
+        "A′B′ + AB′",
+        "B′",
+        "A′ + B′",
+        "C′D′ + CD"
+      ],
+      "answer": 1,
+      "explanation": "Minterms 0 to 3 are A = 0, B = 0 with C and D taking all four values; minterms 8 to 11 are A = 1, B = 0 with the same. In every one of the eight cells B = 0, and every other variable takes both values, so the group of eight gives F = B′. A′B′ + AB′ is the same function written as two groups of four, which the combining theorem reduces to B′.",
+      "handbook": "Digital Systems, logic minimization (Karnaugh maps, groups of eight)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "digital-014",
+      "area": "digital",
+      "topic": "minimal sum of products",
+      "stem": "The majority function F(A, B, C) = Σm(3, 5, 6, 7), which is 1 when at least two inputs are 1, has a minimal sum-of-products form with how many product terms?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 2,
+      "explanation": "On the K-map the four 1-cells (011, 101, 110, 111) form three overlapping pairs, each sharing the 111 cell: AB, AC and BC. No group of four is possible, and no pair can be dropped without uncovering a minterm, so the minimal SOP is AB + AC + BC with three terms. Four terms is the unsimplified canonical form; two terms cannot cover all four minterms.",
+      "handbook": "Digital Systems, logic minimization (prime implicants, majority function)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "digital-015",
+      "area": "digital",
+      "topic": "binary counters",
+      "stem": "A 4-bit binary ripple counter is clocked at 1 MHz. The frequency of the signal at the most significant bit output is most nearly:",
+      "options": [
+        "62.5 kHz",
+        "125 kHz",
+        "250 kHz",
+        "500 kHz"
+      ],
+      "answer": 0,
+      "explanation": "Each flip-flop in a ripple counter toggles at half the rate of the one before it, so the n-th stage divides the clock by 2ⁿ. The fourth stage (the MSB) runs at 1 MHz/16 = 62.5 kHz. 500 kHz is the first stage, 250 kHz the second and 125 kHz the third.",
+      "handbook": "Digital Systems, flip-flops and counters (frequency division)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "digital-016",
+      "area": "digital",
+      "topic": "JK flip-flop",
+      "stem": "A JK flip-flop has J = 1 and K = 1 held at its inputs. On each active clock edge the output Q:",
+      "options": [
+        "is set to 1",
+        "is reset to 0",
+        "toggles",
+        "is unchanged"
+      ],
+      "answer": 2,
+      "explanation": "The JK characteristic table: J = K = 0 holds, J = 1 and K = 0 sets, J = 0 and K = 1 resets, and J = K = 1 toggles (Q⁺ = Q′). The toggle case is what makes a JK flip-flop a one-stage counter; the equivalent with a T flip-flop is T = 1.",
+      "handbook": "Digital Systems, flip-flops (JK characteristic table)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "digital-017",
+      "area": "digital",
+      "topic": "D flip-flop",
+      "stem": "For a positive-edge-triggered D flip-flop, the output Q after a rising clock edge is equal to:",
+      "options": [
+        "the value of D at the moment of the rising edge",
+        "the value of D whenever the clock is high",
+        "the previous value of Q, inverted",
+        "the value of D at the next falling edge"
+      ],
+      "answer": 0,
+      "explanation": "An edge-triggered D flip-flop samples its D input only at the active (rising) clock edge and holds that value until the next active edge, provided D was stable for the setup time before the edge and the hold time after it. Following D whenever the clock is high describes a D latch, which is level-sensitive, not a flip-flop.",
+      "handbook": "Digital Systems, flip-flops (D flip-flop versus latch)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "digital-018",
+      "area": "digital",
+      "topic": "counter design",
+      "stem": "The minimum number of flip-flops needed to build a counter that cycles through 10 states (a decade counter) is:",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "10"
+      ],
+      "answer": 1,
+      "explanation": "A counter with n flip-flops has at most 2ⁿ states. 2³ = 8 is too few and 2⁴ = 16 is enough, so four flip-flops are needed, with six of the sixteen states unused. Ten flip-flops would be a ring counter, which also has ten states but uses one flip-flop per state.",
+      "handbook": "Digital Systems, counters (modulus and state count)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "digital-019",
+      "area": "digital",
+      "topic": "Johnson counter",
+      "stem": "A 4-bit Johnson (twisted-ring) counter cycles through how many states?",
+      "options": [
+        "4",
+        "8",
+        "15",
+        "16"
+      ],
+      "answer": 1,
+      "explanation": "A Johnson counter feeds the complement of the last stage back to the first, which gives 2n states for n flip-flops: 8 states for 4 bits (0000, 1000, 1100, 1110, 1111, 0111, 0011, 0001). A plain ring counter with 4 bits has only 4 states; a 4-bit binary counter has 16; 15 is the length of a 4-bit maximal LFSR sequence.",
+      "handbook": "Digital Systems, counters (ring and Johnson counters)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "digital-020",
+      "area": "digital",
+      "topic": "programmable logic devices",
+      "stem": "In a PAL (programmable array logic) device:",
+      "options": [
+        "the AND array is programmable and the OR array is fixed",
+        "the AND array is fixed and the OR array is programmable",
+        "both arrays are programmable",
+        "neither array is programmable; only the output flip-flops are"
+      ],
+      "answer": 0,
+      "explanation": "A PAL has a programmable AND array feeding a fixed OR array, so each output is a sum of a fixed number of product terms chosen by the user. A PROM is the reverse (fixed AND, as a full decoder, programmable OR), and a PLA has both arrays programmable, which is the most flexible and the slowest.",
+      "handbook": "Digital Systems, programmable logic devices (PAL, PLA, PROM)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "digital-021",
+      "area": "digital",
+      "topic": "Mealy and Moore machines",
+      "stem": "In a finite state machine, the outputs depend on both the current state and the current inputs. This machine is:",
+      "options": [
+        "a Moore machine",
+        "a Mealy machine",
+        "a ripple counter",
+        "a combinational circuit"
+      ],
+      "answer": 1,
+      "explanation": "A Mealy machine's outputs are functions of the state and the inputs, so an output can change as soon as an input changes, within a clock period. A Moore machine's outputs depend on the state alone and change only at clock edges. A Mealy design often needs fewer states for the same job; a Moore design gives glitch-free, synchronous outputs.",
+      "handbook": "Digital Systems, state machine design (Mealy versus Moore)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "digital-022",
+      "area": "digital",
+      "topic": "state assignment",
+      "stem": "A state machine has 6 states. The minimum number of flip-flops needed to encode them in binary is:",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "6"
+      ],
+      "answer": 1,
+      "explanation": "n flip-flops encode up to 2ⁿ states; 2² = 4 is too few and 2³ = 8 is enough, so three flip-flops, with two codes unused. A one-hot assignment would use six flip-flops, one per state, trading flip-flops for simpler next-state logic.",
+      "handbook": "Digital Systems, state machine design (state assignment)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "digital-023",
+      "area": "digital",
+      "topic": "maximum clock frequency",
+      "stem": "In a synchronous circuit, the flip-flop clock-to-Q delay is 2 ns, the longest combinational path between flip-flops is 5 ns, and the flip-flop setup time is 1 ns. Ignoring clock skew, the maximum clock frequency is most nearly:",
+      "options": [
+        "111 MHz",
+        "125 MHz",
+        "143 MHz",
+        "200 MHz"
+      ],
+      "answer": 1,
+      "explanation": "The data launched at one edge must arrive at the next flip-flop and settle a setup time before the next edge: T ≥ t_cq + t_logic + t_setup = 2 + 5 + 1 = 8 ns, so f_max = 1/8 ns = 125 MHz. Hold time does not enter this limit (it constrains the shortest path, not the clock period). The option 143 MHz forgets the setup time; 200 MHz counts the logic alone.",
+      "handbook": "Digital Systems, timing (setup time and maximum clock frequency)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "digital-024",
+      "area": "digital",
+      "topic": "static hazards",
+      "stem": "The function F = AB + A′C is built from two AND gates and an OR gate. With B = C = 1, a change in A can produce a brief 0 on the output. The standard fix is to:",
+      "options": [
+        "add the consensus term BC to the expression",
+        "replace the OR gate with a NOR gate",
+        "add a flip-flop on the A input",
+        "use a faster inverter for A′"
+      ],
+      "answer": 0,
+      "explanation": "This is a static-1 hazard: with B = C = 1 the output should stay 1 while A changes, but for the delay of the inverter neither AB nor A′C is 1, and the output glitches low. Adding the consensus term BC, which is 1 whenever B = C = 1 regardless of A, covers the transition; the function is unchanged (AB + A′C + BC = AB + A′C) and the hazard is gone. A faster inverter only shortens the glitch.",
+      "handbook": "Digital Systems, timing (static hazards and the consensus term)",
+      "difficulty": 2,
+      "status": "draft"
     }
   ]
 }
