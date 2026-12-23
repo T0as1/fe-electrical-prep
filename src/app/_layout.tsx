@@ -7,11 +7,8 @@ import { usePalette } from '@/theme';
 export default function RootLayout() {
   const palette = usePalette();
 
-  /** A page opened directly (a shared link on the web) has no history, so it gets a Home link instead of a back arrow. */
-  const inner = {
-    headerBackVisible: true,
-    headerLeft: ({ canGoBack }: { canGoBack?: boolean }) => (canGoBack ? null : <HeaderLink href="/" label="Home" />),
-  };
+  /** A page opened directly (a shared link on the web) has no history to go back through, so every inner screen carries a Home link. */
+  const inner = { headerRight: () => <HeaderLink href="/" label="Home" /> };
 
   return (
     <>

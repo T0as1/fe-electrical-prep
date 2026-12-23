@@ -4,6 +4,8 @@ Practice questions and mock exams for the FE Electrical and Computer exam, as an
 
 Not affiliated with or endorsed by NCEES. All questions are original.
 
+The code is public so that GitHub Pages can host the site, not because it is open source: no license is granted. The question bank, the explanations and the app are © 2026 Omar Ali Sayed, all rights reserved, and may not be copied or reused.
+
 The plan, pricing, timeline and rules live in the launch-plan doc; this file is only about running the code.
 
 **Live on the web:** https://t0as1.github.io/fe-electrical-prep/ (GitHub Actions rebuilds it on every push to `main` and publishes it to the `gh-pages` branch, which Pages serves; the beta shows draft questions, see `.github/workflows/web.yml`).

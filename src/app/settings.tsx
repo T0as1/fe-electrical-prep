@@ -1,4 +1,5 @@
 import Constants from 'expo-constants';
+import Head from 'expo-router/head';
 import type { Metadata } from 'expo-router/server';
 import { Alert, Linking, Platform, StyleSheet } from 'react-native';
 
@@ -42,6 +43,9 @@ export default function SettingsScreen() {
 
   return (
     <Screen>
+      <Head>
+        <title>{'Settings · FE Electrical Exam Prep'}</title>
+      </Head>
       <Card>
         <Heading>About</Heading>
         <Meta>

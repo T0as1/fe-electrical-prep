@@ -1,3 +1,4 @@
+import Head from 'expo-router/head';
 import type { Metadata } from 'expo-router/server';
 import { useState } from 'react';
 import { Linking, Platform, StyleSheet, Text, TextInput, View } from 'react-native';
@@ -57,6 +58,9 @@ export default function ProScreen() {
 
   return (
     <Screen>
+      <Head>
+        <title>{'Pro · FE Electrical Exam Prep'}</title>
+      </Head>
       <View style={styles.hero}>
         <Row>
           <Title>Pro</Title>

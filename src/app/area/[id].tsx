@@ -1,4 +1,5 @@
 import { Stack, router, useLocalSearchParams } from 'expo-router';
+import Head from 'expo-router/head';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import type { Metadata } from 'expo-router/server';
@@ -47,6 +48,9 @@ export default function AreaScreen() {
 
   return (
     <>
+      <Head>
+        <title>{`${area.name} practice questions · FE Electrical Exam Prep`}</title>
+      </Head>
       <Stack.Screen options={{ title: area.name }} />
       <Screen>
         <Card>

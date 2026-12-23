@@ -1,4 +1,5 @@
 import { Stack, router, useLocalSearchParams } from 'expo-router';
+import Head from 'expo-router/head';
 import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
@@ -99,6 +100,9 @@ function QuestionView({ question, reviewPick }: { question: Question; reviewPick
 
   return (
     <>
+      <Head>
+        <title>{`${area.name}: ${question.topic} · FE Electrical Exam Prep`}</title>
+      </Head>
       <Stack.Screen options={{ title }} />
       <Screen>
         <Row style={styles.topRow}>

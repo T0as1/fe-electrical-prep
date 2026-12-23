@@ -1,4 +1,5 @@
 import { router } from 'expo-router';
+import Head from 'expo-router/head';
 import type { Metadata } from 'expo-router/server';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
@@ -32,6 +33,9 @@ export default function ExamSetupScreen() {
 
   return (
     <Screen>
+      <Head>
+        <title>{'Timed mock exams · FE Electrical Exam Prep'}</title>
+      </Head>
       {session && (
         <Card style={{ borderColor: palette.accent }}>
           <Heading>An exam is in progress</Heading>
