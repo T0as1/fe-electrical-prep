@@ -3247,6 +3247,533 @@
       "handbook": "Computer Systems, architecture (bus bandwidth)",
       "difficulty": 1,
       "status": "draft"
+    },
+    {
+      "id": "math-003",
+      "area": "math",
+      "topic": "logarithms",
+      "stem": "The solution of 2ˣ = 20 is x equal to most nearly:",
+      "options": [
+        "1.3",
+        "3",
+        "4.32",
+        "10"
+      ],
+      "answer": 2,
+      "explanation": "Take logarithms of both sides: x ln 2 = ln 20, so x = ln 20/ln 2 = log₂ 20 = 4.32. Check: 2⁴ = 16 and 2⁵ = 32, so x lies between 4 and 5. The option 1.3 is log₁₀ 20 and 3 is ln 20, each without the change of base.",
+      "handbook": "Mathematics, algebra (logarithms, change of base)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math-004",
+      "area": "math",
+      "topic": "quadratic equations",
+      "stem": "The roots of x² − 5x + 6 = 0 are:",
+      "options": [
+        "2 and 3",
+        "−2 and −3",
+        "1 and 6",
+        "−1 and −6"
+      ],
+      "answer": 0,
+      "explanation": "Factor: x² − 5x + 6 = (x − 2)(x − 3), so x = 2 or x = 3. Check with the quadratic formula: x = [5 ± √(25 − 24)]/2 = (5 ± 1)/2. The roots sum to 5 (−b/a) and multiply to 6 (c/a); −2 and −3 would give x² + 5x + 6.",
+      "handbook": "Mathematics, algebra (quadratic equations)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math-005",
+      "area": "math",
+      "topic": "trigonometric identities",
+      "stem": "If sin θ = 0.6, the value of cos 2θ is most nearly:",
+      "options": [
+        "0.28",
+        "0.64",
+        "0.8",
+        "0.96"
+      ],
+      "answer": 0,
+      "explanation": "Use the double-angle identity cos 2θ = 1 − 2 sin²θ = 1 − 2(0.36) = 0.28. The same comes from cos²θ − sin²θ with cos θ = 0.8: 0.64 − 0.36 = 0.28. The option 0.8 is cos θ itself; 0.96 is sin 2θ = 2 sin θ cos θ.",
+      "handbook": "Mathematics, trigonometry (double-angle identities)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math-006",
+      "area": "math",
+      "topic": "law of cosines",
+      "stem": "Two sides of a triangle are 5 and 7, and the angle between them is 60°. The third side is most nearly:",
+      "options": [
+        "6.24",
+        "8.6",
+        "10.4",
+        "12"
+      ],
+      "answer": 0,
+      "explanation": "Law of cosines: c² = a² + b² − 2ab cos C = 25 + 49 − 2(5)(7)(0.5) = 39, so c = 6.24. The option 8.6 is the Pythagorean result, valid only for a 90° angle; 10.4 adds the cosine term instead of subtracting.",
+      "handbook": "Mathematics, trigonometry (law of cosines)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math-007",
+      "area": "math",
+      "topic": "exponential decay",
+      "stem": "A quantity decays as N(t) = N₀ e^(−kt) and falls to half its initial value in 10 hours. The decay constant k is most nearly:",
+      "options": [
+        "0.0347 per hour",
+        "0.05 per hour",
+        "0.0693 per hour",
+        "0.1 per hour"
+      ],
+      "answer": 2,
+      "explanation": "At the half-life, e^(−kT) = 1/2, so kT = ln 2 and k = ln 2/T = 0.693/10 = 0.0693 per hour. The option 0.1 per hour treats the half-life as a time constant (which would be 1/k = 14.4 h); 0.05 is simply 1/(2 × 10) with no logarithm; 0.0347 halves k.",
+      "handbook": "Mathematics, algebra (exponential functions, half-life)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math-008",
+      "area": "math",
+      "topic": "powers of complex numbers",
+      "stem": "The value of (1 + j)⁴ is:",
+      "options": [
+        "−4",
+        "4",
+        "4j",
+        "−4j"
+      ],
+      "answer": 0,
+      "explanation": "Write 1 + j in polar form: magnitude √2, angle 45°. By De Moivre's theorem, (√2 ∠45°)⁴ = (√2)⁴ ∠(4 × 45°) = 4 ∠180° = −4. Directly: (1 + j)² = 1 + 2j + j² = 2j, and (2j)² = 4j² = −4.",
+      "handbook": "Mathematics, complex numbers (De Moivre's theorem)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "math-009",
+      "area": "math",
+      "topic": "roots of complex numbers",
+      "stem": "A square root of j (that is, a number whose square is j) is:",
+      "options": [
+        "0.707 + j0.707",
+        "1 + j",
+        "−1",
+        "0.5 + j0.5"
+      ],
+      "answer": 0,
+      "explanation": "j = 1 ∠90°, so its square roots have magnitude √1 = 1 and angles 45° and 225°: 1 ∠45° = cos 45° + j sin 45° = 0.707 + j0.707 (and its negative). Check: (0.707 + j0.707)² = 0.5 + 2(0.5)j + 0.5j² = j. The option 1 + j squares to 2j.",
+      "handbook": "Mathematics, complex numbers (roots in polar form)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "math-010",
+      "area": "math",
+      "topic": "polar form",
+      "stem": "The complex number −3 + j4 in polar form is:",
+      "options": [
+        "5 ∠126.9°",
+        "5 ∠−53.1°",
+        "5 ∠53.1°",
+        "7 ∠126.9°"
+      ],
+      "answer": 0,
+      "explanation": "Magnitude √(3² + 4²) = 5. The angle is measured from the positive real axis; the point lies in the second quadrant, so the angle is 180° − atan(4/3) = 180° − 53.1° = 126.9°. A calculator's atan(4/−3) returns −53.1°, which is the fourth-quadrant angle of 3 − j4, not of −3 + j4; always check the quadrant.",
+      "handbook": "Mathematics, complex numbers (rectangular to polar)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math-011",
+      "area": "math",
+      "topic": "combinations",
+      "stem": "The number of ways to choose a committee of 3 people from a group of 10, where the order of selection does not matter, is:",
+      "options": [
+        "30",
+        "120",
+        "720",
+        "1,000"
+      ],
+      "answer": 1,
+      "explanation": "C(10, 3) = 10!/(3! 7!) = (10 × 9 × 8)/(3 × 2 × 1) = 120. The option 720 is the number of ordered selections, P(10, 3) = 10 × 9 × 8, which counts each committee 3! = 6 times; 1,000 is 10³, selection with replacement.",
+      "handbook": "Mathematics, discrete mathematics (combinations and permutations)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math-012",
+      "area": "math",
+      "topic": "geometric series",
+      "stem": "The sum of the infinite geometric series 1 + 1/2 + 1/4 + 1/8 + … is:",
+      "options": [
+        "1",
+        "1.5",
+        "2",
+        "4"
+      ],
+      "answer": 2,
+      "explanation": "For |r| < 1 the infinite geometric series sums to a/(1 − r) = 1/(1 − 1/2) = 2. The partial sums 1, 1.5, 1.75, 1.875, … approach 2 without reaching it. The option 1.5 is the sum of the first two terms only.",
+      "handbook": "Mathematics, discrete mathematics (series)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math-013",
+      "area": "math",
+      "topic": "set operations",
+      "stem": "In a class, 30 students take circuits, 20 take programming, and 5 take both. The number of students taking at least one of the two courses is:",
+      "options": [
+        "40",
+        "45",
+        "50",
+        "55"
+      ],
+      "answer": 1,
+      "explanation": "Inclusion-exclusion: |A ∪ B| = |A| + |B| − |A ∩ B| = 30 + 20 − 5 = 45. Adding the two counts alone (50) counts the 5 students in both courses twice. The option 55 adds the intersection instead of subtracting it.",
+      "handbook": "Mathematics, discrete mathematics (sets, inclusion-exclusion)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math-014",
+      "area": "math",
+      "topic": "distance in space",
+      "stem": "The distance between the points (1, 2, 3) and (4, 6, 3) is:",
+      "options": [
+        "5",
+        "7",
+        "√7",
+        "25"
+      ],
+      "answer": 0,
+      "explanation": "Distance = √[(4 − 1)² + (6 − 2)² + (3 − 3)²] = √(9 + 16 + 0) = √25 = 5. The z-coordinates are equal, so the points lie in a plane parallel to the xy-plane and the 3-4-5 triangle appears. The option 7 adds the coordinate differences; 25 is the squared distance.",
+      "handbook": "Mathematics, analytic geometry (distance formula)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math-015",
+      "area": "math",
+      "topic": "perpendicular lines",
+      "stem": "The slope of a line perpendicular to y = 2x + 1 is:",
+      "options": [
+        "−1/2",
+        "1/2",
+        "−2",
+        "2"
+      ],
+      "answer": 0,
+      "explanation": "Perpendicular lines have slopes whose product is −1, so the perpendicular slope is −1/2: the negative reciprocal of 2. A line with slope 2 would be parallel, and −2 is the negative but not the reciprocal.",
+      "handbook": "Mathematics, analytic geometry (slopes of perpendicular lines)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math-016",
+      "area": "math",
+      "topic": "circles",
+      "stem": "The circle x² + y² − 4x + 6y − 12 = 0 has center and radius:",
+      "options": [
+        "center (2, −3), radius 5",
+        "center (−2, 3), radius 5",
+        "center (2, −3), radius 12",
+        "center (4, −6), radius √12"
+      ],
+      "answer": 0,
+      "explanation": "Complete the squares: (x² − 4x + 4) + (y² + 6y + 9) = 12 + 4 + 9, so (x − 2)² + (y + 3)² = 25. The center is (2, −3) and the radius is √25 = 5. The sign of the center coordinates is the opposite of the signs in the squared binomials, which is the usual slip behind the option (−2, 3).",
+      "handbook": "Mathematics, analytic geometry (equation of a circle)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "math-017",
+      "area": "math",
+      "topic": "differentiation",
+      "stem": "The derivative of f(x) = x² sin x is:",
+      "options": [
+        "2x sin x + x² cos x",
+        "2x cos x",
+        "2x sin x − x² cos x",
+        "x² cos x"
+      ],
+      "answer": 0,
+      "explanation": "Apply the product rule, (uv)′ = u′v + uv′, with u = x² and v = sin x: u′ = 2x and v′ = cos x, so f′(x) = 2x sin x + x² cos x. The option 2x cos x differentiates each factor and multiplies, which is not a rule; the sign in the third option belongs to the derivative of cos x, not sin x.",
+      "handbook": "Mathematics, differential calculus (product rule)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math-018",
+      "area": "math",
+      "topic": "definite integrals",
+      "stem": "The value of the integral of sin x from 0 to π is:",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "π"
+      ],
+      "answer": 2,
+      "explanation": "∫₀^π sin x dx = [−cos x]₀^π = −cos π − (−cos 0) = 1 + 1 = 2. Geometrically it is the area under one positive arch of the sine curve. The integral from 0 to 2π would be 0, since the second arch is negative.",
+      "handbook": "Mathematics, integral calculus (definite integrals)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math-019",
+      "area": "math",
+      "topic": "integration by substitution",
+      "stem": "The indefinite integral of x e^(x²) with respect to x is:",
+      "options": [
+        "½ e^(x²) + C",
+        "e^(x²) + C",
+        "x² e^(x²)/2 + C",
+        "2x e^(x²) + C"
+      ],
+      "answer": 0,
+      "explanation": "Substitute u = x², du = 2x dx, so x dx = du/2 and the integral becomes ½ ∫ e^u du = ½ e^u + C = ½ e^(x²) + C. Check by differentiating: the chain rule brings down 2x, which cancels the ½. The option e^(x²) + C has derivative 2x e^(x²), twice the integrand.",
+      "handbook": "Mathematics, integral calculus (substitution)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "math-020",
+      "area": "math",
+      "topic": "limits",
+      "stem": "The limit of sin(3x)/x as x approaches 0 is:",
+      "options": [
+        "0",
+        "1",
+        "3",
+        "undefined"
+      ],
+      "answer": 2,
+      "explanation": "Write sin(3x)/x = 3 × sin(3x)/(3x). As x → 0, 3x → 0 and sin(3x)/(3x) → 1, so the limit is 3. L'Hôpital's rule gives the same: the ratio of derivatives is 3 cos(3x)/1 → 3. The form 0/0 is indeterminate, not undefined; the limit exists.",
+      "handbook": "Mathematics, calculus (limits, L'Hôpital's rule)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math-021",
+      "area": "math",
+      "topic": "partial derivatives",
+      "stem": "For f(x, y) = x²y + y³, the partial derivative ∂f/∂y is:",
+      "options": [
+        "x² + 3y²",
+        "2xy + 3y²",
+        "2xy",
+        "x² + y³"
+      ],
+      "answer": 0,
+      "explanation": "Differentiate with respect to y while treating x as a constant: ∂(x²y)/∂y = x² and ∂(y³)/∂y = 3y², so ∂f/∂y = x² + 3y². The option 2xy + 3y² mixes in ∂f/∂x = 2xy; the partial with respect to x alone is 2xy.",
+      "handbook": "Mathematics, differential calculus (partial derivatives)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math-022",
+      "area": "math",
+      "topic": "maxima and minima",
+      "stem": "The function f(x) = x³ − 3x has a local minimum at:",
+      "options": [
+        "x = −1, where f = 2",
+        "x = 1, where f = −2",
+        "x = 0, where f = 0",
+        "x = √3, where f = 0"
+      ],
+      "answer": 1,
+      "explanation": "f′(x) = 3x² − 3 = 0 gives x = ±1. The second derivative f″(x) = 6x is negative at x = −1 (a local maximum, f = 2) and positive at x = 1 (a local minimum, f = 1 − 3 = −2). x = 0 is an inflection point, where f″ changes sign, not an extremum.",
+      "handbook": "Mathematics, differential calculus (critical points, second-derivative test)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math-023",
+      "area": "math",
+      "topic": "area between curves",
+      "stem": "The area of the region enclosed between y = x and y = x² is:",
+      "options": [
+        "1/6",
+        "1/3",
+        "1/2",
+        "1"
+      ],
+      "answer": 0,
+      "explanation": "The curves meet at x = 0 and x = 1, and between them the line lies above the parabola. Area = ∫₀¹ (x − x²) dx = [x²/2 − x³/3]₀¹ = 1/2 − 1/3 = 1/6. The option 1/2 is the area under the line alone; 1/3 the area under the parabola.",
+      "handbook": "Mathematics, integral calculus (area between curves)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "math-024",
+      "area": "math",
+      "topic": "first-order linear ODE",
+      "stem": "The solution of dy/dt + 2y = 0 with y(0) = 3, evaluated at t = 1, is most nearly:",
+      "options": [
+        "0.406",
+        "1.1",
+        "1.5",
+        "1.82"
+      ],
+      "answer": 0,
+      "explanation": "The equation is separable: dy/y = −2 dt, so ln y = −2t + C and y = 3e^(−2t) with the initial condition. At t = 1, y = 3e⁻² = 0.406. The option 1.1 uses e⁻¹, as if the coefficient were 1; 1.5 halves the initial value instead of decaying it exponentially.",
+      "handbook": "Mathematics, ordinary differential equations (first-order, separable)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math-025",
+      "area": "math",
+      "topic": "second-order ODE, complex roots",
+      "stem": "The general solution of y″ + 4y = 0 is:",
+      "options": [
+        "y = A cos 2t + B sin 2t",
+        "y = A e^(2t) + B e^(−2t)",
+        "y = A + B e^(−4t)",
+        "y = (A + Bt) e^(−2t)"
+      ],
+      "answer": 0,
+      "explanation": "The characteristic equation r² + 4 = 0 has roots r = ±2j: purely imaginary, so the solution oscillates without decay at angular frequency 2. The option with e^(±2t) solves y″ − 4y = 0 (real roots ±2); the repeated-root form (A + Bt)e^(−2t) solves y″ + 4y′ + 4y = 0.",
+      "handbook": "Mathematics, ordinary differential equations (second-order, characteristic equation)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "math-026",
+      "area": "math",
+      "topic": "second-order ODE, real roots",
+      "stem": "The general solution of y″ + 5y′ + 6y = 0 is:",
+      "options": [
+        "y = A e^(−2t) + B e^(−3t)",
+        "y = A e^(2t) + B e^(3t)",
+        "y = A cos 2t + B sin 3t",
+        "y = (A + Bt) e^(−5t)"
+      ],
+      "answer": 0,
+      "explanation": "The characteristic equation r² + 5r + 6 = (r + 2)(r + 3) = 0 has distinct real roots r = −2 and r = −3, so y = A e^(−2t) + B e^(−3t): two decaying exponentials, an overdamped response. The option with positive exponents would grow; the repeated-root form needs a double root.",
+      "handbook": "Mathematics, ordinary differential equations (second-order, distinct real roots)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math-027",
+      "area": "math",
+      "topic": "particular solutions",
+      "stem": "For the equation dy/dt + y = 2, the steady-state (particular) solution is:",
+      "options": [
+        "y = 2",
+        "y = 2t",
+        "y = 2e^(−t)",
+        "y = 0"
+      ],
+      "answer": 0,
+      "explanation": "For a constant forcing term try a constant: y_p = c gives 0 + c = 2, so y_p = 2. The complete solution is y = 2 + A e^(−t): the homogeneous part decays with time constant 1 and the response settles at 2. The option 2e^(−t) is a homogeneous solution, which satisfies dy/dt + y = 0, not = 2.",
+      "handbook": "Mathematics, ordinary differential equations (particular solution, constant forcing)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math-028",
+      "area": "math",
+      "topic": "determinants",
+      "stem": "The determinant of the matrix [[2, 3], [1, 4]] (rows 2, 3 and 1, 4) is:",
+      "options": [
+        "5",
+        "8",
+        "11",
+        "−5"
+      ],
+      "answer": 0,
+      "explanation": "For a 2 × 2 matrix, det = ad − bc = (2)(4) − (3)(1) = 8 − 3 = 5. A nonzero determinant means the matrix is invertible and the system it represents has a unique solution. The option 11 adds the products; 8 is the main-diagonal product alone.",
+      "handbook": "Mathematics, linear algebra (determinants)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math-029",
+      "area": "math",
+      "topic": "eigenvalues",
+      "stem": "The eigenvalues of the matrix [[4, 1], [2, 3]] (rows 4, 1 and 2, 3) are:",
+      "options": [
+        "2 and 5",
+        "4 and 3",
+        "1 and 6",
+        "−2 and −5"
+      ],
+      "answer": 0,
+      "explanation": "Solve det(A − λI) = (4 − λ)(3 − λ) − 2 = λ² − 7λ + 10 = (λ − 2)(λ − 5) = 0, so λ = 2 and λ = 5. Check: the eigenvalues sum to the trace (7) and multiply to the determinant (10). The diagonal entries 4 and 3 are eigenvalues only for a triangular matrix.",
+      "handbook": "Mathematics, linear algebra (eigenvalues of a 2 × 2 matrix)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "math-030",
+      "area": "math",
+      "topic": "systems of linear equations",
+      "stem": "The solution of the system 2x + y = 5 and x − y = 1 is:",
+      "options": [
+        "x = 2, y = 1",
+        "x = 1, y = 3",
+        "x = 3, y = −1",
+        "x = 2, y = −1"
+      ],
+      "answer": 0,
+      "explanation": "Add the equations to eliminate y: 3x = 6, so x = 2; then y = x − 1 = 1. Check in the first equation: 4 + 1 = 5. By Cramer's rule the same follows from determinants: x = det([[5, 1], [1, −1]])/det([[2, 1], [1, −1]]) = (−6)/(−3) = 2.",
+      "handbook": "Mathematics, linear algebra (solving linear systems)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math-031",
+      "area": "math",
+      "topic": "dot product",
+      "stem": "The dot product of the vectors (1, 2, 3) and (4, −5, 6) is:",
+      "options": [
+        "−12",
+        "12",
+        "22",
+        "32"
+      ],
+      "answer": 1,
+      "explanation": "Multiply corresponding components and add: (1)(4) + (2)(−5) + (3)(6) = 4 − 10 + 18 = 12. A positive dot product means the angle between the vectors is less than 90°. The option 32 ignores the minus sign; 22 drops the middle term; −12 has the overall sign reversed.",
+      "handbook": "Mathematics, vector analysis (dot product)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math-032",
+      "area": "math",
+      "topic": "cross product",
+      "stem": "The cross product (2, 1, 0) × (1, 3, 0) is:",
+      "options": [
+        "(0, 0, 5)",
+        "(0, 0, −5)",
+        "(5, 0, 0)",
+        "(2, 3, 0)"
+      ],
+      "answer": 0,
+      "explanation": "Both vectors lie in the xy-plane, so their cross product points along z: the z-component is a_x b_y − a_y b_x = (2)(3) − (1)(1) = 5, giving (0, 0, 5). The sign follows the right-hand rule; reversing the order of the vectors gives (0, 0, −5). The magnitude 5 is also the area of the parallelogram the vectors span.",
+      "handbook": "Mathematics, vector analysis (cross product)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math-033",
+      "area": "math",
+      "topic": "gradient",
+      "stem": "The gradient of f(x, y) = x²y at the point (1, 2) is:",
+      "options": [
+        "(4, 1)",
+        "(2, 1)",
+        "(4, 2)",
+        "(1, 4)"
+      ],
+      "answer": 0,
+      "explanation": "∇f = (∂f/∂x, ∂f/∂y) = (2xy, x²). At (1, 2): (2 × 1 × 2, 1²) = (4, 1). The gradient points in the direction of steepest increase of f and is perpendicular to the level curve through the point. The option (4, 2) uses y for ∂f/∂y; (2, 1) forgets to multiply by y in the x-component.",
+      "handbook": "Mathematics, vector analysis (gradient)",
+      "difficulty": 1,
+      "status": "draft"
     }
   ]
 }
