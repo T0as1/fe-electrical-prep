@@ -1275,6 +1275,482 @@
       "handbook": "Digital Systems, timing (static hazards and the consensus term)",
       "difficulty": 2,
       "status": "draft"
+    },
+    {
+      "id": "linear-002",
+      "area": "linear",
+      "topic": "RC step response",
+      "stem": "A 10 V step is applied at t = 0 to a series circuit of R = 1 kΩ and C = 100 µF, with the capacitor initially uncharged. The capacitor voltage at t = 0.1 s is most nearly:",
+      "options": [
+        "3.68 V",
+        "5 V",
+        "6.32 V",
+        "8.65 V"
+      ],
+      "answer": 2,
+      "explanation": "τ = RC = 1,000 × 100 × 10⁻⁶ = 0.1 s, so t = 0.1 s is one time constant. v_C(t) = V(1 − e^(−t/τ)) = 10(1 − e⁻¹) = 6.32 V, the familiar 63.2% of the final value after one τ. The option 3.68 V is the voltage still across the resistor (the capacitor's 36.8% deficit); 5 V is a common guess for the halfway point, which is reached at t = 0.693τ.",
+      "handbook": "Linear Systems, transient response (first-order RC)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "linear-003",
+      "area": "linear",
+      "topic": "RL time constant",
+      "stem": "A 50 mH inductor in series with 25 Ω is switched onto a DC source. The time for the current to reach its final value for practical purposes (within 1%) is most nearly:",
+      "options": [
+        "2 ms",
+        "6 ms",
+        "10 ms",
+        "20 ms"
+      ],
+      "answer": 2,
+      "explanation": "The RL time constant is τ = L/R = 0.050/25 = 2 ms, and the current follows i(t) = I_final(1 − e^(−t/τ)), which is within 1% of final after about 5τ = 10 ms (e⁻⁵ = 0.0067). The option 2 ms is one τ, where the current is only at 63%; 6 ms is 3τ, about 95%.",
+      "handbook": "Linear Systems, transient response (first-order RL, time constant)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "linear-004",
+      "area": "linear",
+      "topic": "Laplace transforms",
+      "stem": "The Laplace transform of f(t) = e^(−3t) u(t) is:",
+      "options": [
+        "1/(s + 3)",
+        "1/(s − 3)",
+        "3/(s + 3)",
+        "1/(s² + 9)"
+      ],
+      "answer": 0,
+      "explanation": "From the transform table, L{e^(−at) u(t)} = 1/(s + a), so with a = 3 the transform is 1/(s + 3), with a pole at s = −3 that corresponds to a decay with time constant 1/3 s. 1/(s − 3) is the transform of the growing exponential e^(3t); 1/(s² + 9) belongs to (1/3) sin 3t.",
+      "handbook": "Linear Systems, Laplace transforms (transform pairs)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "linear-005",
+      "area": "linear",
+      "topic": "inverse Laplace transform",
+      "stem": "The inverse Laplace transform of F(s) = 5/[s(s + 5)] is:",
+      "options": [
+        "1 − e^(−5t)",
+        "5 − 5e^(−5t)",
+        "e^(−5t)",
+        "5t e^(−5t)"
+      ],
+      "answer": 0,
+      "explanation": "Partial fractions: 5/[s(s + 5)] = A/s + B/(s + 5) with A = 5/5 = 1 and B = 5/(−5) = −1, so F(s) = 1/s − 1/(s + 5) and f(t) = 1 − e^(−5t) for t ≥ 0. Check with the final value theorem: lim s→0 of sF(s) = 5/5 = 1, which matches f(∞) = 1. The option 5 − 5e^(−5t) forgets to divide by the pole.",
+      "handbook": "Linear Systems, Laplace transforms (partial fractions)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "linear-006",
+      "area": "linear",
+      "topic": "final value theorem",
+      "stem": "A system's output has the transform Y(s) = 10/[s(s + 2)]. The steady-state value of y(t) is most nearly:",
+      "options": [
+        "0",
+        "2",
+        "5",
+        "10"
+      ],
+      "answer": 2,
+      "explanation": "Final value theorem: y(∞) = lim s→0 of sY(s) = lim s→0 of 10/(s + 2) = 10/2 = 5. The theorem applies because the only pole of sY(s) is at s = −2, in the left half-plane. The option 10 is the numerator alone; 2 is the pole; 0 would be the answer for a decaying signal with no step.",
+      "handbook": "Linear Systems, Laplace transforms (final value theorem)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "linear-007",
+      "area": "linear",
+      "topic": "initial value theorem",
+      "stem": "A signal has the transform F(s) = (2s + 3)/(s² + 4s + 8). Its initial value f(0⁺) is most nearly:",
+      "options": [
+        "0",
+        "2",
+        "3",
+        "3/8"
+      ],
+      "answer": 1,
+      "explanation": "Initial value theorem: f(0⁺) = lim s→∞ of sF(s) = lim s→∞ of (2s² + 3s)/(s² + 4s + 8) = 2, the ratio of the leading coefficients. The option 3/8 is F(0), which is the area under f(t), not its starting value; 3 is the constant term in the numerator.",
+      "handbook": "Linear Systems, Laplace transforms (initial value theorem)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "linear-008",
+      "area": "linear",
+      "topic": "transfer functions",
+      "stem": "An RC low-pass filter has R = 2 kΩ and C = 0.5 µF. The pole of its transfer function V_out/V_in is at s equal to most nearly:",
+      "options": [
+        "−6,283 rad/s",
+        "−1,000 rad/s",
+        "−159.2 rad/s",
+        "−100 rad/s"
+      ],
+      "answer": 1,
+      "explanation": "H(s) = (1/sC)/(R + 1/sC) = 1/(RCs + 1), which has a single real pole at s = −1/(RC) = −1/(2,000 × 0.5 × 10⁻⁶) = −1,000 rad/s, on the negative real axis as every passive RC pole is. The option −159.2 is the cutoff frequency in hertz, not the pole's position in rad/s; −6,283 multiplies by 2π where none belongs.",
+      "handbook": "Linear Systems, transfer functions (poles of first-order systems)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "linear-009",
+      "area": "linear",
+      "topic": "frequency response",
+      "stem": "A system has transfer function H(s) = 10/(s + 10). The magnitude of its frequency response at ω = 10 rad/s is most nearly:",
+      "options": [
+        "0.1",
+        "0.5",
+        "0.707",
+        "1"
+      ],
+      "answer": 2,
+      "explanation": "Substitute s = jω: H(j10) = 10/(j10 + 10). Its magnitude is 10/√(10² + 10²) = 10/14.14 = 0.707, which is −3 dB: ω = 10 rad/s is the corner frequency of this first-order system, where the output lags by 45°. The option 0.5 confuses the magnitude with the power ratio (0.707² = 0.5); 1 is the DC gain.",
+      "handbook": "Linear Systems, frequency response (corner frequency, −3 dB point)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "linear-010",
+      "area": "linear",
+      "topic": "second-order systems",
+      "stem": "A system has the characteristic equation s² + 6s + 25 = 0. Its natural frequency ω_n and damping ratio ζ are most nearly:",
+      "options": [
+        "ω_n = 5 rad/s, ζ = 0.6",
+        "ω_n = 25 rad/s, ζ = 6",
+        "ω_n = 5 rad/s, ζ = 1.2",
+        "ω_n = 6 rad/s, ζ = 0.24"
+      ],
+      "answer": 0,
+      "explanation": "Match s² + 2ζω_n s + ω_n² = 0: ω_n² = 25 gives ω_n = 5 rad/s, and 2ζω_n = 6 gives ζ = 6/(2 × 5) = 0.6. The system is underdamped (ζ < 1), with poles at −3 ± j4. The option with ζ = 1.2 forgets the factor 2; the one with ω_n = 25 takes ω_n² for ω_n.",
+      "handbook": "Linear Systems, transient response (second-order parameters)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "linear-011",
+      "area": "linear",
+      "topic": "parallel resonance",
+      "stem": "A parallel RLC circuit has R = 10 kΩ, L = 10 mH and C = 1 µF. Its quality factor at resonance is most nearly:",
+      "options": [
+        "0.01",
+        "10",
+        "100",
+        "1,000"
+      ],
+      "answer": 2,
+      "explanation": "ω₀ = 1/√(LC) = 1/√(10 × 10⁻³ × 10⁻⁶) = 10,000 rad/s. For a parallel circuit Q = R/(ω₀L) = 10,000/(10,000 × 0.01) = 100, and equally Q = ω₀RC. The option 0.01 is the series-circuit formula ω₀L/R, which is the reciprocal; a high resistance in parallel means low loss and high Q, the opposite of the series case.",
+      "handbook": "Linear Systems, resonance (parallel RLC, quality factor)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "linear-012",
+      "area": "linear",
+      "topic": "Bode plots",
+      "stem": "On a Bode magnitude plot, a transfer function with a single real pole and no zeros has a high-frequency slope of:",
+      "options": [
+        "−6 dB per decade",
+        "−20 dB per decade",
+        "−40 dB per decade",
+        "−20 dB per octave"
+      ],
+      "answer": 1,
+      "explanation": "Each pole contributes −20 dB per decade (equivalently −6 dB per octave) above its corner frequency; each zero contributes +20 dB per decade. One pole therefore gives −20 dB/decade, two poles −40 dB/decade. −20 dB per octave would be a slope of about −66 dB per decade, which takes more than three poles.",
+      "handbook": "Linear Systems, frequency response (Bode plot asymptotes)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "linear-013",
+      "area": "linear",
+      "topic": "damping of a series RLC circuit",
+      "stem": "A series RLC circuit has L = 1 mH and C = 1 µF. The resistance that makes the circuit critically damped is most nearly:",
+      "options": [
+        "31.6 Ω",
+        "63.2 Ω",
+        "126 Ω",
+        "1,000 Ω"
+      ],
+      "answer": 1,
+      "explanation": "For a series RLC circuit the damping ratio is ζ = (R/2)√(C/L); critical damping is ζ = 1, so R = 2√(L/C) = 2√(10⁻³/10⁻⁶) = 2 × 31.6 = 63.2 Ω. Below this the response rings (underdamped); above it the response is sluggish (overdamped). The option 31.6 Ω forgets the factor 2 and gives ζ = 0.5.",
+      "handbook": "Linear Systems, transient response (critical damping in series RLC)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "linear-014",
+      "area": "linear",
+      "topic": "step response overshoot",
+      "stem": "A second-order underdamped system has a damping ratio of 0.5. Its percent overshoot to a step input is most nearly:",
+      "options": [
+        "16.3%",
+        "20.8%",
+        "25%",
+        "50%"
+      ],
+      "answer": 0,
+      "explanation": "Percent overshoot depends on ζ alone: M_p = 100 e^(−πζ/√(1 − ζ²)) = 100 e^(−π × 0.5/0.866) = 100 e^(−1.814) = 16.3%. The option 20.8% leaves out the √(1 − ζ²) in the exponent; 50% would need ζ ≈ 0.22.",
+      "handbook": "Linear Systems, transient response (overshoot of second-order systems)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "linear-015",
+      "area": "linear",
+      "topic": "settling time",
+      "stem": "A second-order system has ω_n = 5 rad/s and ζ = 0.6. Its 2% settling time is most nearly:",
+      "options": [
+        "0.333 s",
+        "0.8 s",
+        "1 s",
+        "1.33 s"
+      ],
+      "answer": 3,
+      "explanation": "The envelope of the response decays as e^(−ζω_n t). The 2% settling time is t_s ≈ 4/(ζω_n) = 4/(0.6 × 5) = 1.33 s. The option 1 s is the 5% settling time (3/ζω_n); 0.333 s is one time constant of the envelope.",
+      "handbook": "Linear Systems, transient response (settling time)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "signal-002",
+      "area": "signal",
+      "topic": "Nyquist rate",
+      "stem": "A signal contains frequencies up to 4 kHz. The minimum sampling rate that allows it to be reconstructed exactly is most nearly:",
+      "options": [
+        "2 kHz",
+        "4 kHz",
+        "8 kHz",
+        "16 kHz"
+      ],
+      "answer": 2,
+      "explanation": "The sampling theorem requires f_s > 2 f_max, so the Nyquist rate for a 4 kHz bandwidth is 8 kHz. In practice a margin is added for the anti-aliasing filter's transition band, which is why telephone speech limited to about 3.4 kHz is sampled at 8 kHz. The option 4 kHz is the signal's own bandwidth; sampling at it folds the top of the band onto DC.",
+      "handbook": "Signal Processing, sampling (Nyquist rate)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "signal-003",
+      "area": "signal",
+      "topic": "aliasing",
+      "stem": "A 30 kHz tone reaches an analog-to-digital converter sampling at 44.1 kHz with no anti-aliasing filter. In the sampled signal the tone appears at most nearly:",
+      "options": [
+        "7.95 kHz",
+        "14.1 kHz",
+        "22.1 kHz",
+        "30 kHz"
+      ],
+      "answer": 1,
+      "explanation": "30 kHz is above the Nyquist frequency of 22.05 kHz, so it aliases to |f − f_s| = |30 − 44.1| = 14.1 kHz, well inside the audio band. The option 22.1 kHz is the Nyquist frequency itself; 7.95 kHz measures the tone from the Nyquist frequency instead of folding about it.",
+      "handbook": "Signal Processing, sampling (aliasing)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "signal-004",
+      "area": "signal",
+      "topic": "Z-transform pairs",
+      "stem": "The Z-transform of the unit step sequence u[n] is:",
+      "options": [
+        "z/(z − 1), for |z| > 1",
+        "1/(z − 1), for |z| < 1",
+        "z/(z + 1), for |z| > 1",
+        "1, for all z"
+      ],
+      "answer": 0,
+      "explanation": "U(z) = Σ z^(−n) for n ≥ 0 is a geometric series in z⁻¹ that converges for |z⁻¹| < 1, that is |z| > 1, to 1/(1 − z⁻¹) = z/(z − 1). The pole at z = 1 is the discrete-time counterpart of the Laplace pole at s = 0 for the continuous step. 1 for all z is the transform of the unit impulse δ[n].",
+      "handbook": "Signal Processing, Z-transforms (basic pairs and region of convergence)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "signal-005",
+      "area": "signal",
+      "topic": "Z-transform pairs",
+      "stem": "The Z-transform of the sequence x[n] = (0.5)ⁿ u[n] is:",
+      "options": [
+        "z/(z − 0.5)",
+        "z/(z + 0.5)",
+        "1/(z − 0.5)",
+        "0.5z/(z − 1)"
+      ],
+      "answer": 0,
+      "explanation": "For a geometric sequence aⁿ u[n], X(z) = Σ (a z⁻¹)ⁿ = 1/(1 − a z⁻¹) = z/(z − a) for |z| > |a|. With a = 0.5 the transform is z/(z − 0.5), with a pole at z = 0.5 inside the unit circle, as expected for a decaying sequence. z/(z + 0.5) is the alternating sequence (−0.5)ⁿ u[n].",
+      "handbook": "Signal Processing, Z-transforms (geometric sequences)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "signal-006",
+      "area": "signal",
+      "topic": "discrete-time convolution",
+      "stem": "The sequence x[n] = {1, 2, 1} (starting at n = 0) is applied to a system with impulse response h[n] = {1, 1}. The output y[n] = x[n] ∗ h[n] is:",
+      "options": [
+        "{1, 3, 3, 1}",
+        "{1, 2, 1, 0}",
+        "{1, 3, 2}",
+        "{2, 4, 2}"
+      ],
+      "answer": 0,
+      "explanation": "Convolution of a length-3 and a length-2 sequence has length 3 + 2 − 1 = 4. Slide and add: y[0] = 1·1 = 1, y[1] = 1·1 + 2·1 = 3, y[2] = 2·1 + 1·1 = 3, y[3] = 1·1 = 1, so y = {1, 3, 3, 1}. Check: the sum of the output (8) equals the product of the sums of the inputs (4 × 2). The option {2, 4, 2} multiplies x[n] by the sum of h[n] instead of convolving.",
+      "handbook": "Signal Processing, discrete-time convolution",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "signal-007",
+      "area": "signal",
+      "topic": "continuous-time convolution",
+      "stem": "A rectangular pulse of duration 2 s is convolved with a rectangular pulse of duration 3 s. The result is nonzero over a duration of:",
+      "options": [
+        "1 s",
+        "3 s",
+        "5 s",
+        "6 s"
+      ],
+      "answer": 2,
+      "explanation": "The convolution of two finite-duration signals lasts the sum of their durations: 2 + 3 = 5 s. The shape is a trapezoid: it rises linearly for 2 s, stays flat for 1 s, and falls for 2 s. 6 s is the product of the durations, which has no meaning here; 3 s is the longer pulse alone.",
+      "handbook": "Signal Processing, continuous-time convolution (duration and shape)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "signal-008",
+      "area": "signal",
+      "topic": "convolution with an impulse",
+      "stem": "The convolution of a signal x(t) with the shifted impulse δ(t − 2) equals:",
+      "options": [
+        "x(t − 2)",
+        "x(t + 2)",
+        "2x(t)",
+        "x(2t)"
+      ],
+      "answer": 0,
+      "explanation": "The impulse is the identity of convolution, x(t) ∗ δ(t) = x(t), and a shifted impulse shifts the signal by the same amount: x(t) ∗ δ(t − 2) = x(t − 2), a delay of 2 s. This is why a system with impulse response δ(t − T) is a pure delay. x(t + 2) would be an advance, from δ(t + 2).",
+      "handbook": "Signal Processing, continuous-time convolution (sifting property)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "signal-009",
+      "area": "signal",
+      "topic": "FIR filters",
+      "stem": "A digital filter computes y[n] = 0.5x[n] + 0.5x[n − 1]. The magnitude of its frequency response at half the sampling frequency is:",
+      "options": [
+        "0",
+        "0.5",
+        "0.707",
+        "1"
+      ],
+      "answer": 0,
+      "explanation": "H(e^(jω)) = 0.5(1 + e^(−jω)). At half the sampling frequency ω = π, e^(−jπ) = −1 and H = 0: the two-point moving average cancels a signal that alternates sign every sample. At DC (ω = 0) the gain is 1. This is a finite impulse response (FIR) low-pass filter with no feedback, so it is always stable and has linear phase.",
+      "handbook": "Signal Processing, digital filters (FIR moving average)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "signal-010",
+      "area": "signal",
+      "topic": "IIR filters",
+      "stem": "A digital filter computes y[n] = 0.9y[n − 1] + x[n]. Its DC gain is most nearly:",
+      "options": [
+        "0.9",
+        "1",
+        "1.9",
+        "10"
+      ],
+      "answer": 3,
+      "explanation": "Take Z-transforms: Y(z)(1 − 0.9z⁻¹) = X(z), so H(z) = 1/(1 − 0.9z⁻¹) = z/(z − 0.9), a pole at z = 0.9 inside the unit circle (stable). The DC gain is H at z = 1: 1/(1 − 0.9) = 10. It is an infinite impulse response (IIR) filter: the feedback gives an impulse response 0.9ⁿ that never quite reaches zero. The option 1.9 adds the coefficients instead of using the geometric sum.",
+      "handbook": "Signal Processing, digital filters (IIR, DC gain from H(z))",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "signal-011",
+      "area": "signal",
+      "topic": "stability of discrete systems",
+      "stem": "A causal, linear, time-invariant discrete-time system is stable if and only if:",
+      "options": [
+        "all poles of H(z) lie inside the unit circle",
+        "all poles of H(z) lie in the left half of the z-plane",
+        "all zeros of H(z) lie inside the unit circle",
+        "H(z) has more zeros than poles"
+      ],
+      "answer": 0,
+      "explanation": "For a causal discrete-time system, bounded-input bounded-output stability requires every pole of H(z) to have magnitude less than 1, so that each mode aⁿ decays. The left half-plane criterion belongs to continuous-time systems in the s-plane; the mapping z = e^(sT) sends the left half of the s-plane to the inside of the unit circle. Zeros affect the response's shape, not its stability.",
+      "handbook": "Signal Processing, digital filters (stability and the unit circle)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "signal-012",
+      "area": "signal",
+      "topic": "Butterworth filters",
+      "stem": "A second-order Butterworth low-pass filter has a cutoff frequency of 1 kHz. Its attenuation at 10 kHz is most nearly:",
+      "options": [
+        "3 dB",
+        "20 dB",
+        "40 dB",
+        "60 dB"
+      ],
+      "answer": 2,
+      "explanation": "An n-th-order Butterworth filter rolls off at 20n dB per decade beyond its cutoff, and its response is maximally flat below it. For n = 2 the roll-off is 40 dB per decade, so one decade above the cutoff, at 10 kHz, the attenuation is about 40 dB (the exact value is 10 log(1 + 10⁴) = 40.0 dB). 3 dB is the attenuation at the cutoff itself; 20 dB is a first-order filter's.",
+      "handbook": "Signal Processing, analog filters (Butterworth roll-off)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "signal-013",
+      "area": "signal",
+      "topic": "bandpass filter Q",
+      "stem": "A bandpass filter is centered at 1 kHz with a −3 dB bandwidth of 50 Hz. Its quality factor is most nearly:",
+      "options": [
+        "0.05",
+        "20",
+        "50",
+        "1,000"
+      ],
+      "answer": 1,
+      "explanation": "Q = f₀/BW = 1,000/50 = 20. A high Q means a narrow passband relative to the center frequency; the same ratio describes a resonant RLC circuit. The option 0.05 is the reciprocal, BW/f₀.",
+      "handbook": "Signal Processing, analog filters (bandpass, quality factor)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "signal-014",
+      "area": "signal",
+      "topic": "quantization",
+      "stem": "A 12-bit analog-to-digital converter has an input range of 0 to 5 V. Its resolution (one least-significant-bit step) is most nearly:",
+      "options": [
+        "1.22 mV",
+        "4.88 mV",
+        "19.5 mV",
+        "417 mV"
+      ],
+      "answer": 0,
+      "explanation": "A 12-bit converter has 2¹² = 4,096 levels, so one step is 5 V/4,096 = 1.22 mV. The quantization error is at most half a step, ±0.61 mV. The option 4.88 mV is for a 10-bit converter; 417 mV divides by 12 instead of 2¹².",
+      "handbook": "Signal Processing, sampling and quantization (ADC resolution)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "signal-015",
+      "area": "signal",
+      "topic": "discrete-time sinusoids",
+      "stem": "The discrete-time signal x[n] = cos(0.25πn) is periodic with a period of:",
+      "options": [
+        "4 samples",
+        "8 samples",
+        "16 samples",
+        "it is not periodic"
+      ],
+      "answer": 1,
+      "explanation": "A discrete sinusoid cos(ω₀n) is periodic with period N if ω₀N = 2πk for integers N and k. Here 0.25πN = 2πk gives N = 8k, so the fundamental period is 8 samples (k = 1). If ω₀/2π were irrational, as for cos(n), the sequence would not be periodic at all. 4 samples would need ω₀ = 0.5π.",
+      "handbook": "Signal Processing, discrete-time signals (periodicity)",
+      "difficulty": 2,
+      "status": "draft"
     }
   ]
 }
