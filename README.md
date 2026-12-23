@@ -57,6 +57,12 @@ Stems, options and explanations use a light notation that `src/ui/RichText.tsx` 
 
 A question may carry `figure: {svg, width, height, alt}`. The SVGs are drawn in code by `tools/bank/fig.py` (resistors, sources, op amps, transistors, gates, flip-flops, block diagrams, axes and plots), rendered by `src/ui/Figure.tsx`, recoloured for dark mode, and open enlarged on a tap. The validator checks that every figure is well-formed and has alt text.
 
+## Learning: Daily 10, review queue, pace
+
+`src/store/progress.ts` keeps one record per question answered (`picked`, `correct`, `at`, `box`, `due`, `tries`, `secs`). Every answer moves the question through Leitner boxes: a right answer goes up one box, a wrong one back to box 0, and the next review falls due 1, 3, 7, 14, 30 or 60 days later (`REVIEW_INTERVALS`). The home screen's Today card offers a **Daily 10** (a mix drawn in exam proportions, never-answered questions first, the same ten all day for a given device: `dailyMix` is seeded from the date), a **Review** of everything due (misses first, then the longest overdue), and a Continue row. Sessions run through `src/store/queue.ts`; the question screen takes `mode=queue` and ends with a score card. The question screen also times each answer and shows it against the exam's pace of 2:55 a question (`averagePace` once three answers are timed), and the Today card names the weakest areas (`weakestAreas`, at least three answers each).
+
+Progress stays on the device. **Settings → Move your progress to another device** shows a transfer code (`FEPREP1.` + base64 JSON of the whole progress record) that can be pasted into another device, which replaces that device's progress; `normalizeProgress` accepts older records without the review fields.
+
 ## The game layer
 
 Everything in `src/game/` is a pure function of the saved progress, so nothing can drift from the answers themselves. Answers earn XP (10, 15 when right, 25 for a first-try right answer; mock exams 2 a question plus 50 for a pass); levels need 100, 250, 450, 700… XP (`xpForLevel`); the robot gains a build stage at levels 1, 3, 6, 10 and 15; a day with 5+ answers counts toward the streak; an area shows up to five mastery stars from coverage and accuracy; achievements unlock cosmetics (paint, hats, faces, extras) for the robot, which is drawn from layered SVG parts in `Robot.tsx`. Numbers live in `rules.ts` and are the place to tune.
@@ -74,7 +80,7 @@ app.json                     app name, package name, icons, splash
 src/app/                     screens (Expo Router: one file per screen)
   _layout.tsx                navigation stack
   +html.tsx                  the HTML shell of the web pages
-  index.tsx                  home: progress, mock exam, the 17 areas
+  index.tsx                  home: Today card (Daily 10, review, continue), progress, mock exam, the 17 areas
   area/[id].tsx              questions in one area (pre-rendered per area on the web)
   question/[id].tsx          one question: answer, explanation, next (pre-rendered per question)
   exam/index.tsx             pick an exam size; past exams
@@ -83,6 +89,7 @@ src/app/                     screens (Expo Router: one file per screen)
   robot.tsx                  the robot: level, upgrades, cosmetics, achievements
   pro.tsx                    plans, license key
   settings.tsx               about, reset, privacy, contact
+src/home/TodayCard.tsx       the Today card (Daily 10, review due, continue, pace, weak spots)
 src/data/areas.json          the 17 exam areas, official ranges, bank targets, free counts
 src/data/bank/questions.json the question bank
 src/data/types.ts            the question record, documented
@@ -90,7 +97,7 @@ src/data/bank.ts             loads the bank (drafts in development and in the we
 src/exam/                    exam generator (exam proportions, timing) and the in-progress session
 src/game/                    XP, levels, streaks, mastery, achievements, cosmetics (rules.ts); the robot (Robot.tsx)
 src/pro/                     free/Pro entitlements, Polar license keys, config.json
-src/store/                   progress saved on the device (AsyncStorage; localStorage on the web)
+src/store/                   progress saved on the device (AsyncStorage; localStorage on the web): answers, review boxes, Daily 10, the session queue, transfer codes
 src/ui/                      shared components: Screen, Card, Button, Options, Figure, RichText, Chip, keyboard shortcuts
 src/theme.ts                 colours, spacing and the display font, light and dark
 public/                      copied as-is into the web build: privacy.html, robots.txt, fonts, favicons, og.png
@@ -98,7 +105,7 @@ assets/images/               app icon, Android adaptive and themed icons, splash
 store/                       store listing text and the beta launch posts
 scripts/validate-bank.mjs    the bank checker behind npm run validate
 scripts/sitemap.mjs          sitemap.xml and 404.html for the web build
-tools/bank/                  the Python generators that wrote the bank, arithmetic computed in code; fig.py draws the figures
+tools/bank/                  the Python generators that wrote the bank (arithmetic computed in code); fig.py draws the figures; rewrite_*.py rewrote the weakest originals in place; balance_answers.py spreads the answer letters
 tools/brand/make_icons.py    draws every icon and the share card from the robot
 .github/workflows/web.yml    builds and deploys the web app to GitHub Pages
 eas.json                     Expo build profiles for the store apps
@@ -106,6 +113,6 @@ eas.json                     Expo build profiles for the store apps
 
 ## Adding questions
 
-Questions are reviewed in the spreadsheet, then added to `src/data/bank/questions.json` as records of the shape in `src/data/types.ts`. Rules the checker enforces: ids look like `area-001` and never change once published; exactly four distinct options; the answer is an index 0 to 3; a worked explanation; a Reference Handbook topic; approved questions carry `reviewedBy` and `reviewedOn`; no question mentions NCEES. Only approved questions ship in production builds.
+Questions are reviewed in the spreadsheet, then added to `src/data/bank/questions.json` as records of the shape in `src/data/types.ts`. Rules the checker enforces: ids look like `area-001` and never change once published; exactly four distinct options; the answer is an index 0 to 3; a worked explanation that states the correct option's number; a Reference Handbook topic; consistent typography (true minus signs, no doubled spaces or periods, no space before punctuation); approved questions carry `reviewedBy` and `reviewedOn`; no question mentions NCEES. Only approved questions ship in production builds.
 
 Bump `version` in `questions.json` whenever a published question changes.
