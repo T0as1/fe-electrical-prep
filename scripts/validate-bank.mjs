@@ -66,6 +66,13 @@ if (existsSync(coursesDir)) {
           case 'recap':
             if (!Array.isArray(step.items) || step.items.length === 0) errors.push(`${sat}: recap needs items`);
             break;
+          case 'story':
+            if (typeof step.title !== 'string' || typeof step.text !== 'string' || step.text.length < 40) errors.push(`${sat}: story needs a title and text`);
+            break;
+          case 'sim':
+            if (!['ohm', 'kcl', 'kvl'].includes(step.sim)) errors.push(`${sat}: unknown playground "${step.sim}"`);
+            if (typeof step.title !== 'string' || typeof step.text !== 'string') errors.push(`${sat}: sim needs a title and text`);
+            break;
           default:
             errors.push(`${sat}: unknown step kind "${step.kind}"`);
         }

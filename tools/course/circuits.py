@@ -56,6 +56,19 @@ def recap(items: list[str], title: str = "Keep these") -> dict:
     return {"kind": "recap", "title": title, "items": items}
 
 
+def story(title: str, text: str, when: str | None = None, fig: dict | None = None) -> dict:
+    step: dict = {"kind": "story", "title": title, "text": text}
+    if when:
+        step["when"] = when
+    if fig:
+        step["figure"] = fig
+    return step
+
+
+def sim(sim_id: str, title: str, text: str) -> dict:
+    return {"kind": "sim", "sim": sim_id, "title": title, "text": text}
+
+
 # ------------------------------------------------------------------ figures for chapter 1
 def fig_simple_loop(v: float, r: float) -> dict:
     """A battery and one resistor in a loop, current arrow along the top."""
@@ -118,95 +131,142 @@ def fig_opposing(v1: float, v2: float, r: float) -> dict:
 def chapter_laws() -> dict:
     steps: list[dict] = []
 
-    # 1. the idea of a circuit and Ohm's law
-    v0, r0 = 9, 3
+    # --- 1. the story, and what current really is
     steps.append(
-        idea(
-            "A circuit is a closed path. The source pushes charge around it, the resistor resists, and the result is a current. "
-            "Ohm's law says how much: the current is the voltage divided by the resistance, I = V/R. "
-            "Push harder and more flows; resist more and less flows.",
-            title="What a circuit does",
-            fig=fig_simple_loop(v0, r0),
+        story(
+            "A schoolteacher with homemade wires",
+            "Georg Ohm taught maths at a school in Cologne. In the 1820s he wound his own wires, powered them from a stack of metals "
+            "(a thermocouple, because batteries drifted too much) and measured, length after length, how much current each one let through. "
+            "He found something nobody expected to be so simple: double the push and you get double the flow; double the wire and you get half. "
+            "His 1827 book was dismissed as a web of fantasies and he lost his job. Fourteen years later London's Royal Society gave him its highest medal, "
+            "and today every resistance on Earth is measured in ohms.",
+            when="1827",
         )
     )
+    steps.append(
+        idea(
+            "Here is the picture to keep. A metal wire is full of electrons that can move, like a hose that is already full of water. "
+            "The battery does not deliver electrons; it pushes on the ones already there, all the way round the loop, the way squeezing one end of a full hose moves water at the other end at once. "
+            "That push is the voltage, V. The flow it causes is the current, I: how much charge passes a point each second. "
+            "And the wire pushes back, because the moving electrons keep bumping into the atoms of the metal. That pushback is resistance, R. "
+            "Ohm's discovery in one line: I = V/R.",
+            title="Push, flow and pushback",
+        )
+    )
+    steps.append(
+        sim(
+            "ohm",
+            "Ohm's law",
+            "Play with it. Drag the voltage up: a harder push, the charges speed up, the lamp brightens. Drag the resistance up: more bumping, slower flow, dimmer lamp. "
+            "Switch the hum on and you can hear the current: the pitch is the flow. Find a setting that gives exactly 2 A, then find a second one.",
+        )
+    )
+    v0, r0 = 9, 3
     i0 = v0 / r0
     steps.append(
         check(
-            f"In the loop above, the {fmt(v0, 'V')} source drives the {fmt(r0, 'Ω')} resistor. The current I is:",
+            f"Set the playground to {fmt(v0, 'V')} and {fmt(r0, 'Ω')}, or just reason it out. The current is:",
             [fmt(i0, "A"), fmt(v0 * r0, "A"), fmt(r0 / v0, "A"), fmt(v0 + r0, "A")],
             0,
-            f"I = V/R = {v0}/{r0} = {fmt(i0, 'A')}. Multiplying gives {fmt(v0 * r0, 'A')}, which has the wrong units; the division is the whole law.",
-            hint="I = V/R: divide the volts by the ohms.",
+            f"I = V/R = {v0}/{r0} = {fmt(i0, 'A')}. Multiplying would give {fmt(v0 * r0, 'A')}: more resistance can never mean more current, so a product cannot be right. The division is the whole law.",
+            hint="More resistance, less flow: that means divide.",
         )
     )
 
-    # 2. Ohm's law three ways, and power
+    # --- 2. where the heat comes from: power
     r1, i1 = 100, 0.2
     v1 = i1 * r1
     p1 = v1 * i1
     steps.append(
         idea(
-            "The same law rearranges to whatever you are missing: V = IR, I = V/R, R = V/I. "
-            "Power is the rate at which the resistor turns electrical energy into heat: P = VI, and with Ohm's law that is also P = I²R or P = V²/R. "
-            "Pick the form that uses the two things you know.",
-            title="Ohm's law three ways, plus power",
+            "Why does a resistor get warm? Every electron that bumps into an atom hands over a little energy, and the atoms jiggle harder: that jiggling is heat. "
+            "The battery gives each coulomb of charge V joules of energy (that is what a volt is, a joule per coulomb), and I coulombs pass every second, "
+            "so the energy turned into heat each second is P = VI watts. Swap in Ohm's law and you get the two forms the exam loves: P = I²R and P = V²/R. "
+            "A toaster is just a resistor chosen so that P comes out at about a kilowatt.",
+            title="Where the heat comes from",
         )
     )
     steps.append(
         check(
-            f"A {fmt(r1, 'Ω')} resistor carries {fmt(i1, 'A')}. The voltage across it and the power it dissipates are:",
+            f"A {fmt(r1, 'Ω')} resistor carries {fmt(i1, 'A')}. The voltage across it and the heat it gives off are:",
             [f"{fmt(v1, 'V')} and {fmt(p1, 'W')}", f"{fmt(r1 / i1, 'V')} and {fmt(p1, 'W')}", f"{fmt(v1, 'V')} and {fmt(v1 * r1, 'W')}", f"{fmt(v1, 'V')} and {fmt(r1, 'W')}"],
             0,
-            f"V = IR = {i1} × {r1} = {fmt(v1, 'V')}, and P = I²R = {i1}² × {r1} = {fmt(p1, 'W')} (or VI = {fmt(v1)} × {i1}, the same). Dividing R by I gives {fmt(r1 / i1)}, which is not a voltage, and {fmt(r1, 'W')} is the resistance mislabelled as a power.",
+            f"V = IR = {i1} × {r1} = {fmt(v1, 'V')}, and P = I²R = {i1}² × {r1} = {fmt(p1, 'W')}, the same as VI = {fmt(v1)} × {i1}. "
+            f"Dividing R by I gives {fmt(r1 / i1)}, which is not a voltage, and {fmt(r1, 'W')} is the resistance mislabelled as a power.",
             hint="V = IR first, then P = I²R.",
         )
     )
 
-    # 3. KCL
+    # --- 3. Kirchhoff and the junction
+    steps.append(
+        story(
+            "A student's exercise that became the law",
+            "Gustav Kirchhoff was a 21-year-old student in Königsberg when his professor set him a problem about currents in a network of wires. "
+            "Ohm's law handles one wire; what about a tangle of them? Kirchhoff's answer, published in 1845, was two rules that are really two things physics never breaks: "
+            "charge is never created or lost, and energy is never created or lost. Every circuit method you will ever use, node analysis, mesh analysis, Thevenin, "
+            "is those two rules wearing different clothes.",
+            when="1845",
+        )
+    )
     i_in, i_up = 5, 2
     i_right = i_in - i_up
     steps.append(
         idea(
-            "Charge is never created or lost at a junction, so whatever current flows into a node must flow out of it. "
-            "That is Kirchhoff's current law, KCL: sum of currents in = sum of currents out. "
-            "Think of water pipes meeting at a joint: what arrives has to leave.",
-            title="Kirchhoff's current law",
-            fig=fig_node(i_in, i_up),
+            "A junction is where wires meet. Charge cannot pile up there: if more arrived than left, the pile would push back instantly and stop the extra. "
+            "So whatever flows into a node flows out of it, every moment, with nothing to spare. That is Kirchhoff's current law, KCL: in = out. "
+            "Think of a pipe tee: the water that arrives has to leave, and if you know all the flows but one, the last one is decided for you.",
+            title="Nothing piles up at a point",
+        )
+    )
+    steps.append(
+        sim(
+            "kcl",
+            "Kirchhoff's current law",
+            "Change what comes in, and change how much takes the upward branch. Watch the third current: you never set it, it has no choice. "
+            "The dots show it too: denser means more current, and the two outgoing streams always add up to the one coming in.",
         )
     )
     steps.append(
         check(
-            f"At the node above, {fmt(i_in, 'A')} arrives and {fmt(i_up, 'A')} leaves upward. The current I leaving to the right is:",
+            f"At a junction, {fmt(i_in, 'A')} arrives and {fmt(i_up, 'A')} leaves upward. The current leaving to the right is:",
             [fmt(i_right, "A"), fmt(i_in + i_up, "A"), fmt(i_in, "A"), fmt(i_up, "A")],
             0,
-            f"In = out: {i_in} = {i_up} + I, so I = {fmt(i_right, 'A')}. Adding the two gives {fmt(i_in + i_up, 'A')}, which would mean current appeared from nowhere.",
+            f"In = out: {i_in} = {i_up} + I, so I = {fmt(i_right, 'A')}. Adding the two gives {fmt(i_in + i_up, 'A')}, which would mean charge appeared from nowhere at the junction.",
             hint="What comes in must go out: 5 = 2 + I.",
         )
     )
 
-    # 4. KVL
+    # --- 4. the loop: energy comes back to zero
     vs, ra, rb = 12, 2, 4
     i2 = vs / (ra + rb)
     va, vb = i2 * ra, i2 * rb
     steps.append(
         idea(
-            "Go once around any closed loop and you come back to the voltage you started from, so the rises must equal the drops. "
-            "That is Kirchhoff's voltage law, KVL. "
-            "A source is a rise when you pass it from − to +; a resistor is a drop when you pass it in the direction of the current, "
-            "and the drop is IR. So in the loop shown, {} = V₁ + V₂.".format(fmt(vs, "V")),
-            title="Kirchhoff's voltage law",
+            "Now follow one coulomb of charge all the way round a loop. The battery lifts it: + 12 joules. The first resistor takes some back as heat, the second takes the rest, "
+            "and when the charge arrives back where it started it must have exactly the energy it started with, or energy would have appeared from nowhere. "
+            "So the lift equals the drops: that is Kirchhoff's voltage law, KVL. Picture a staircase that goes up through the battery and down through each resistor, "
+            "and always comes back to the ground floor. Each resistor's drop is IR, Ohm's law again.",
+            title="Round the loop and back to zero",
             fig=fig_two_resistor_loop(vs, ra, rb, show_polarity=True),
         )
     )
     steps.append(
+        sim(
+            "kvl",
+            "Kirchhoff's voltage law",
+            "Take the charge for a walk. Each step passes one element; the bar on the right is how high the charge is. "
+            "Watch it climb through the battery and come down through the resistors, and notice where it ends.",
+        )
+    )
+    steps.append(
         example(
-            "Walk the loop",
+            "Walk the loop with numbers",
             f"Find the current I and the voltages V₁ and V₂ in the loop above ({fmt(vs, 'V')} source, {fmt(ra, 'Ω')} and {fmt(rb, 'Ω')} in series).",
             [
-                f"One loop, one current: the same I flows through both resistors, so they add up to {ra} + {rb} = {fmt(ra + rb, 'Ω')}.",
+                f"One loop means one current: the same I flows through both resistors, so the battery sees them as one, {ra} + {rb} = {fmt(ra + rb, 'Ω')}.",
                 f"Ohm's law on the whole loop: I = {vs}/{ra + rb} = {fmt(i2, 'A')}.",
                 f"Each drop is IR: V₁ = {fmt(i2)} × {ra} = {fmt(va, 'V')} and V₂ = {fmt(i2)} × {rb} = {fmt(vb, 'V')}.",
-                f"KVL check: {fmt(va)} + {fmt(vb)} = {fmt(vs, 'V')}, the rise. The bigger resistor takes the bigger share of the voltage.",
+                f"Back to zero: {fmt(va)} + {fmt(vb)} = {fmt(vs, 'V')}, the lift. The bigger resistor takes the bigger share of the voltage, because the same current meets more pushback there.",
             ],
             f"I = {fmt(i2, 'A')}, V₁ = {fmt(va, 'V')}, V₂ = {fmt(vb, 'V')}",
         )
@@ -219,21 +279,22 @@ def chapter_laws() -> dict:
             f"Now replace the {fmt(rb, 'Ω')} with {fmt(rc, 'Ω')} (the {fmt(ra, 'Ω')} and the {fmt(vs, 'V')} stay). The voltage across the {fmt(rc, 'Ω')} is:",
             [fmt(vc, "V"), fmt(vs, "V"), fmt(i3 * ra, "V"), fmt(rc, "V")],
             0,
-            f"I = {vs}/({ra} + {rc}) = {fmt(i3, 'A')}, so V = {fmt(i3)} × {rc} = {fmt(vc, 'V')}; the {fmt(ra, 'Ω')} takes the other {fmt(i3 * ra, 'V')}. "
-            f"The option {fmt(vs, 'V')} puts the whole source across one resistor; {fmt(i3 * ra, 'V')} is the other resistor's share; {fmt(rc, 'V')} is the resistance read as a voltage.",
+            f"I = {vs}/({ra} + {rc}) = {fmt(i3, 'A')}, so V = {fmt(i3)} × {rc} = {fmt(vc, 'V')}; the {fmt(ra, 'Ω')} takes the other {fmt(i3 * ra, 'V')}, and {fmt(vc)} + {fmt(i3 * ra)} = {vs}. "
+            f"The option {fmt(vs, 'V')} puts the whole lift across one resistor; {fmt(i3 * ra, 'V')} is the other resistor's share; {fmt(rc, 'V')} is the resistance read as a voltage.",
             hint="New total resistance, new current, then IR for the 6 Ω.",
         )
     )
 
-    # 5. opposing sources
+    # --- 5. two sources
     vp, vq, rt = 24, 6, 12
     i4 = (vp - vq) / rt
     steps.append(
         idea(
-            "Two sources in one loop either help or fight each other. Walk the loop: a source you pass from − to + is a rise, "
-            "from + to − a drop. Helping sources add; opposing sources subtract, and the net voltage drives the current through the total resistance. "
-            "In the loop shown the {} source's + terminal faces the resistor, so it pushes against the {} source.".format(fmt(vq, "V"), fmt(vp, "V")),
-            title="Two sources in a loop",
+            "What if a loop has two batteries? Walk it the same way. A battery you pass from − to + lifts the charge; one you pass from + to − pulls it down, "
+            "like a second staircase built the wrong way round. Batteries that lift together add; batteries that fight subtract, and only the net lift drives the current. "
+            "In the loop shown, the {} source has its + terminal facing the resistor, so a charge going round meets it the wrong way: it is fighting the {} source. "
+            "This is how a charger works, by the way: the charger's voltage opposes the battery's, and current is forced in backwards.".format(fmt(vq, "V"), fmt(vp, "V")),
+            title="When batteries fight",
             fig=fig_opposing(vp, vq, rt),
         )
     )
@@ -242,30 +303,30 @@ def chapter_laws() -> dict:
             f"In the loop above, the {fmt(vq, 'V')} source opposes the {fmt(vp, 'V')} source, and the resistor is {fmt(rt, 'Ω')}. The current is:",
             [fmt(i4, "A"), fmt((vp + vq) / rt, "A"), fmt(vp / rt, "A"), fmt(vq / rt, "A")],
             0,
-            f"Net voltage {vp} − {vq} = {fmt(vp - vq, 'V')}, so I = {fmt(vp - vq)}/{rt} = {fmt(i4, 'A')}. "
-            f"Adding the sources gives {fmt((vp + vq) / rt, 'A')}; ignoring the {fmt(vq, 'V')} gives {fmt(vp / rt, 'A')}. Both are classic exam traps.",
+            f"Net lift {vp} − {vq} = {fmt(vp - vq, 'V')}, so I = {fmt(vp - vq)}/{rt} = {fmt(i4, 'A')}. "
+            f"Adding the sources gives {fmt((vp + vq) / rt, 'A')}; ignoring the {fmt(vq, 'V')} gives {fmt(vp / rt, 'A')}. Both are classic exam traps, and both come from not walking the loop.",
             hint="Opposing sources subtract: 24 − 6 first.",
         )
     )
 
-    # 6. traps
+    # --- 6. traps and recap
     steps.append(
         idea(
-            "Three slips cost most marks here. Putting the whole source voltage across one resistor (the voltage is shared: each gets IR). "
-            "Adding sources that oppose (walk the loop and watch the + and − signs). "
-            "And mixing up a voltage with a power: 9 V across a resistor is not 9 W; power needs I as well.",
+            "Three slips cost most marks here. Putting the whole battery voltage across one resistor: the lift is shared, each resistor gets IR. "
+            "Adding sources that fight: walk the loop and read the + and − signs as you pass each one. "
+            "And confusing a voltage with a power: 9 V across a resistor is not 9 W; a power needs the current too. "
+            "If you ever feel lost in a circuit, come back to the two questions this chapter is built on: where does the charge go, and where does the energy go?",
             title="Where people slip",
         )
     )
-
     steps.append(
         recap(
             [
-                "Ohm's law: V = IR, I = V/R, R = V/I.",
-                "Power: P = VI = I²R = V²/R.",
-                "KCL: at any node, current in = current out.",
-                "KVL: around any loop, rises = drops; a resistor drops IR in the direction of the current.",
-                "Sources in a loop: helping sources add, opposing sources subtract.",
+                "Voltage is the push (joules per coulomb), current is the flow (coulombs per second), resistance is the pushback: I = V/R.",
+                "Heat in a resistor: P = VI = I²R = V²/R.",
+                "KCL: charge never piles up, so at any node, current in = current out.",
+                "KVL: energy comes back to zero, so around any loop, lifts = drops, and a resistor drops IR in the direction of the current.",
+                "Two sources: lifting together they add, fighting they subtract.",
             ]
         )
     )
@@ -273,8 +334,8 @@ def chapter_laws() -> dict:
     return {
         "area": "circuits",
         "chapter": "laws",
-        "goal": "Use Ohm's law and Kirchhoff's two laws to find any current or voltage in a single loop.",
-        "minutes": 6,
+        "goal": "Know where Ohm's law and Kirchhoff's two laws come from, and use them to find any current or voltage in a single loop.",
+        "minutes": 8,
         "steps": steps,
     }
 

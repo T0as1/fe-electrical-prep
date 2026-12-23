@@ -8,8 +8,12 @@ import type { Metadata } from 'expo-router/server';
 import { AREA_BY_ID, type AreaId } from '@/data/areas';
 import { chaptersInArea, isFreeQuestion } from '@/data/bank';
 import { allLessons, chapterRecord, lessonFor } from '@/data/courses';
-import type { CheckStep, ExampleStep, IdeaStep, Lesson, LessonStep, RecapStep } from '@/data/lessons';
+import type { CheckStep, ExampleStep, IdeaStep, Lesson, LessonStep, RecapStep, SimStep, StoryStep } from '@/data/lessons';
 import { XpToast, buzz } from '@/game/Feedback';
+import { VoltSays } from '@/learn/VoltSays';
+import { SIMS } from '@/learn/sims';
+import { play } from '@/learn/sound';
+import { stopSpeaking } from '@/learn/speech';
 import { useEntitlement } from '@/pro/entitlements';
 import { completeLesson, equippedCosmetics, recordLessonStep, useProgress, type Gain } from '@/store/progress';
 import { MAX_CONTENT_WIDTH, display, spacing, usePalette } from '@/theme';
@@ -115,14 +119,18 @@ function LessonView({
 
   const next = () => {
     if (!currentDone) return;
+    stopSpeaking();
     if (last) {
       setGain(completeLesson(areaId, lesson.chapter, total));
       setFinished(true);
       buzz('correct');
+      play('done');
       return;
     }
+    play('tick');
     setRevealed((r) => Math.min(total, r + 1));
   };
+  useEffect(() => () => stopSpeaking(), []);
 
   const practice = chaptersInArea(areaId).find((c) => c.chapter.id === lesson.chapter);
   const firstPractice = practice?.questions.find((q) => pro || isFreeQuestion(q.id));
@@ -133,7 +141,9 @@ function LessonView({
     checkIndex !== null && i < (current as CheckStep).options.length ? () => answerCheck(checkIndex, i) : undefined;
   const answerCheck = (index: number, pick: number) => {
     const step = lesson.steps[index] as CheckStep;
-    buzz(pick === step.answer ? 'correct' : 'wrong');
+    const right = pick === step.answer;
+    buzz(right ? 'correct' : 'wrong');
+    play(right ? 'correct' : 'wrong');
     setState(index, { pick });
   };
   const advance = finished
@@ -188,6 +198,7 @@ function LessonView({
           {lesson.steps.slice(0, revealed).map((step, index) => (
             <StepCard
               key={index}
+              id={`${areaId}/${lesson.chapter}/${index}`}
               step={step}
               state={states[index]}
               onPick={(pick) => answerCheck(index, pick)}
@@ -251,12 +262,14 @@ function LessonView({
 }
 
 function StepCard({
+  id,
   step,
   state,
   onPick,
   onMoreLines,
   onHint,
 }: {
+  id: string;
   step: LessonStep;
   state: StepState | undefined;
   onPick: (pick: number) => void;
@@ -265,7 +278,11 @@ function StepCard({
 }) {
   switch (step.kind) {
     case 'idea':
-      return <IdeaCard step={step} />;
+      return <IdeaCard id={id} step={step} />;
+    case 'story':
+      return <StoryCard id={id} step={step} />;
+    case 'sim':
+      return <SimCard id={id} step={step} />;
     case 'example':
       return <ExampleCard step={step} shown={state?.lines ?? 0} onMore={onMoreLines} />;
     case 'check':
@@ -280,14 +297,30 @@ function Label({ children }: { children: string }) {
   return <Text style={[styles.label, { color: palette.accent }]}>{children.toUpperCase()}</Text>;
 }
 
-function IdeaCard({ step }: { step: IdeaStep }) {
+function IdeaCard({ id, step }: { id: string; step: IdeaStep }) {
+  return (
+    <VoltSays id={id} label={step.title} text={step.text}>
+      {step.figure && <Figure figure={step.figure} />}
+    </VoltSays>
+  );
+}
+
+function StoryCard({ id, step }: { id: string; step: StoryStep }) {
   const palette = usePalette();
   return (
-    <Card>
-      {step.title && <Label>{step.title}</Label>}
-      <RichText style={[styles.body, { color: palette.text }]}>{step.text}</RichText>
+    <VoltSays id={id} mood="happy" label={step.when ? `${step.title} · ${step.when}` : step.title} text={step.text}>
       {step.figure && <Figure figure={step.figure} />}
-    </Card>
+      <Text style={[styles.storyFoot, { color: palette.muted }]}>Where it came from</Text>
+    </VoltSays>
+  );
+}
+
+function SimCard({ id, step }: { id: string; step: SimStep }) {
+  const Sim = SIMS[step.sim];
+  return (
+    <VoltSays id={id} label={`Try it · ${step.title}`} text={step.text}>
+      {Sim ? <Sim /> : null}
+    </VoltSays>
   );
 }
 
@@ -412,5 +445,6 @@ const styles = StyleSheet.create({
   verdict: { ...display('700'), fontSize: 16 },
   explanation: { fontSize: 15, lineHeight: 22 },
   footer: { gap: spacing.s },
+  storyFoot: { fontSize: 11, fontWeight: '700', letterSpacing: 1, textTransform: 'uppercase' },
   keys: { justifyContent: 'center', flexWrap: 'wrap' },
 });

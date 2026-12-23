@@ -45,7 +45,26 @@ export type RecapStep = {
   items: string[];
 };
 
-export type LessonStep = IdeaStep | ExampleStep | CheckStep | RecapStep;
+/** Where an idea came from: the people and the problem, told in a few sentences. */
+export type StoryStep = {
+  kind: 'story';
+  title: string;
+  /** A year or period, shown as a small badge. */
+  when?: string;
+  text: string;
+  figure?: Figure;
+};
+
+/** A playground: an animated, interactive figure from src/learn/sims, with what to try in it. */
+export type SimStep = {
+  kind: 'sim';
+  sim: string;
+  title: string;
+  /** What to do and what to notice, in Volt's words. */
+  text: string;
+};
+
+export type LessonStep = IdeaStep | ExampleStep | CheckStep | RecapStep | StoryStep | SimStep;
 
 export type Lesson = {
   area: AreaId;

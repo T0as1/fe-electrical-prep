@@ -2,9 +2,10 @@ import Constants from 'expo-constants';
 import Head from 'expo-router/head';
 import type { Metadata } from 'expo-router/server';
 import { useState } from 'react';
-import { Alert, Linking, Platform, StyleSheet, TextInput } from 'react-native';
+import { Alert, Linking, Platform, StyleSheet, Switch, TextInput, View } from 'react-native';
 
 import { BANK_VERSION, QUESTIONS, SHOWS_DRAFTS } from '@/data/bank';
+import { play, setSoundOn, useSoundOn } from '@/learn/sound';
 import { PRO_CONFIG } from '@/pro/entitlements';
 import { exportProgress, importProgress, resetProgress, useProgress } from '@/store/progress';
 import { monospace, spacing, usePalette } from '@/theme';
@@ -27,6 +28,7 @@ export default function SettingsScreen() {
   const [copied, setCopied] = useState(false);
   const [pasted, setPasted] = useState('');
   const [imported, setImported] = useState<'ok' | 'bad' | null>(null);
+  const soundOn = useSoundOn();
 
   const showCode = () => {
     setCode(exportProgress());
@@ -101,6 +103,25 @@ export default function SettingsScreen() {
             This is the beta: the questions are still going through review. If one looks wrong, we want to know.
           </Meta>
         )}
+      </Card>
+
+      <Card>
+        <Heading>Lessons</Heading>
+        <Row style={styles.between}>
+          <View style={styles.flex}>
+            <Meta>Sounds: a soft tick between steps, a note for right and wrong, the hum in the playgrounds.</Meta>
+          </View>
+          <Switch
+            value={soundOn}
+            onValueChange={(on) => {
+              setSoundOn(on);
+              if (on) play('correct');
+            }}
+            accessibilityLabel="Lesson sounds"
+            trackColor={{ true: palette.accent, false: palette.border }}
+          />
+        </Row>
+        <Meta>{"Listen, on every lesson step, reads it aloud with the device's voice."}</Meta>
       </Card>
 
       <Card>
@@ -210,6 +231,7 @@ export default function SettingsScreen() {
 }
 
 const styles = StyleSheet.create({
+  between: { justifyContent: 'space-between', alignItems: 'center' },
   flex: { flex: 1 },
   codeBox: {
     minHeight: 72,
