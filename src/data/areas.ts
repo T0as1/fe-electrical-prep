@@ -9,7 +9,8 @@ import areasJson from './areas.json';
  * same list. `launch` is the size of the bank on launch day (300 questions in
  * total), `month3` the size at the end of month 3 (600 in total): three and
  * six times the lower end of the official range, so the bank is weighted the
- * way the exam is.
+ * way the exam is. `free` is how many of the area's questions (the first ones
+ * in bank order) are open without Pro; the free counts add up to 30.
  */
 export type AreaId =
   | 'math'
@@ -39,13 +40,17 @@ export type Area = {
   range: [number, number];
   launch: number;
   month3: number;
+  /** Questions in this area that are free to practise. */
+  free: number;
 };
 
 export const AREAS: readonly Area[] = areasJson as Area[];
 
-export const AREA_BY_ID: Readonly<Record<AreaId, Area>> = Object.fromEntries(
-  AREAS.map((a) => [a.id, a]),
-) as Record<AreaId, Area>;
+export const AREA_BY_ID: Readonly<Record<AreaId, Area>> = Object.fromEntries(AREAS.map((a) => [a.id, a])) as Record<
+  AreaId,
+  Area
+>;
 
 export const LAUNCH_TOTAL = AREAS.reduce((n, a) => n + a.launch, 0);
 export const MONTH3_TOTAL = AREAS.reduce((n, a) => n + a.month3, 0);
+export const FREE_TOTAL = AREAS.reduce((n, a) => n + a.free, 0);

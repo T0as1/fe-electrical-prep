@@ -1,32 +1,73 @@
 import { Stack, router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
+
+import type { Metadata } from 'expo-router/server';
 
 import { AREA_BY_ID } from '@/data/areas';
-import { questionById, questionsInArea } from '@/data/bank';
+import { QUESTIONS, isFreeQuestion, questionById, questionsInArea } from '@/data/bank';
+import type { Question } from '@/data/types';
+import { useEntitlement } from '@/pro/entitlements';
+import { recordAnswer, useProgress } from '@/store/progress';
 import { spacing, usePalette } from '@/theme';
+import { Badge, Button, Card, Meta, Row, Screen } from '@/ui';
+import { LETTERS, Options } from '@/ui/Options';
 
-const LETTERS = ['A', 'B', 'C', 'D'] as const;
+/**
+ * One question in practice. Pick an option and the explanation appears; the
+ * answer is saved to progress. With `?picked=N` (from an exam's results) the
+ * screen opens already revealed, showing what was picked in the exam, and
+ * does not change progress.
+ */
+/** One pre-rendered page per question on the web. */
+export function generateStaticParams(): { id: string }[] {
+  return QUESTIONS.map((q) => ({ id: q.id }));
+}
+
+export function generateMetadata(_request: undefined, params: Record<string, string | string[]>): Metadata {
+  const q = questionById(String(params.id));
+  if (!q) return { title: 'FE Electrical Exam Prep' };
+  const area = AREA_BY_ID[q.area];
+  return {
+    title: `${area.name}: ${q.topic} · FE Electrical Exam Prep`,
+    description: q.stem.length > 150 ? `${q.stem.slice(0, 147)}…` : q.stem,
+  };
+}
 
 export default function QuestionScreen() {
-  const palette = usePalette();
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id, picked: pickedParam } = useLocalSearchParams<{ id: string; picked?: string }>();
   const question = questionById(id);
-  const [picked, setPicked] = useState<number | null>(null);
-
   if (!question) {
     return (
-      <View style={styles.center}>
-        <Text style={{ color: palette.muted }}>Unknown question.</Text>
-      </View>
+      <Screen>
+        <Meta>Unknown question.</Meta>
+      </Screen>
     );
   }
+  // Keyed on the question and the review pick, so moving to the next question starts with a clean slate.
+  const reviewPick = pickedParam === undefined ? null : pickedParam === '' ? -1 : Number(pickedParam);
+  return <QuestionView key={`${question.id}:${pickedParam ?? ''}`} question={question} reviewPick={reviewPick} />;
+}
+
+function QuestionView({ question, reviewPick }: { question: Question; reviewPick: number | null }) {
+  const palette = usePalette();
+  const { pro } = useEntitlement();
+  const progress = useProgress();
+  const [picked, setPicked] = useState<number | null>(reviewPick);
 
   const area = AREA_BY_ID[question.area];
   const siblings = questionsInArea(question.area);
   const position = siblings.findIndex((q) => q.id === question.id);
-  const next = siblings[position + 1];
+  const locked = !pro && !isFreeQuestion(question.id);
+  const next = siblings.slice(position + 1).find((q) => pro || isFreeQuestion(q.id));
+  const reviewing = reviewPick !== null;
   const answered = picked !== null;
+  const previous = progress.answers[question.id];
+
+  const choose = (index: 0 | 1 | 2 | 3) => {
+    setPicked(index);
+    recordAnswer(question.id, index);
+  };
 
   const goNext = () => {
     if (!next) return;
@@ -34,102 +75,94 @@ export default function QuestionScreen() {
     router.replace({ pathname: '/question/[id]', params: { id: next.id } });
   };
 
+  if (locked) {
+    return (
+      <>
+        <Stack.Screen options={{ title: area.name }} />
+        <Screen>
+          <Card>
+            <Badge label="PRO" />
+            <Text style={[styles.stem, { color: palette.text }]}>This question is part of Pro.</Text>
+            <Meta>
+              Pro opens all {siblings.length} questions in {area.name} and every other area, plus full-length mock
+              exams.
+            </Meta>
+            <Button title="See Pro" onPress={() => router.push('/pro')} />
+          </Card>
+        </Screen>
+      </>
+    );
+  }
+
+  const title = `Question ${position + 1} of ${siblings.length}`;
+  const blankInExam = reviewing && picked === -1;
+
   return (
     <>
-      <Stack.Screen options={{ title: `${area.name} · ${position + 1} of ${siblings.length}` }} />
-      <ScrollView contentContainerStyle={styles.content}>
-        <Text style={[styles.topic, { color: palette.muted }]}>{question.topic}</Text>
+      <Stack.Screen options={{ title }} />
+      <Screen>
+        <Row style={styles.topRow}>
+          <Meta style={styles.flex}>
+            {area.name} · <Text style={styles.topic}>{question.topic}</Text> · {question.id}
+          </Meta>
+          {reviewing && <Badge label="EXAM REVIEW" color={palette.warn} />}
+          {!reviewing && previous && !answered && (
+            <Badge
+              label={previous.correct ? 'ANSWERED RIGHT BEFORE' : 'ANSWERED WRONG BEFORE'}
+              color={previous.correct ? palette.correct : palette.wrong}
+            />
+          )}
+        </Row>
         <Text style={[styles.stem, { color: palette.text }]}>{question.stem}</Text>
 
-        <View style={styles.options}>
-          {question.options.map((option, index) => {
-            const isAnswer = index === question.answer;
-            const isPicked = index === picked;
-            let border = palette.border;
-            let background = palette.card;
-            if (answered && isAnswer) {
-              border = palette.correct;
-              background = tint(palette.correct);
-            } else if (answered && isPicked) {
-              border = palette.wrong;
-              background = tint(palette.wrong);
-            }
-            return (
-              <Pressable
-                key={LETTERS[index]}
-                disabled={answered}
-                onPress={() => setPicked(index)}
-                style={({ pressed }) => [
-                  styles.option,
-                  { borderColor: border, backgroundColor: background, opacity: pressed ? 0.7 : 1 },
-                ]}
-              >
-                <Text style={[styles.letter, { color: palette.muted }]}>{LETTERS[index]}</Text>
-                <Text style={[styles.optionText, { color: palette.text }]}>{option}</Text>
-              </Pressable>
-            );
-          })}
-        </View>
+        <Options
+          options={question.options}
+          answer={question.answer}
+          picked={answered && picked >= 0 ? picked : null}
+          reveal={answered}
+          onPick={choose}
+          disabled={answered}
+        />
 
         {answered && (
-          <View style={[styles.explanation, { backgroundColor: palette.card, borderColor: palette.border }]}>
+          <Card>
             <Text
-              style={[styles.verdict, { color: picked === question.answer ? palette.correct : palette.wrong }]}
+              style={[
+                styles.verdict,
+                { color: picked === question.answer ? palette.correct : blankInExam ? palette.warn : palette.wrong },
+              ]}
             >
-              {picked === question.answer ? 'Correct.' : `Not quite. The answer is ${LETTERS[question.answer]}.`}
+              {picked === question.answer
+                ? 'Correct.'
+                : blankInExam
+                  ? `Left blank in the exam. The answer is ${LETTERS[question.answer]}.`
+                  : `Not quite. The answer is ${LETTERS[question.answer]}.`}
             </Text>
             <Text style={[styles.body, { color: palette.text }]}>{question.explanation}</Text>
-            <Text style={[styles.handbook, { color: palette.muted }]}>Reference Handbook: {question.handbook}</Text>
-          </View>
+            <Meta>Reference Handbook: {question.handbook}</Meta>
+          </Card>
         )}
 
-        {answered && next && (
-          <Pressable
-            onPress={goNext}
-            style={({ pressed }) => [styles.next, { backgroundColor: palette.accent, opacity: pressed ? 0.8 : 1 }]}
-          >
-            <Text style={[styles.nextText, { color: palette.onAccent }]}>Next question</Text>
-          </Pressable>
+        {answered && !reviewing && next && <Button title="Next question" onPress={goNext} />}
+        {answered && !reviewing && !next && (
+          <View style={styles.doneBox}>
+            <Meta style={styles.done}>That was the last open question in this area.</Meta>
+            <Button title="Back to areas" kind="secondary" onPress={() => router.dismissTo('/')} />
+          </View>
         )}
-        {answered && !next && (
-          <Text style={[styles.done, { color: palette.muted }]}>Last question in this area.</Text>
-        )}
-      </ScrollView>
+        {reviewing && <Button title="Back to results" kind="secondary" onPress={() => router.back()} />}
+      </Screen>
     </>
   );
 }
 
-/** A light wash of a colour for an option background, 20% opacity. */
-function tint(hex: string): string {
-  return `${hex}33`;
-}
-
 const styles = StyleSheet.create({
-  center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  content: { padding: spacing.m, gap: spacing.m },
-  topic: { fontSize: 13, textTransform: 'capitalize' },
-  stem: { fontSize: 18, lineHeight: 26 },
-  options: { gap: spacing.s },
-  option: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: spacing.m,
-    padding: spacing.m,
-    borderRadius: 12,
-    borderWidth: 1,
-  },
-  letter: { fontSize: 16, fontWeight: '700', width: 18 },
-  optionText: { flex: 1, fontSize: 16, lineHeight: 22 },
-  explanation: {
-    padding: spacing.m,
-    borderRadius: 12,
-    borderWidth: StyleSheet.hairlineWidth,
-    gap: spacing.s,
-  },
+  flex: { flex: 1 },
+  topRow: { justifyContent: 'space-between', flexWrap: 'wrap' },
+  topic: { textTransform: 'capitalize' },
+  stem: { fontSize: 18, lineHeight: 27 },
   verdict: { fontSize: 16, fontWeight: '700' },
-  body: { fontSize: 15, lineHeight: 22 },
-  handbook: { fontSize: 13, marginTop: spacing.xs },
-  next: { padding: spacing.m, borderRadius: 12, alignItems: 'center' },
-  nextText: { fontSize: 16, fontWeight: '600' },
-  done: { textAlign: 'center', fontSize: 14 },
+  body: { fontSize: 15, lineHeight: 23 },
+  doneBox: { gap: spacing.s },
+  done: { textAlign: 'center' },
 });

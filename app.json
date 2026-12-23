@@ -23,7 +23,11 @@
     },
     "web": {
       "output": "static",
-      "favicon": "./assets/images/favicon.png"
+      "favicon": "./assets/images/favicon.png",
+      "name": "FE Electrical Exam Prep",
+      "shortName": "FE Prep",
+      "description": "Original practice questions and timed mock exams for the FE Electrical and Computer exam.",
+      "themeColor": "#1F6FEB"
     },
     "plugins": [
       "expo-router",
@@ -38,7 +42,8 @@
     ],
     "experiments": {
       "typedRoutes": true,
-      "reactCompiler": true
+      "reactCompiler": true,
+      "baseUrl": "/fe-electrical-prep"
     }
   }
 }

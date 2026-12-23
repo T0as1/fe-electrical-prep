@@ -8,7 +8,8 @@
       17
     ],
     "launch": 33,
-    "month3": 66
+    "month3": 66,
+    "free": 3
   },
   {
     "id": "prob",
@@ -19,7 +20,8 @@
       6
     ],
     "launch": 12,
-    "month3": 24
+    "month3": 24,
+    "free": 1
   },
   {
     "id": "ethics",
@@ -30,7 +32,8 @@
       6
     ],
     "launch": 12,
-    "month3": 24
+    "month3": 24,
+    "free": 1
   },
   {
     "id": "econ",
@@ -41,7 +44,8 @@
       8
     ],
     "launch": 15,
-    "month3": 30
+    "month3": 30,
+    "free": 2
   },
   {
     "id": "materials",
@@ -52,7 +56,8 @@
       6
     ],
     "launch": 12,
-    "month3": 24
+    "month3": 24,
+    "free": 1
   },
   {
     "id": "circuits",
@@ -63,7 +68,8 @@
       17
     ],
     "launch": 33,
-    "month3": 66
+    "month3": 66,
+    "free": 3
   },
   {
     "id": "linear",
@@ -74,7 +80,8 @@
       8
     ],
     "launch": 15,
-    "month3": 30
+    "month3": 30,
+    "free": 2
   },
   {
     "id": "signal",
@@ -85,7 +92,8 @@
       8
     ],
     "launch": 15,
-    "month3": 30
+    "month3": 30,
+    "free": 2
   },
   {
     "id": "electronics",
@@ -96,7 +104,8 @@
       11
     ],
     "launch": 21,
-    "month3": 42
+    "month3": 42,
+    "free": 2
   },
   {
     "id": "power",
@@ -107,7 +116,8 @@
       12
     ],
     "launch": 24,
-    "month3": 48
+    "month3": 48,
+    "free": 2
   },
   {
     "id": "em",
@@ -118,7 +128,8 @@
       6
     ],
     "launch": 12,
-    "month3": 24
+    "month3": 24,
+    "free": 1
   },
   {
     "id": "controls",
@@ -129,7 +140,8 @@
       9
     ],
     "launch": 18,
-    "month3": 36
+    "month3": 36,
+    "free": 2
   },
   {
     "id": "comms",
@@ -140,7 +152,8 @@
       8
     ],
     "launch": 15,
-    "month3": 30
+    "month3": 30,
+    "free": 2
   },
   {
     "id": "networks",
@@ -151,7 +164,8 @@
       6
     ],
     "launch": 12,
-    "month3": 24
+    "month3": 24,
+    "free": 1
   },
   {
     "id": "digital",
@@ -162,7 +176,8 @@
       12
     ],
     "launch": 24,
-    "month3": 48
+    "month3": 48,
+    "free": 2
   },
   {
     "id": "computer",
@@ -173,7 +188,8 @@
       8
     ],
     "launch": 15,
-    "month3": 30
+    "month3": 30,
+    "free": 2
   },
   {
     "id": "software",
@@ -184,6 +200,7 @@
       6
     ],
     "launch": 12,
-    "month3": 24
+    "month3": 24,
+    "free": 1
   }
 ]

@@ -6,6 +6,8 @@ Not affiliated with or endorsed by NCEES. All questions are original.
 
 The plan, pricing, timeline and rules live in the launch-plan doc; this file is only about running the code.
 
+**Live on the web:** https://t0as1.github.io/fe-electrical-prep/ (rebuilt by GitHub Actions on every push to `main`; the beta shows draft questions, see `.github/workflows/web.yml`).
+
 ## Run it on your phone (first time, about 15 minutes)
 
 1. Install [Node.js LTS](https://nodejs.org) and [Git](https://git-scm.com) on the laptop.
@@ -32,9 +34,18 @@ To look at it in a browser instead: `npx expo start --web`.
 | `npx expo start` | Dev server for Expo Go and the browser |
 | `npm run validate` | Checks every question in the bank and prints the count per area |
 | `npm run typecheck` | TypeScript check |
-| `npm run check` | Both of the above, run before every commit |
+| `npm run lint` | ESLint with Expo's rules |
+| `npm run check` | All three of the above, run before every commit (the deploy runs it too) |
+| `npm run build:web` | Exports the web app to `dist/` (set `EXPO_PUBLIC_INCLUDE_DRAFTS=1` to include drafts) |
+| `npm run serve:web` | Serves `dist/` locally the way GitHub Pages will, at http://localhost:8787/fe-electrical-prep/ |
 
-Purchases (RevenueCat) need a development build, not Expo Go; that comes in build week with `npx eas-cli@latest build --platform android --profile development`.
+Store purchases (RevenueCat) need a development build, not Expo Go; that comes with `npx eas-cli@latest build --platform android --profile development`.
+
+## Free, Pro and payments
+
+Free: the first few questions of every area (`free` in `src/data/areas.json`, 30 in all) and a 20-question mini exam drawn from them. Pro: the whole bank and exams of 55 and 110 questions.
+
+On the web, Pro is a license key sold through [Polar](https://polar.sh) (merchant of record: it handles payment and sales tax, and pays out to an Egyptian bank through Stripe Connect). The app checks keys against Polar's public validation endpoint, so there is no server of ours. To switch sales on: create the Polar organization and three products (monthly subscription, 3-month and 6-month one-time passes), each with a License Keys benefit (the passes with an expiry of 90 and 180 days), then paste the organization id and the three checkout links into `src/pro/config.json` and push. Until then the Pro screen says "Not on sale yet". On Android and iOS, Pro will go through the stores via RevenueCat; `storeEntitlement()` in `src/pro/entitlements.ts` is where that plugs in.
 
 ## Layout
 
@@ -42,15 +53,29 @@ Purchases (RevenueCat) need a development build, not Expo Go; that comes in buil
 app.json                     app name, package name, icons, splash
 src/app/                     screens (Expo Router: one file per screen)
   _layout.tsx                navigation stack
-  index.tsx                  home: the 17 areas with their question counts
-  area/[id].tsx              questions in one area
-  question/[id].tsx          one question: answer, explanation, next
-src/data/areas.json          the 17 exam areas, official ranges, bank targets
+  +html.tsx                  the HTML shell of the web pages
+  index.tsx                  home: progress, mock exam, the 17 areas
+  area/[id].tsx              questions in one area (pre-rendered per area on the web)
+  question/[id].tsx          one question: answer, explanation, next (pre-rendered per question)
+  exam/index.tsx             pick an exam size; past exams
+  exam/run.tsx               the timed exam
+  exam/result/[id].tsx       score, results by area, review every question
+  pro.tsx                    plans, license key
+  settings.tsx               about, reset, privacy, contact
+src/data/areas.json          the 17 exam areas, official ranges, bank targets, free counts
 src/data/bank/questions.json the question bank
 src/data/types.ts            the question record, documented
-src/data/bank.ts             loads the bank (drafts only in development builds)
+src/data/bank.ts             loads the bank (drafts in development and in the web beta)
+src/exam/                    exam generator (exam proportions, timing) and the in-progress session
+src/pro/                     free/Pro entitlements, Polar license keys, config.json
+src/store/                   progress saved on the device (AsyncStorage; localStorage on the web)
+src/ui/                      shared components: Screen, Card, Button, Options, ProgressBar
 src/theme.ts                 colours and spacing, light and dark
+public/                      copied as-is into the web build: privacy.html, robots.txt
 scripts/validate-bank.mjs    the bank checker behind npm run validate
+scripts/sitemap.mjs          sitemap.xml and 404.html for the web build
+tools/bank/                  the Python generators that wrote the bank, arithmetic computed in code
+.github/workflows/web.yml    builds and deploys the web app to GitHub Pages
 ```
 
 ## Adding questions

@@ -28,6 +28,9 @@ if (!Array.isArray(bank.questions)) {
   report();
 }
 
+const freeTotal = areas.reduce((n, a) => n + (a.free ?? 0), 0);
+if (freeTotal !== 30) errors.push(`free questions across areas must total 30, got ${freeTotal}`);
+
 const seen = new Set();
 const textFields = ['topic', 'stem', 'explanation', 'handbook'];
 
@@ -101,7 +104,9 @@ function report() {
   }
   const total = bank.questions?.length ?? 0;
   const approved = (bank.questions ?? []).filter((q) => q.status === 'approved').length;
-  console.log(`${''.padEnd(46)} ${String(total).padStart(7)} ${String(approved).padStart(9)} ${String(launch).padStart(7)}\n`);
+  console.log(
+    `${''.padEnd(46)} ${String(total).padStart(7)} ${String(approved).padStart(9)} ${String(launch).padStart(7)}\n`,
+  );
 
   if (errors.length > 0) {
     console.error(`${errors.length} problem${errors.length === 1 ? '' : 's'}:`);

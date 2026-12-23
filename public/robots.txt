@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://t0as1.github.io/fe-electrical-prep/sitemap.xml

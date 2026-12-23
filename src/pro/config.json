@@ -1,0 +1,16 @@
+{
+  "_comment": "Web purchases go through Polar (polar.sh), the merchant of record. Fill these in from the Polar dashboard: the organization id (Settings → General), and one checkout link per product. Empty strings mean 'not on sale yet' and the Pro screen says so. These values are public identifiers, safe to commit.",
+  "polarOrganizationId": "",
+  "polarBenefitId": "",
+  "checkout": {
+    "monthly": "",
+    "pass3": "",
+    "pass6": ""
+  },
+  "prices": {
+    "monthly": "$19.99 / month",
+    "pass3": "$39.99 once",
+    "pass6": "$59.99 once"
+  },
+  "supportEmail": ""
+}
