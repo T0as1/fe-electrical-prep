@@ -90,17 +90,17 @@
       "id": "materials-001",
       "area": "materials",
       "topic": "resistance and temperature",
-      "stem": "A copper winding measures 10.0 Ω at 20 °C. With a temperature coefficient of resistance of 0.00393 per °C, its resistance at 70 °C is most nearly:",
+      "stem": "A motor winding measures 10.0 Ω at 20 °C. After an hour of running it measures 12.4 Ω. With α = 0.00393 per °C for copper, the winding's temperature is most nearly:",
       "options": [
-        "10.2 Ω",
-        "12.0 Ω",
-        "12.8 Ω",
-        "13.9 Ω"
+        "50.5 °C",
+        "61.1 °C",
+        "81.1 °C",
+        "631 °C"
       ],
-      "answer": 1,
-      "explanation": "R = R₀ [1 + α (T − T₀)] = 10.0 × [1 + 0.00393 × (70 − 20)] = 10.0 × 1.1965 = 11.97 Ω, most nearly 12.0 Ω.",
-      "handbook": "Properties of Electrical Materials, resistivity and its temperature coefficient",
-      "difficulty": 1,
+      "answer": 2,
+      "explanation": "R = R₂₀[1 + α(T − 20)], so T − 20 = (R/R₂₀ − 1)/α = (1.24 − 1)/0.00393 = 61.1 °C, and T = 20 + 61.1 = 81.1 °C. This resistance method is how winding temperature is measured in practice, since a thermometer cannot reach the hot spot inside the slots. The option 61.1 °C is the rise, not the temperature; 631 °C forgets to divide the change by the reference resistance.",
+      "handbook": "Properties of Electrical Materials, temperature coefficient of resistance (winding temperature by resistance)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
@@ -147,17 +147,17 @@
       "id": "software-001",
       "area": "software",
       "topic": "algorithm complexity",
-      "stem": "The worst-case time complexity of binary search on a sorted array of n elements is:",
+      "stem": "For an input of n = 10⁶ items, an O(n²) algorithm needs roughly how many times as many basic operations as an O(n log₂ n) algorithm (taking the constants as equal)?",
       "options": [
-        "O(1)",
-        "O(log n)",
-        "O(n)",
-        "O(n log n)"
+        "19.9",
+        "50,200",
+        "500,000",
+        "1,000,000"
       ],
       "answer": 1,
-      "explanation": "Each comparison halves the range still to be searched, so at most ⌈log₂ n⌉ + 1 comparisons are needed. Linear search is O(n); sorting the array first would be O(n log n).",
-      "handbook": "Software Engineering, algorithms and complexity (big-O notation)",
-      "difficulty": 1,
+      "explanation": "The ratio is n²/(n log₂ n) = n/log₂ n. With n = 10⁶, log₂ 10⁶ ≈ 19.9, so the ratio is 10⁶/19.9 ≈ 50,200. At a billion operations a second the n log n algorithm finishes in about 0.02 s and the quadratic one in about 16.7 minutes. That gap is why sorting uses merge sort, heapsort or quicksort (n log n on average) rather than bubble or insertion sort (n²) once the data is large. The option 19.9 is the logarithm alone; 1,000,000 forgets to divide by it.",
+      "handbook": "Software Engineering, algorithm analysis (comparing growth rates)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
@@ -166,12 +166,12 @@
       "topic": "first-order low-pass filter",
       "stem": "A first-order RC low-pass filter has R = 10 kΩ and C = 0.1 µF. A 1.0 V peak sinusoid at twice the cutoff frequency is applied. The output amplitude and its phase relative to the input are most nearly:",
       "options": [
-        "0.447 V, lagging by 63.4°",
         "0.707 V, lagging by 45°",
         "0.5 V, lagging by 63.4°",
-        "0.447 V, leading by 63.4°"
+        "0.447 V, leading by 63.4°",
+        "0.447 V, lagging by 63.4°"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "The cutoff is f_c = 1/(2πRC) = 1/(2π × 10⁴ × 10⁻⁷) = 159 Hz. For a first-order low-pass, |H| = 1/√(1 + (f/f_c)²) and ∠H = −arctan(f/f_c). At f = 2f_c: |H| = 1/√5 = 0.447, so the output is 0.447 V peak, and the phase is −arctan 2 = −63.4°: the output lags. The option 0.707 V, 45° is the response at the cutoff itself; 0.5 V would be the straight-line asymptote, which overstates the roll-off this close to the corner.",
       "handbook": "Linear Systems, frequency response (first-order low-pass magnitude and phase)",
       "difficulty": 2,
@@ -261,34 +261,34 @@
       "id": "power-002",
       "area": "power",
       "topic": "ideal transformer",
-      "stem": "An ideal 2,400 V / 240 V single-phase transformer supplies 24 A to a load on the 240 V side. The primary current is most nearly:",
+      "stem": "An ideal 2,400 V / 240 V single-phase transformer supplies 24 A at 0.8 power factor lagging to a load on the 240 V side. The primary current and the real power drawn from the 2,400 V supply are most nearly:",
       "options": [
-        "0.24 A",
-        "2.4 A",
-        "24 A",
-        "240 A"
+        "2.4 A and 4.61 kW",
+        "2.4 A and 5.76 kW",
+        "240 A and 4.61 kW",
+        "1.92 A and 4.61 kW"
       ],
-      "answer": 1,
-      "explanation": "The turns ratio is a = 2,400 / 240 = 10, and current scales inversely: I_primary = I_secondary / a = 24 / 10 = 2.4 A. Power is conserved: 240 V × 24 A = 2,400 V × 2.4 A = 5.76 kVA.",
-      "handbook": "Power Systems, ideal transformer relations",
-      "difficulty": 1,
+      "answer": 0,
+      "explanation": "The turns ratio is a = 2,400/240 = 10. Current scales inversely with voltage, so the primary current is 24/10 = 2.4 A, at the same 0.8 lagging power factor (an ideal transformer changes neither phase angle nor power). The load takes S = 240 × 24 = 5.76 kVA and P = S × 0.8 = 4.61 kW, and the primary supplies exactly that: 2,400 × 2.4 × 0.8 = 4.61 kW. The option 5.76 kW is the apparent power; 240 A multiplies by the turns ratio instead of dividing; 1.92 A wrongly applies the power factor to the current itself.",
+      "handbook": "Power Systems, transformers (ideal transformer currents, real and apparent power)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
       "id": "em-001",
       "area": "em",
-      "topic": "capacitance",
-      "stem": "A parallel-plate capacitor has plates of area 0.010 m² separated by 1.0 mm of a dielectric with relative permittivity 4. Its capacitance is most nearly:",
+      "topic": "capacitance and energy",
+      "stem": "A parallel-plate capacitor with plates of 0.010 m² separated by 1.0 mm of dielectric (ε_r = 3) is charged to 100 V and then disconnected from the source. The dielectric is then slid out. The voltage across the plates becomes most nearly:",
       "options": [
-        "35.4 pF",
-        "88.5 pF",
-        "354 pF",
-        "1,416 pF"
+        "33.3 V",
+        "100 V",
+        "300 V",
+        "900 V"
       ],
       "answer": 2,
-      "explanation": "C = ε_r ε₀ A / d = 4 × 8.854 × 10⁻¹² × 0.010 / 0.001 = 3.54 × 10⁻¹⁰ F = 354 pF. The option 88.5 pF forgets ε_r; 35.4 pF uses a 1 cm gap.",
-      "handbook": "Electromagnetics, electrostatics (parallel-plate capacitance)",
-      "difficulty": 1,
+      "explanation": "With the dielectric, C = ε_r ε₀ A/d = 3 × 8.854 × 10⁻¹² × 0.010/0.001 = 266 pF, so the stored charge is Q = CV = 26.6 nC. Disconnected, that charge has nowhere to go. Without the dielectric C falls to 88.5 pF, and V = Q/C rises to 300 V, three times the original. The stored energy ½CV² rises from 1.33 µJ to 3.98 µJ; the difference is the work done pulling the dielectric out against the field's attraction. Had the source stayed connected the voltage would have stayed at 100 V and the charge would have fallen to a third. The option 33.3 V has the ratio upside down.",
+      "handbook": "Electromagnetics, electrostatics (parallel-plate capacitor, dielectric, charge conservation)",
+      "difficulty": 3,
       "status": "draft"
     },
     {
@@ -312,17 +312,17 @@
       "id": "comms-001",
       "area": "comms",
       "topic": "amplitude modulation",
-      "stem": "A 10 V peak carrier is amplitude-modulated by a single 6 V peak tone. The modulation index is most nearly:",
+      "stem": "On an oscilloscope, an AM waveform's envelope swings between a maximum of 16 V and a minimum of 4 V. The modulation index, and the fraction of the total transmitted power carried in the sidebands, are most nearly:",
       "options": [
-        "0.36",
-        "0.60",
-        "1.60",
-        "1.67"
+        "0.6 and 15.3%",
+        "0.6 and 18%",
+        "0.25 and 15.3%",
+        "0.6 and 50%"
       ],
-      "answer": 1,
-      "explanation": "m = A_m / A_c = 6 / 10 = 0.60. The total transmitted power is then P_c (1 + m² / 2) = 1.18 P_c. The option 1.67 inverts the ratio; 0.36 squares it.",
-      "handbook": "Communications, amplitude modulation (modulation index, sideband power)",
-      "difficulty": 1,
+      "answer": 0,
+      "explanation": "From the envelope, m = (V_max − V_min)/(V_max + V_min) = (16 − 4)/(16 + 4) = 0.6: the carrier amplitude is (16 + 4)/2 = 10 V and the modulating signal's peak is 6 V. The sidebands carry m²/2 = 0.18 of the carrier power, so the total is P_c(1 + m²/2) = 1.18P_c and the sideband share is 0.18/1.18 = 15.3%. Even at m = 1 the sidebands, which carry all the information, get only a third of the power; that inefficiency is why single-sideband and suppressed-carrier systems exist. The option 18% is the sideband power relative to the carrier, not to the total.",
+      "handbook": "Communications, amplitude modulation (modulation index from the envelope, power efficiency)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
@@ -345,18 +345,18 @@
     {
       "id": "digital-001",
       "area": "digital",
-      "topic": "number representation",
-      "stem": "The 8-bit two's-complement representation of −37 is:",
+      "topic": "two's complement arithmetic",
+      "stem": "In an 8-bit two's-complement adder, 5A₁₆ + C3₁₆ produces:",
       "options": [
-        "0x25",
-        "0xA5",
-        "0xDA",
-        "0xDB"
+        "1D₁₆ with the overflow flag set",
+        "11D₁₆, a 9-bit result that must be kept",
+        "E7₁₆: the operands cannot be added because their signs differ",
+        "1D₁₆ with the carry flag set and no overflow: 90 + (−61) = 29"
       ],
       "answer": 3,
-      "explanation": "37 in binary is 0010 0101 (0x25). Invert every bit: 1101 1010 (0xDA, the ones' complement). Add 1: 1101 1011 = 0xDB. The option 0xA5 is sign-magnitude, with only the sign bit set.",
-      "handbook": "Digital Systems, number systems (two's complement)",
-      "difficulty": 1,
+      "explanation": "5A₁₆ = 0101 1010 = +90; C3₁₆ = 1100 0011 has its top bit set, so it is negative: its two's complement is 3D₁₆ = 61, making it −61. The binary sum 0101 1010 + 1100 0011 = 1 0001 1101: the low eight bits are 1D₁₆ = +29, which is the right answer (90 − 61 = 29), and the ninth bit is the carry out, which is simply discarded in two's complement. There is no overflow because the operands have opposite signs; overflow is only possible when two operands of the same sign give a result of the other sign. The carry flag matters for unsigned arithmetic (90 + 195 = 285 does not fit), not here.",
+      "handbook": "Digital Systems, number systems (two's-complement addition, carry versus overflow)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
@@ -612,12 +612,12 @@
       "topic": "Thevenin equivalent and load power",
       "stem": "A source has a Thevenin equivalent of 16 V in series with 4 Ω. A 12 Ω load is connected across its terminals. The power in the load, and the fraction of the maximum power this source could deliver to any load, are most nearly:",
       "options": [
-        "12 W, 75% of the maximum",
         "12 W, 100% of the maximum",
         "21.3 W, 133% of the maximum",
-        "16 W, 75% of the maximum"
+        "16 W, 75% of the maximum",
+        "12 W, 75% of the maximum"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "The load current is I = 16/(4 + 12) = 1 A, so P_L = I²R_L = 1² × 12 = 12 W (the load voltage is 12 V, three-quarters of the open-circuit 16 V). The most any load can take is P_max = V_th²/(4R_th) = 256/16 = 16 W, with R_L = R_th = 4 Ω. So the 12 Ω load gets 12/16 = 75% of the maximum, at a far better efficiency (75% of the source's power reaches it, against 50% at the matched load). The option 21.3 W puts the full 16 V across the load, forgetting the 4 Ω.",
       "handbook": "Circuit Analysis, Thevenin equivalent (load power, maximum power transfer)",
       "difficulty": 2,
@@ -754,12 +754,12 @@
       "topic": "AC power",
       "stem": "In a circuit, v(t) = 10 cos(ωt + 40°) V and i(t) = 2 cos(ωt − 20°) A. The average power delivered and the power factor are most nearly:",
       "options": [
-        "5 W at 0.5 lagging",
         "10 W at 0.5 lagging",
         "5 W at 0.5 leading",
-        "10 W at 1.0"
+        "10 W at 1.0",
+        "5 W at 0.5 lagging"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "The current lags the voltage by 40° − (−20°) = 60°, so the load is inductive and the power factor is cos 60° = 0.5 lagging. With peak values, P = ½ V_m I_m cos θ = ½ × 10 × 2 × 0.5 = 5 W (the same as V_rms I_rms cos θ). The apparent power is ½ × 10 × 2 = 10 VA and the reactive power is 10 sin 60° = 8.66 var. The option 10 W forgets the ½ that peak values need; 'leading' would need the current ahead of the voltage.",
       "handbook": "Circuit Analysis, AC power (phase difference, power factor, average power)",
       "difficulty": 2,
@@ -873,12 +873,12 @@
       "topic": "series RLC impedance",
       "stem": "A series circuit has R = 50 Ω, L = 0.1 H and C = 20 µF and operates at ω = 1,000 rad/s. Its impedance is most nearly:",
       "options": [
-        "70.7 ∠45° Ω",
         "100 ∠0° Ω",
         "158 ∠71.6° Ω",
-        "70.7 ∠−45° Ω"
+        "70.7 ∠−45° Ω",
+        "70.7 ∠45° Ω"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "X_L = ωL = 1,000 × 0.1 = 100 Ω and X_C = 1/(ωC) = 1/(1,000 × 20 × 10⁻⁶) = 50 Ω. Z = R + j(X_L − X_C) = 50 + j(100 − 50) = 50 + j50 Ω = 70.7 ∠45° Ω; the net reactance is inductive. The option 158 ∠71.6° Ω adds the reactances instead of subtracting; 100 ∠0° Ω adds resistance and reactance arithmetically.",
       "handbook": "Circuit Analysis, impedance of series RLC circuits",
       "difficulty": 2,
@@ -972,18 +972,18 @@
     {
       "id": "digital-002",
       "area": "digital",
-      "topic": "number systems",
-      "stem": "The binary number 1011 0110 1100 written in hexadecimal is:",
+      "topic": "number base conversion",
+      "stem": "The hexadecimal number 3A7₁₆ written in octal and in decimal is:",
       "options": [
-        "0xB6C",
-        "0xD6C",
-        "0xB3C",
-        "0x5B6"
+        "1647₈ and 936",
+        "7247₈ and 935",
+        "1647₈ and 935",
+        "3247₈ and 919"
       ],
-      "answer": 0,
-      "explanation": "Group the bits in fours from the right and convert each group: 1011 = B, 0110 = 6, 1100 = C, so the number is 0xB6C (2,924 in decimal). 0xD6C misreads the first group as 1101; 0x5B6 is what you get by shifting the grouping one bit.",
-      "handbook": "Digital Systems, number systems (binary and hexadecimal)",
-      "difficulty": 1,
+      "answer": 2,
+      "explanation": "Go through binary: 3A7₁₆ = 0011 1010 0111₂. Regroup the same bits in threes from the right for octal: 001 110 100 111 = 1647₈. For decimal, weight the hex digits: 3 × 256 + 10 × 16 + 7 = 768 + 160 + 7 = 935. Check the octal: 1 × 512 + 6 × 64 + 4 × 8 + 7 = 512 + 384 + 32 + 7 = 935. The option 7247₈ groups the bits from the left instead of the right.",
+      "handbook": "Digital Systems, number systems (hexadecimal, octal and decimal conversion)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
@@ -1006,18 +1006,18 @@
     {
       "id": "digital-004",
       "area": "digital",
-      "topic": "binary-coded decimal",
-      "stem": "The decimal number 59 written in 8421 BCD is:",
+      "topic": "BCD arithmetic",
+      "stem": "Two BCD numbers, 59 (0101 1001) and 27 (0010 0111), are added in a 4-bit binary adder with BCD correction. The corrected result is:",
       "options": [
-        "0011 1011",
-        "0101 1001",
-        "0101 1010",
-        "1001 0101"
+        "1000 0000 (80)",
+        "0111 0110 (76)",
+        "0101 0110 (56)",
+        "1000 0110 (86)"
       ],
-      "answer": 1,
-      "explanation": "BCD codes each decimal digit separately in four bits: 5 = 0101 and 9 = 1001, so 59 is 0101 1001. 0011 1011 is the plain binary value of 59, which is not BCD; 1001 0101 is the digits in the wrong order (95); 0101 1010 contains 1010, which is not a valid BCD digit.",
-      "handbook": "Digital Systems, number systems (BCD)",
-      "difficulty": 1,
+      "answer": 3,
+      "explanation": "Add the units digits in binary: 1001 + 0111 = 1 0000, that is 16. Any digit sum above 9 (or one that produced a carry) is out of the BCD range, so add 6: 0000 + 0110 = 0110 with the carry 1 passed to the tens. Tens: 0101 + 0010 + 1 (carry) = 1000, which is 8 and needs no correction. The result is 1000 0110, the BCD code for 86, as 59 + 27 should be. The option 1000 0000 is the raw binary sum 0x80 = 128 before correction, which read as BCD would be the meaningless 80; the +6 correction skips the six unused codes 1010 to 1111.",
+      "handbook": "Digital Systems, number systems (BCD addition and correction)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
@@ -1026,12 +1026,12 @@
       "topic": "two's complement overflow",
       "stem": "In 8-bit two's-complement arithmetic, 0x7F + 0x01 gives the bit pattern 0x80. The result:",
       "options": [
+        "is −128, an overflow has occurred",
         "is +128, correct",
         "is −1, correct",
-        "is −128, an overflow has occurred",
         "is 0 with a carry out, correct"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "0x7F is +127, the largest positive 8-bit value. Adding 1 produces 1000 0000, which in two's complement is −128: two positive operands gave a negative sum, the signature of signed overflow. No carry out of the top bit occurs, so the carry flag does not catch it; the overflow flag (carry into the sign bit XOR carry out) does.",
       "handbook": "Digital Systems, number systems (overflow detection)",
       "difficulty": 2,
@@ -1041,84 +1041,84 @@
       "id": "digital-006",
       "area": "digital",
       "topic": "Boolean simplification",
-      "stem": "The Boolean expression AB + AB′ simplifies to:",
+      "stem": "The function F(A, B, C) = A′B′C + A′BC + AB′C + ABC′ + ABC simplifies to:",
       "options": [
-        "B",
-        "A + B",
-        "AB",
-        "A"
+        "AB + A′C",
+        "C",
+        "C + AB",
+        "AC + B"
       ],
-      "answer": 3,
-      "explanation": "Factor out A: A(B + B′). Since B + B′ = 1, the expression is A. This is the combining theorem, and it is the whole basis of Karnaugh-map grouping: two minterms that differ in one variable merge and that variable drops out.",
-      "handbook": "Digital Systems, Boolean algebra (combining theorem)",
-      "difficulty": 1,
+      "answer": 2,
+      "explanation": "List the minterms: A′B′C = m₁, A′BC = m₃, AB′C = m₅, ABC′ = m₆, ABC = m₇, so F = Σm(1, 3, 5, 6, 7). On a three-variable K-map the four cells with C = 1 (m₁, m₃, m₅, m₇) form a group of four, which is simply C, and m₆ pairs with m₇ as AB. So F = C + AB. Algebraically: the first four terms with C factor as C(A′B′ + A′B + AB′ + AB) = C, and ABC′ + ABC = AB. The option AB + A′C leaves out AB′C; C alone leaves out ABC′.",
+      "handbook": "Digital Systems, combinational logic (Karnaugh map simplification)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
       "id": "digital-007",
       "area": "digital",
-      "topic": "De Morgan's theorem",
-      "stem": "By De Morgan's theorem, the complement of (A + B) equals:",
+      "topic": "De Morgan's theorems",
+      "stem": "The complement of F = (A + B′)C + D′ is:",
       "options": [
-        "A′ + B′",
-        "AB",
-        "A′B′",
-        "A′ + B"
+        "F′ = (A′ + B)C′ + D",
+        "F′ = A′BC′D",
+        "F′ = (A′B)(C′)D",
+        "F′ = (A′B + C′)D"
       ],
-      "answer": 2,
-      "explanation": "De Morgan: the complement of a sum is the product of the complements, (A + B)′ = A′B′, and the complement of a product is the sum of the complements, (AB)′ = A′ + B′. In gate terms, a NOR gate is the same as an AND gate with inverted inputs. A′ + B′ is the complement of AB, not of A + B.",
+      "answer": 3,
+      "explanation": "Apply De Morgan's theorem from the outside in, swapping AND with OR and complementing each literal: F′ = [(A + B′)C]′ · (D′)′ = [(A + B′)′ + C′] · D = [A′B + C′] D. The option (A′ + B)C′ + D complements the literals but leaves the operators unchanged; A′BC′D ANDs everything, which is the complement of a different function, A + B′ + C + D′. A quick check: with D = 0, F = 1 for any A, B, C, so F′ must be 0 whenever D = 0, which only the first option guarantees.",
       "handbook": "Digital Systems, Boolean algebra (De Morgan's theorems)",
-      "difficulty": 1,
+      "difficulty": 2,
       "status": "draft"
     },
     {
       "id": "digital-008",
       "area": "digital",
-      "topic": "Boolean simplification",
-      "stem": "The Boolean expression A + A′B simplifies to:",
+      "topic": "Boolean algebra",
+      "stem": "The expression (A + B)(A + C) simplifies to:",
       "options": [
-        "A",
-        "B",
-        "A′B",
-        "A + B"
+        "A + BC",
+        "A + B + C",
+        "AB + AC",
+        "A"
       ],
-      "answer": 3,
-      "explanation": "Expand A as A(1 + B) = A + AB, then A + AB + A′B = A + B(A + A′) = A + B. Check with A = 1, B = 0: the expression is 1, which rules out B and A′B; with A = 0, B = 1 it is 1, which rules out A. The identity A + A′B = A + B is one of the most used in simplification.",
-      "handbook": "Digital Systems, Boolean algebra (absorption and simplification)",
-      "difficulty": 1,
+      "answer": 0,
+      "explanation": "Multiply out: (A + B)(A + C) = AA + AC + AB + BC = A + AC + AB + BC = A(1 + C + B) + BC = A + BC. This is the distributive law of Boolean algebra in its less familiar form, A + BC = (A + B)(A + C), which has no counterpart in ordinary arithmetic. A check with A = 0: the expression becomes BC, so the answer must reduce to BC when A = 0, which rules out A + B + C and A. AB + AC = A(B + C) is wrong when A = 0 and B = C = 1.",
+      "handbook": "Digital Systems, Boolean algebra (distributive law, absorption)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
       "id": "digital-009",
       "area": "digital",
-      "topic": "absorption",
-      "stem": "The Boolean expression A(A + B) simplifies to:",
+      "topic": "Boolean algebra",
+      "stem": "The expression A′B + AB′ + AB simplifies to:",
       "options": [
-        "A",
-        "B",
+        "A ⊕ B",
         "AB",
-        "A + B"
+        "A + B",
+        "A′ + B′"
       ],
-      "answer": 0,
-      "explanation": "Distribute: AA + AB = A + AB = A(1 + B) = A. This is the absorption theorem: a term absorbs any product that contains it. The dual form, A + AB = A, is proved the same way.",
-      "handbook": "Digital Systems, Boolean algebra (absorption theorem)",
-      "difficulty": 1,
+      "answer": 2,
+      "explanation": "Group the last two terms: AB′ + AB = A(B′ + B) = A, so the expression is A′B + A. Then A + A′B = (A + A′)(A + B) = A + B. Equivalently, the three minterms m₁, m₂, m₃ of two variables are all the cases except A = B = 0, which is exactly OR. A ⊕ B is only the first two terms, A′B + AB′; adding AB turns exclusive-OR into inclusive-OR. A′ + B′ is the NAND function, the complement of AB.",
+      "handbook": "Digital Systems, Boolean algebra (minterms, simplification)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
       "id": "digital-010",
       "area": "digital",
-      "topic": "exclusive OR",
-      "stem": "The output of a two-input XOR gate is 1 when:",
+      "topic": "parity",
+      "stem": "A serial link uses even parity. The parity bit appended to the data byte 1011 0110 is:",
       "options": [
-        "both inputs are 1",
-        "both inputs are 0",
-        "the inputs are different",
-        "at least one input is 1"
+        "0, because the byte has five 1s",
+        "1, because the byte has six 1s",
+        "0, because even parity means the bit is always 0",
+        "1, because the byte has five 1s"
       ],
-      "answer": 2,
-      "explanation": "XOR is 1 only when exactly one input is 1, that is, when the inputs differ: A ⊕ B = A′B + AB′. Both inputs 1 gives 0 (that is what separates XOR from OR), and both 0 gives 0. At least one input 1 describes OR. XOR is the sum bit of a half adder and the building block of parity circuits.",
-      "handbook": "Digital Systems, logic gates (XOR)",
+      "answer": 3,
+      "explanation": "Count the 1s in 1011 0110: 5. Even parity requires the nine bits together to hold an even number of 1s, so the parity bit must be 1, making six. The receiver recounts; if it finds an odd total, a single-bit error has occurred (two flipped bits would slip through, which is why parity only detects, and only odd numbers of, errors). A parity bit is an XOR of all the data bits: the XOR of five 1s is 1. With odd parity the bit would be 0 here.",
+      "handbook": "Digital Systems, error detection (parity bits)",
       "difficulty": 1,
       "status": "draft"
     },
@@ -1143,17 +1143,17 @@
       "id": "digital-012",
       "area": "digital",
       "topic": "Karnaugh maps",
-      "stem": "The function F(A, B, C) = Σm(0, 2, 4, 6) has the minimal sum-of-products form:",
+      "stem": "The function F(A, B, C, D) = Σm(0, 2, 8, 10) has the minimal sum-of-products form:",
       "options": [
-        "A′C′ + AC′",
-        "B′",
-        "A′B′ + AB′",
-        "C′"
+        "B′D′",
+        "A′B′D′ + AB′D′",
+        "B′ + D′",
+        "A′D′ + AD′"
       ],
-      "answer": 3,
-      "explanation": "Write the minterms in binary: m0 = 000, m2 = 010, m4 = 100, m6 = 110. A and B take every combination while C is always 0, so the four cells form one group of four on the K-map and F = C′. A′C′ + AC′ covers the same cells but is not minimal: it is two groups of two instead of one group of four.",
-      "handbook": "Digital Systems, logic minimization (Karnaugh maps)",
-      "difficulty": 1,
+      "answer": 0,
+      "explanation": "On a four-variable K-map (rows AB = 00, 01, 11, 10; columns CD = 00, 01, 11, 10) the four minterms are the four corners: m₀ (0000), m₂ (0010), m₈ (1000) and m₁₀ (1010). The map wraps round at its edges, so the four corners form one group of four. In all of them B = 0 and D = 0 while A and C take both values, so F = B′D′. The option A′B′D′ + AB′D′ uses two groups of two where one group of four fits; B′ + D′ would cover twelve cells; A′D′ + AD′ = D′ covers eight.",
+      "handbook": "Digital Systems, combinational logic (Karnaugh maps, wrap-around groups)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
@@ -1162,12 +1162,12 @@
       "topic": "Karnaugh maps",
       "stem": "The function F(A, B, C, D) = Σm(0, 1, 2, 3, 8, 9, 10, 11) has the minimal sum-of-products form:",
       "options": [
-        "B′",
         "A′B′ + AB′",
         "A′ + B′",
+        "B′",
         "C′D′ + CD"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Minterms 0 to 3 are A = 0, B = 0 with C and D taking all four values; minterms 8 to 11 are A = 1, B = 0 with the same. In every one of the eight cells B = 0, and every other variable takes both values, so the group of eight gives F = B′. A′B′ + AB′ is the same function written as two groups of four, which the combining theorem reduces to B′.",
       "handbook": "Digital Systems, logic minimization (Karnaugh maps, groups of eight)",
       "difficulty": 2,
@@ -1193,52 +1193,52 @@
     {
       "id": "digital-015",
       "area": "digital",
-      "topic": "binary counters",
-      "stem": "A 4-bit binary ripple counter is clocked at 1 MHz. The frequency of the signal at the most significant bit output is most nearly:",
+      "topic": "ripple counters",
+      "stem": "A 4-bit ripple (asynchronous) counter is built from flip-flops with a clock-to-output delay of 10 ns each. The highest clock frequency at which every count is settled before the next clock edge is most nearly:",
       "options": [
-        "62.5 kHz",
-        "125 kHz",
-        "250 kHz",
-        "500 kHz"
+        "1.56 MHz",
+        "25 MHz",
+        "33.3 MHz",
+        "100 MHz"
       ],
-      "answer": 0,
-      "explanation": "Each flip-flop in a ripple counter toggles at half the rate of the one before it, so the n-th stage divides the clock by 2ⁿ. The fourth stage (the MSB) runs at 1 MHz/16 = 62.5 kHz. 500 kHz is the first stage, 250 kHz the second and 125 kHz the third.",
-      "handbook": "Digital Systems, flip-flops and counters (frequency division)",
-      "difficulty": 1,
+      "answer": 1,
+      "explanation": "In a ripple counter each stage is clocked by the previous stage's output, so a change can take 4 × 10 = 40 ns to reach the last flip-flop. For the count to be valid before the next edge, the period must exceed 40 ns: f_max = 1/40 ns = 25 MHz. The MSB then toggles at f/16, 1.56 MHz. A synchronous counter clocks every stage at once and is limited by one flip-flop delay plus the next-state logic, so it could run close to 100 MHz; that is why ripple counters are kept for slow or low-power jobs. The option 33.3 MHz counts three stages instead of four.",
+      "handbook": "Digital Systems, sequential logic (ripple counter speed, propagation delay)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
       "id": "digital-016",
       "area": "digital",
-      "topic": "JK flip-flop",
-      "stem": "A JK flip-flop has J = 1 and K = 1 held at its inputs. On each active clock edge the output Q:",
+      "topic": "JK flip-flops",
+      "stem": "Three JK flip-flops, each with J = K = 1, are cascaded so that each stage's Q output clocks the next. With an 8 kHz clock on the first stage, the output of the third stage is a square wave of:",
       "options": [
-        "is set to 1",
-        "is reset to 0",
-        "toggles",
-        "is unchanged"
+        "1 kHz",
+        "2 kHz",
+        "2.67 kHz",
+        "24 kHz"
       ],
-      "answer": 2,
-      "explanation": "The JK characteristic table: J = K = 0 holds, J = 1 and K = 0 sets, J = 0 and K = 1 resets, and J = K = 1 toggles (Q⁺ = Q′). The toggle case is what makes a JK flip-flop a one-stage counter; the equivalent with a T flip-flop is T = 1.",
-      "handbook": "Digital Systems, flip-flops (JK characteristic table)",
-      "difficulty": 1,
+      "answer": 0,
+      "explanation": "With J = K = 1 a JK flip-flop toggles on every active clock edge, so its output is a square wave at half the clock frequency: 8 kHz becomes 4 kHz after the first stage, 2 kHz after the second and 1 kHz after the third. Three toggle stages divide by 2³ = 8; the chain is a 3-bit ripple counter, and the outputs read together count 0 to 7. Each output has a 50% duty cycle regardless of the input's duty cycle, which makes toggle stages useful for cleaning up clocks as well as dividing them. The option 2.67 kHz divides by 3 instead of by 2³.",
+      "handbook": "Digital Systems, sequential logic (toggle flip-flops, frequency division)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
       "id": "digital-017",
       "area": "digital",
-      "topic": "D flip-flop",
-      "stem": "For a positive-edge-triggered D flip-flop, the output Q after a rising clock edge is equal to:",
+      "topic": "flip-flop timing",
+      "stem": "A positive-edge-triggered D flip-flop has a setup time of 2 ns, a hold time of 1 ns and a clock-to-Q delay of 3 ns. Its D input changes from 0 to 1 just 1.5 ns before a rising clock edge and stays there. After the edge, Q:",
       "options": [
-        "the value of D at the moment of the rising edge",
-        "the value of D whenever the clock is high",
-        "the previous value of Q, inverted",
-        "the value of D at the next falling edge"
+        "may be 0, 1 or briefly undefined, because the setup time was violated",
+        "is 1 after the 3 ns clock-to-Q delay, since D was 1 at the edge",
+        "is 0, because D was not held for 1 ns before the edge",
+        "is 1 immediately at the edge, with no delay"
       ],
       "answer": 0,
-      "explanation": "An edge-triggered D flip-flop samples its D input only at the active (rising) clock edge and holds that value until the next active edge, provided D was stable for the setup time before the edge and the hold time after it. Following D whenever the clock is high describes a D latch, which is level-sensitive, not a flip-flop.",
-      "handbook": "Digital Systems, flip-flops (D flip-flop versus latch)",
-      "difficulty": 1,
+      "explanation": "The setup time is how long D must be stable before the edge: 2 ns. A change 1.5 ns before the edge violates it, so the flip-flop is not guaranteed to capture either value; it may settle to 0 or 1 after an unpredictable delay, or hover between levels for a while (metastability). Designs avoid this by making sure every path reaches D at least t_setup before the edge, and by passing truly asynchronous inputs through synchronizer flip-flops. Had D changed 2 ns or more before the edge and stayed for at least the 1 ns hold time afterward, Q would become 1 three nanoseconds after the edge. Hold time concerns changes after the edge, not before.",
+      "handbook": "Digital Systems, sequential logic (setup and hold times, metastability)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
@@ -1412,12 +1412,12 @@
       "topic": "inverse Laplace transform",
       "stem": "The inverse Laplace transform of X(s) = (s + 1)/(s² + 4s + 13) is:",
       "options": [
-        "e^(−2t)[cos 3t − (1/3) sin 3t] u(t)",
         "e^(−2t)[cos 3t + sin 3t] u(t)",
         "e^(−t) cos 3t u(t)",
-        "e^(−2t)[cos 3t − (1/3) sin 3t] for all t"
+        "e^(−2t)[cos 3t − (1/3) sin 3t] for all t",
+        "e^(−2t)[cos 3t − (1/3) sin 3t] u(t)"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Complete the square: s² + 4s + 13 = (s + 2)² + 9, so the poles are at s = −2 ± j3. Write the numerator in terms of (s + 2): s + 1 = (s + 2) − 1. Then X(s) = (s + 2)/[(s + 2)² + 3²] − (1/3) × 3/[(s + 2)² + 3²], and the table gives x(t) = e^(−2t)[cos 3t − (1/3) sin 3t] u(t): a damped oscillation at 3 rad/s decaying with time constant 0.5 s. The u(t) matters: Laplace transforms describe causal signals, zero for t < 0. The option with + sin 3t has the sign and the 1/3 wrong; e^(−t) cos 3t would need the poles at −1 ± j3.",
       "handbook": "Linear Systems, Laplace transforms (completing the square, damped sinusoids)",
       "difficulty": 3,
@@ -1548,12 +1548,12 @@
       "topic": "Bode plots",
       "stem": "On a Bode magnitude plot, a transfer function with a single real pole and no zeros has a high-frequency slope of:",
       "options": [
+        "−20 dB per decade",
         "−6 dB per decade",
         "−40 dB per decade",
-        "−20 dB per octave",
-        "−20 dB per decade"
+        "−20 dB per octave"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Each pole contributes −20 dB per decade (equivalently −6 dB per octave) above its corner frequency; each zero contributes +20 dB per decade. One pole therefore gives −20 dB/decade, two poles −40 dB/decade. −20 dB per octave would be a slope of about −66 dB per decade, which takes more than three poles.",
       "handbook": "Linear Systems, frequency response (Bode plot asymptotes)",
       "difficulty": 1,
@@ -1599,12 +1599,12 @@
       "topic": "second-order time response",
       "stem": "For the system G(s) = 25/(s² + 4s + 25) driven by a unit step, the peak time and the 2% settling time are most nearly:",
       "options": [
-        "t_p = 0.686 s, t_s = 2 s",
         "t_p = 0.628 s, t_s = 2 s",
         "t_p = 0.686 s, t_s = 0.8 s",
-        "t_p = 1.37 s, t_s = 1 s"
+        "t_p = 1.37 s, t_s = 1 s",
+        "t_p = 0.686 s, t_s = 2 s"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "ω_n = 5 rad/s and 2ζω_n = 4 give ζ = 0.4. The damped frequency is ω_d = ω_n√(1 − ζ²) = 5 × 0.917 = 4.58 rad/s, so the first peak comes at t_p = π/ω_d = 0.686 s. The envelope decays as e^(−ζω_n t) = e^(−2t), so the 2% settling time is t_s ≈ 4/(ζω_n) = 4/2 = 2 s. The overshoot is 25.4%. The option with t_p = 0.628 s uses ω_n instead of ω_d; t_s = 0.8 s forgets ζ.",
       "handbook": "Linear Systems, second-order systems (peak time, settling time)",
       "difficulty": 2,
@@ -1650,12 +1650,12 @@
       "topic": "difference equations",
       "stem": "A discrete-time system is described by y[n] = 0.5 y[n − 1] + x[n]. For a unit step input, the steady-state value of y[n] is:",
       "options": [
-        "2",
         "1",
+        "2",
         "0.5",
         "it grows without bound"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Take the z-transform: Y(z)(1 − 0.5z⁻¹) = X(z), so H(z) = 1/(1 − 0.5z⁻¹) = z/(z − 0.5), a single pole at z = 0.5, inside the unit circle, so the system is stable and a step input settles. At DC (z = 1) the gain is H(1) = 1/(1 − 0.5) = 2, so the step response tends to 2. Directly from the equation: in steady state y = 0.5y + 1 gives y = 2. The sequence is y[n] = 2 − (0.5)ⁿ: 1, 1.5, 1.75, 1.875, … The option 'grows without bound' would need the pole outside the unit circle, for example y[n] = 2y[n − 1] + x[n].",
       "handbook": "Signal Processing, discrete-time systems (difference equations, z-transform, DC gain)",
       "difficulty": 2,
@@ -1685,11 +1685,11 @@
       "stem": "The sequence x[n] = {1, 2, 1} (starting at n = 0) is applied to a system with impulse response h[n] = {1, 1}. The output y[n] = x[n] ∗ h[n] is:",
       "options": [
         "{1, 2, 1, 0}",
-        "{1, 3, 3, 1}",
         "{1, 3, 2}",
-        "{2, 4, 2}"
+        "{2, 4, 2}",
+        "{1, 3, 3, 1}"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Convolution of a length-3 and a length-2 sequence has length 3 + 2 − 1 = 4. Slide and add: y[0] = 1·1 = 1, y[1] = 1·1 + 2·1 = 3, y[2] = 2·1 + 1·1 = 3, y[3] = 1·1 = 1, so y = {1, 3, 3, 1}. Check: the sum of the output (8) equals the product of the sums of the inputs (4 × 2). The option {2, 4, 2} multiplies x[n] by the sum of h[n] instead of convolving.",
       "handbook": "Signal Processing, discrete-time convolution",
       "difficulty": 2,
@@ -1718,12 +1718,12 @@
       "topic": "convolution with an impulse",
       "stem": "The convolution of a signal x(t) with the shifted impulse δ(t − 2) equals:",
       "options": [
+        "x(t − 2)",
         "x(t + 2)",
         "2x(t)",
-        "x(2t)",
-        "x(t − 2)"
+        "x(2t)"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "The impulse is the identity of convolution, x(t) ∗ δ(t) = x(t), and a shifted impulse shifts the signal by the same amount: x(t) ∗ δ(t − 2) = x(t − 2), a delay of 2 s. This is why a system with impulse response δ(t − T) is a pure delay. x(t + 2) would be an advance, from δ(t + 2).",
       "handbook": "Signal Processing, continuous-time convolution (sifting property)",
       "difficulty": 1,
@@ -1769,12 +1769,12 @@
       "topic": "stability of discrete systems",
       "stem": "A causal, linear, time-invariant discrete-time system is stable if and only if:",
       "options": [
-        "all poles of H(z) lie inside the unit circle",
         "all poles of H(z) lie in the left half of the z-plane",
+        "all poles of H(z) lie inside the unit circle",
         "all zeros of H(z) lie inside the unit circle",
         "H(z) has more zeros than poles"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "For a causal discrete-time system, bounded-input bounded-output stability requires every pole of H(z) to have magnitude less than 1, so that each mode aⁿ decays. The left half-plane criterion belongs to continuous-time systems in the s-plane; the mapping z = e^(sT) sends the left half of the s-plane to the inside of the unit circle. Zeros affect the response's shape, not its stability.",
       "handbook": "Signal Processing, digital filters (stability and the unit circle)",
       "difficulty": 1,
@@ -1803,12 +1803,12 @@
       "topic": "bandpass filters",
       "stem": "A bandpass filter is centred at 1 kHz with a quality factor of 20. Its −3 dB bandwidth and its upper half-power frequency are most nearly:",
       "options": [
-        "50 Hz and 1,025 Hz",
         "50 Hz and 1,050 Hz",
         "20 kHz and 11,000 Hz",
-        "25 Hz and 1,012 Hz"
+        "25 Hz and 1,012 Hz",
+        "50 Hz and 1,025 Hz"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Q = f₀/BW, so BW = f₀/Q = 1,000/20 = 50 Hz. The half-power frequencies sit about BW/2 = 25 Hz either side of the centre: exactly, f₂ = BW/2 + √((BW/2)² + f₀²) = 25 + 1,000.3 = 1,025.3 Hz and f₁ = f₂ − BW = 975.31 Hz; the centre is their geometric mean, √(f₁f₂) = 1,000 Hz. For a high-Q filter the ±25 Hz approximation is as good as the exact answer. The option with 1,050 Hz puts the whole bandwidth above the centre.",
       "handbook": "Signal Processing, analog filters (bandpass quality factor, half-power frequencies)",
       "difficulty": 2,
@@ -1852,17 +1852,17 @@
       "id": "electronics-003",
       "area": "electronics",
       "topic": "semiconductor doping",
-      "stem": "Silicon is doped with a small amount of phosphorus, which has five valence electrons. The result is:",
+      "stem": "Silicon (n_i = 1.5 × 10¹⁰ cm⁻³ at room temperature) is doped with phosphorus at 10¹⁶ cm⁻³. The minority-carrier (hole) concentration is most nearly:",
       "options": [
-        "p-type silicon, with holes as the majority carriers",
-        "intrinsic silicon, with equal electron and hole concentrations",
-        "an insulator, because the extra electrons fill the valence band",
-        "n-type silicon, with electrons as the majority carriers"
+        "1.5 × 10¹⁰ cm⁻³",
+        "10¹⁶ cm⁻³",
+        "1.5 × 10⁻⁶ cm⁻³",
+        "2.25 × 10⁴ cm⁻³"
       ],
       "answer": 3,
-      "explanation": "A group V atom (phosphorus, arsenic, antimony) brings one more valence electron than silicon's four. The fifth electron is loosely bound and is donated to the conduction band, so the dopant is a donor and the material is n-type: electrons are the majority carriers, holes the minority. A group III atom such as boron does the opposite: it accepts an electron, leaves a hole, and makes p-type silicon.",
-      "handbook": "Electronics, solid-state fundamentals (donors and acceptors)",
-      "difficulty": 1,
+      "explanation": "Phosphorus has five valence electrons, so each atom donates one free electron: the material is n-type with n ≈ N_D = 10¹⁶ cm⁻³, a million times the intrinsic concentration. The mass-action law np = n_i² still holds in equilibrium, so p = n_i²/n = (1.5 × 10¹⁰)²/10¹⁶ = 2.25 × 10⁴ cm⁻³. Doping did not just add electrons; it suppressed the holes by the same factor it raised the electrons. The option 1.5 × 10¹⁰ cm⁻³ is the intrinsic value, right only for undoped silicon; 10¹⁶ cm⁻³ is the majority (electron) concentration.",
+      "handbook": "Electronics, semiconductor physics (doping, mass-action law, minority carriers)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
@@ -1920,34 +1920,34 @@
       "id": "electronics-007",
       "area": "electronics",
       "topic": "BJT operating regions",
-      "stem": "In a measured npn transistor circuit, the base-emitter junction is forward biased with a substantial base current, and V_CE is 0.15 V. The transistor is operating in the:",
+      "stem": "An npn transistor with β = 100 has a base current of 0.2 mA, a 1 kΩ collector resistor and a 10 V supply. The collector current and the region of operation are most nearly:",
       "options": [
-        "saturation region",
-        "active region",
-        "cutoff region",
-        "breakdown region"
+        "9.8 mA, saturated",
+        "20 mA, active",
+        "0.2 mA, cutoff",
+        "20 mA, saturated"
       ],
       "answer": 0,
-      "explanation": "With both junctions forward biased, V_CE collapses to about 0.1 to 0.3 V and the collector current is set by the external circuit, not by βI_B: that is saturation, the ON state of a transistor switch. In the active region V_CE is well above 0.3 V and I_C = βI_B; in cutoff there is no base current and no collector current.",
-      "handbook": "Electronics, discrete devices (BJT regions of operation)",
-      "difficulty": 1,
+      "explanation": "Assume the active region first: I_C = βI_B = 100 × 0.2 mA = 20 mA would drop 20 V across the 1 kΩ, leaving V_CE = 10 − 20 = −10 V, which is impossible. The assumption fails: the transistor saturates, V_CE collapses to about 0.2 V, and the collector current is set by the external circuit, I_C = (10 − 0.2)/1 kΩ = 9.8 mA. In saturation I_C/I_B = 49, well below β. A transistor used as a switch is driven this way on purpose, with a base current several times I_C(sat)/β to make sure it stays saturated. The option 20 mA, active, is what the formula gives before the supply-voltage check.",
+      "handbook": "Electronics, bipolar transistors (active versus saturation, the supply check)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
       "id": "electronics-008",
       "area": "electronics",
-      "topic": "MOSFET saturation current",
-      "stem": "An n-channel enhancement MOSFET has threshold voltage V_t = 1 V and conduction parameter K = 0.5 mA/V², with I_D = K(V_GS − V_t)² in saturation. With V_GS = 3 V and V_DS = 5 V, the drain current is most nearly:",
+      "topic": "MOSFET small-signal gain",
+      "stem": "An n-channel MOSFET with V_t = 1 V and K = 0.5 mA/V² (I_D = K(V_GS − V_t)² in saturation) is biased at V_GS = 3 V with a 2 kΩ drain resistor and a 10 V supply. The small-signal voltage gain v_out/v_in of the common-source stage is most nearly:",
       "options": [
-        "1 mA",
-        "2 mA",
-        "4 mA",
-        "4.5 mA"
+        "−8",
+        "−4",
+        "−2",
+        "4"
       ],
       "answer": 1,
-      "explanation": "Check the region first: V_DS = 5 V exceeds V_GS − V_t = 2 V, so the device is in saturation. I_D = K(V_GS − V_t)² = 0.5 mA/V² × (3 − 1)² = 2 mA. The option 1 mA forgets to square the overdrive voltage; 4.5 mA forgets to subtract the threshold.",
-      "handbook": "Electronics, discrete devices (MOSFET saturation-region current)",
-      "difficulty": 1,
+      "explanation": "Bias first: I_D = 0.5(3 − 1)² = 2 mA, so V_DS = 10 − 2 × 2 = 6 V, which exceeds V_GS − V_t = 2 V, confirming saturation. The transconductance is g_m = dI_D/dV_GS = 2K(V_GS − V_t) = 2 × 0.5 × 2 = 2 mA/V. A common-source stage with the output at the drain has A_v = −g_m R_D = −2 × 2 = −4: the output is inverted and four times larger. The option 4 forgets the inversion; −2 uses K(V_GS − V_t) for g_m, dropping the 2.",
+      "handbook": "Electronics, MOSFETs (transconductance, common-source gain)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
@@ -2005,17 +2005,17 @@
       "id": "electronics-012",
       "area": "electronics",
       "topic": "gain-bandwidth product",
-      "stem": "An operational amplifier has a gain-bandwidth product of 1 MHz. Used as a non-inverting amplifier with a closed-loop gain of 20, its small-signal bandwidth is most nearly:",
+      "stem": "An op amp with a gain-bandwidth product of 1 MHz is used as a non-inverting amplifier with a closed-loop gain of 20. The gain it actually gives to a 100 kHz signal is most nearly:",
       "options": [
-        "2.5 kHz",
-        "50 kHz",
-        "500 kHz",
-        "1,000 kHz"
+        "5",
+        "8.94",
+        "10",
+        "20"
       ],
       "answer": 1,
-      "explanation": "For an op-amp with a single dominant pole, closed-loop gain times bandwidth is constant: BW = GBW/A_CL = 1 MHz/20 = 50 kHz. Halving the gain doubles the bandwidth. The option 1,000 kHz is the unity-gain bandwidth itself; 2.5 kHz divides by the gain twice.",
-      "handbook": "Electronics, amplifiers and op-amps (gain-bandwidth product)",
-      "difficulty": 1,
+      "explanation": "A closed-loop gain of 20 leaves a bandwidth of GBW/A = 1 MHz/20 = 50 kHz, the −3 dB point. The closed-loop response rolls off like a single pole, |A(f)| = 20/√(1 + (f/50 kHz)²), so at 100 kHz, two octaves above the corner, the gain is 20/√5 = 8.94, about 6.99 dB down and lagging in phase by 63.4°. The option 20 assumes the gain holds at all frequencies; 10 is the open-loop gain available at 100 kHz, which caps the closed-loop gain but is not it. For a flat 20 at 100 kHz you would need an op amp with a GBW of several megahertz.",
+      "handbook": "Electronics, operational amplifiers (gain-bandwidth product, closed-loop bandwidth)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
@@ -2220,18 +2220,18 @@
     {
       "id": "controls-003",
       "area": "controls",
-      "topic": "feedback gain",
-      "stem": "A forward block with gain 5 has negative feedback through a block with gain 0.2. The overall gain from input to output is most nearly:",
+      "topic": "feedback and sensitivity",
+      "stem": "An amplifier with gain 100 is placed in a negative-feedback loop with feedback factor 0.09. If the amplifier's gain drifts by ±10% with temperature, the closed-loop gain and its drift are most nearly:",
       "options": [
-        "0.833",
-        "1",
-        "2.5",
-        "5"
+        "10, varying by about ±1%",
+        "10, varying by about ±10%",
+        "9, varying by about ±1%",
+        "10, varying by about ±90%"
       ],
-      "answer": 2,
-      "explanation": "With negative feedback, T = G/(1 + GH) = 5/(1 + 5 × 0.2) = 5/2 = 2.5. The option 5 ignores the feedback altogether; 0.833 assumes unity feedback; 1 is the loop gain GH, not the closed-loop gain.",
-      "handbook": "Control Systems, block diagrams (negative feedback)",
-      "difficulty": 1,
+      "answer": 0,
+      "explanation": "The closed-loop gain is G/(1 + GH) = 100/(1 + 9) = 10. Its sensitivity to the forward gain is S = 1/(1 + GH) = 1/10 = 0.1: a 10% change in G becomes a 1% change in the closed-loop gain. Check with the extremes: G = 110 gives 110/10.9 = 10.1 and G = 90 gives 90/9.1 = 9.89, each about 1% from 10. Feedback trades gain for stability: the loop gives up a factor of ten in gain and in return is ten times less sensitive to the amplifier. The option ±10% is the open-loop drift, which the feedback suppresses.",
+      "handbook": "Control Systems, feedback (closed-loop gain, sensitivity to parameter changes)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
@@ -2396,18 +2396,18 @@
     {
       "id": "controls-013",
       "area": "controls",
-      "topic": "PID control actions",
-      "stem": "In a PID controller, the integral term primarily:",
+      "topic": "proportional and integral action",
+      "stem": "A plant G(s) = 2/(s + 1) is controlled with unity feedback by a proportional controller of gain 8. The steady-state error to a unit step reference, and what adding integral action would do to it, are:",
       "options": [
-        "eliminates steady-state error to a step input, at some cost to stability margins",
-        "adds damping and reduces overshoot",
-        "increases the bandwidth without affecting stability",
-        "removes measurement noise from the error signal"
+        "5.88%; integral action halves it",
+        "0%; integral action adds overshoot but changes nothing at steady state",
+        "11.1%; integral action drives it to zero",
+        "5.88%; integral action drives it to zero"
       ],
-      "answer": 0,
-      "explanation": "Integral action keeps accumulating the error until it is zero, which drives the steady-state step error to zero; its −90° of phase lag, however, reduces the phase margin, so too much integral gain makes the loop oscillatory. Damping and overshoot reduction come from the derivative term, which anticipates the error's trend; derivative action amplifies noise rather than removing it.",
-      "handbook": "Control Systems, controller performance (PID actions)",
-      "difficulty": 1,
+      "answer": 3,
+      "explanation": "The loop gain is 16/(s + 1), a type 0 system with position constant K_p = lim G_c G as s → 0 = 16. The step error is e_ss = 1/(1 + K_p) = 1/17 = 5.88%: with proportional control alone the output settles at 94.1% of the reference, because the controller needs a non-zero error to produce any output. Integral action adds a pole at the origin, making the loop type 1; the integrator keeps ramping its output as long as any error remains, so the steady-state step error becomes zero. The price is a slower, more oscillatory response and the risk of windup when the actuator saturates. The option 11.1% forgets the plant's own DC gain of 2.",
+      "handbook": "Control Systems, steady-state error (proportional control, effect of integral action)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
@@ -2450,12 +2450,12 @@
       "topic": "sinusoidal steady state",
       "stem": "A stable system G(s) = 2/(s + 2) is driven by the input sin(2t). Its steady-state output is most nearly:",
       "options": [
+        "0.707 sin(2t − 45°)",
         "sin(2t − 45°)",
         "0.707 sin(2t + 45°)",
-        "2 sin(2t − 90°)",
-        "0.707 sin(2t − 45°)"
+        "2 sin(2t − 90°)"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "In sinusoidal steady state the output is |G(jω)| sin(ωt + ∠G(jω)). At ω = 2: G(j2) = 2/(j2 + 2), magnitude 2/√8 = 0.707 and angle −atan(2/2) = −45°, so y(t) = 0.707 sin(2t − 45°). The transient part decays with time constant 0.5 s and is gone in steady state. The option with +45° has the sign of the phase wrong; a first-order lag always delays.",
       "handbook": "Control Systems, frequency response (steady-state sinusoidal response)",
       "difficulty": 2,
@@ -2549,52 +2549,52 @@
     {
       "id": "comms-005",
       "area": "comms",
-      "topic": "FM modulation index",
-      "stem": "An FM signal has a peak frequency deviation of 50 kHz when modulated by a 10 kHz tone. Its modulation index is most nearly:",
+      "topic": "frequency modulation",
+      "stem": "An FM transmitter produces a peak deviation of 50 kHz for a 10 kHz tone at a given amplitude. If the tone's frequency is doubled at the same amplitude, the modulation index and the Carson's-rule bandwidth become most nearly:",
       "options": [
-        "0.2",
-        "2.5",
-        "5",
-        "10"
+        "β = 2.5 and 140 kHz",
+        "β = 10 and 240 kHz",
+        "β = 5 and 120 kHz",
+        "β = 2.5 and 100 kHz"
       ],
-      "answer": 2,
-      "explanation": "β = Δf/f_m = 50/10 = 5. The index is also the peak phase deviation in radians, and for β > 1 the signal is wideband FM with many significant sidebands at multiples of f_m. The option 0.2 is the reciprocal; 10 is twice the index.",
-      "handbook": "Communications, modulation (FM modulation index)",
-      "difficulty": 1,
+      "answer": 0,
+      "explanation": "In FM the deviation depends on the modulating signal's amplitude, not its frequency, so Δf stays at 50 kHz. The index is β = Δf/f_m: originally 50/10 = 5, and with f_m = 20 kHz it halves to 2.5. Carson's rule gives the bandwidth B ≈ 2(Δf + f_m) = 2(50 + 20) = 140 kHz, up from 120 kHz. The option with β = 10 doubles the deviation as if the amplitude had doubled; 100 kHz counts the deviation only and forgets the modulating frequency.",
+      "handbook": "Communications, frequency modulation (modulation index, Carson's rule)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
       "id": "comms-006",
       "area": "comms",
       "topic": "symbol rate and bit rate",
-      "stem": "A modem uses 16-QAM at a symbol rate of 2,400 symbols per second (2,400 baud). Its bit rate is most nearly:",
+      "stem": "A cable modem uses 64-QAM in a 6 MHz channel with raised-cosine pulses of roll-off 0.25. Its raw bit rate is most nearly:",
       "options": [
-        "2,400 bit/s",
-        "4,800 bit/s",
-        "9,600 bit/s",
-        "38,400 bit/s"
+        "4.8 Mbit/s",
+        "28.8 Mbit/s",
+        "36 Mbit/s",
+        "38.4 Mbit/s"
       ],
-      "answer": 2,
-      "explanation": "16-QAM has 16 constellation points, so each symbol carries log₂ 16 = 4 bits: 2,400 × 4 = 9,600 bit/s. The option 2,400 confuses baud with bits per second; 38,400 multiplies by the number of points instead of its logarithm.",
-      "handbook": "Communications, digital communications (M-ary modulation, baud versus bit rate)",
-      "difficulty": 1,
+      "answer": 1,
+      "explanation": "The occupied bandwidth of a raised-cosine signal is R_s(1 + α), so the symbol rate that fits in 6 MHz is R_s = 6/(1 + 0.25) = 4.8 Msymbol/s. Each 64-QAM symbol carries log₂ 64 = 6 bits, so R_b = 6 × 4.8 = 28.8 Mbit/s (before error-correction overhead). The option 36 Mbit/s forgets the roll-off; 4.8 is the symbol rate, not the bit rate. Going to 256-QAM in the same channel would give 8 bits a symbol and 38.4 Mbit/s, at the cost of needing a higher signal-to-noise ratio.",
+      "handbook": "Communications, digital modulation (bandwidth, roll-off, symbol and bit rates)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
       "id": "comms-007",
       "area": "comms",
       "topic": "Nyquist capacity",
-      "stem": "A noiseless channel has a bandwidth of 4 kHz and uses 8 signal levels. The maximum data rate is most nearly:",
+      "stem": "A noiseless channel has a bandwidth of 3 kHz. To carry 24 kbit/s, the number of distinct signal levels needed is:",
       "options": [
-        "8 kbit/s",
-        "12 kbit/s",
-        "24 kbit/s",
-        "64 kbit/s"
+        "16",
+        "8",
+        "4",
+        "32"
       ],
-      "answer": 2,
-      "explanation": "Nyquist's formula for a noiseless channel: C = 2B log₂ M = 2 × 4,000 × log₂ 8 = 8,000 × 3 = 24 kbit/s. The symbol rate cannot exceed 2B, and each symbol carries log₂ M bits. The option 8 kbit/s is binary signaling; 64 kbit/s uses M in place of log₂ M.",
-      "handbook": "Communications, digital communications (Nyquist bit rate)",
-      "difficulty": 1,
+      "answer": 0,
+      "explanation": "Nyquist: C = 2B log₂ M for a noiseless channel of bandwidth B with M levels. With binary signalling (M = 2) the channel carries only 2 × 3,000 = 6,000 bit/s. For 24,000 bit/s: log₂ M = 24,000/6,000 = 4, so M = 2⁴ = 16 levels, each symbol carrying 4 bits. Eight levels would give 18 kbit/s and 32 levels 30 kbit/s. In a real channel the noise sets how many levels a receiver can tell apart, which is what Shannon's formula captures.",
+      "handbook": "Communications, channel capacity (Nyquist rate, signal levels)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
@@ -2618,17 +2618,17 @@
       "id": "comms-009",
       "area": "comms",
       "topic": "pulse-code modulation",
-      "stem": "A voice signal is sampled at 8 kHz and each sample is quantized to 8 bits. The PCM bit rate is most nearly:",
+      "stem": "Compact-disc audio samples two channels at 44.1 kHz with 16 bits per sample. The PCM bit rate is most nearly:",
       "options": [
-        "8 kbit/s",
-        "16 kbit/s",
-        "64 kbit/s",
-        "128 kbit/s"
+        "0.0882 Mbit/s",
+        "0.706 Mbit/s",
+        "1.41 Mbit/s",
+        "2.82 Mbit/s"
       ],
       "answer": 2,
-      "explanation": "Bit rate = sampling rate × bits per sample = 8,000 × 8 = 64 kbit/s, the standard rate of one digital telephone channel (DS0). The option 8 kbit/s is the sample rate alone; 128 kbit/s would be 16-bit samples.",
-      "handbook": "Communications, digital communications (PCM bit rate)",
-      "difficulty": 1,
+      "explanation": "Bit rate = sampling rate × bits per sample × channels = 44,100 × 16 × 2 = 1,410,000 bit/s = 1.41 Mbit/s. The 44.1 kHz rate sits just above twice the 20 kHz limit of hearing, as sampling theory requires; 16 bits give a quantization signal-to-noise ratio of about 6.02 × 16 + 1.76 = 98.1 dB. Seventy-four minutes at this rate is 783 MB, the capacity of the original disc. The option 0.706 Mbit/s is a single channel.",
+      "handbook": "Communications, pulse-code modulation (bit rate from sampling rate, resolution, channels)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
@@ -2669,17 +2669,17 @@
       "id": "comms-012",
       "area": "comms",
       "topic": "frequency-division multiplexing",
-      "stem": "Ten channels, each 4 kHz wide, are frequency-division multiplexed with 1 kHz guard bands between adjacent channels. The minimum total bandwidth is most nearly:",
+      "stem": "Twelve telephone channels, each occupying 300 to 3,400 Hz, are frequency-division multiplexed into a group with 4 kHz spacing. Using single-sideband (SSB) translation, the group occupies about 48 kHz. Had double-sideband (DSB) translation been used instead, the group would need about:",
       "options": [
-        "40 kHz",
-        "41 kHz",
-        "49 kHz",
-        "50 kHz"
+        "48 kHz, since the spacing is fixed by the baseband",
+        "24 kHz, since DSB halves the bandwidth",
+        "12 kHz, one kilohertz per channel",
+        "96 kHz, since each DSB channel occupies twice the baseband width"
       ],
-      "answer": 2,
-      "explanation": "Ten channels occupy 10 × 4 = 40 kHz, and between ten channels there are nine gaps of 1 kHz: 40 + 9 = 49 kHz. Guard bands keep the channels' filters from overlapping. The option 50 kHz counts ten guard bands; 40 kHz counts none.",
-      "handbook": "Communications, multiplexing (FDM with guard bands)",
-      "difficulty": 1,
+      "answer": 3,
+      "explanation": "Translating a baseband signal up to a carrier by DSB produces a copy of its spectrum on each side of the carrier, so a channel that spans 0 to 4 kHz at baseband occupies 8 kHz; SSB keeps only one copy and needs just the 4 kHz. Twelve channels therefore take 12 × 4 = 48 kHz with SSB and 12 × 8 = 96 kHz with DSB. That factor of two in spectrum (and the power saved by not sending a carrier) is why telephone carrier systems used SSB with suppressed carriers. The 300 to 3,400 Hz voice band leaves a guard space inside each 4 kHz slot for the filters.",
+      "handbook": "Communications, multiplexing (FDM, SSB versus DSB bandwidth)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
@@ -2703,17 +2703,17 @@
       "id": "comms-014",
       "area": "comms",
       "topic": "link budget",
-      "stem": "A transmitter delivers 20 dBm to an antenna with 6 dBi gain. The receiving antenna has 2 dBi gain and the path loss is 100 dB. The received power is most nearly:",
+      "stem": "A 2.4 GHz transmitter delivers 20 dBm to an antenna of 6 dBi gain; the receiving antenna, 10 km away in free space, has 2 dBi gain. The received power is most nearly:",
       "options": [
-        "−88 dBm",
-        "−80 dBm",
-        "−74 dBm",
-        "−72 dBm"
+        "−100 dBm",
+        "−92 dBm",
+        "−72 dBm",
+        "−52 dBm"
       ],
-      "answer": 3,
-      "explanation": "In decibels the link budget adds: P_r = P_t + G_t + G_r − L = 20 + 6 + 2 − 100 = −72 dBm, which is about 63 pW. Antenna gains add to the budget; losses subtract. The option −80 dBm ignores both antennas; −88 dBm subtracts the gains.",
-      "handbook": "Communications, wireless (link budget)",
-      "difficulty": 1,
+      "answer": 1,
+      "explanation": "Free-space path loss in decibels, with d in km and f in MHz, is FSPL = 20 log d + 20 log f + 32.44 = 20 log 10 + 20 log 2,400 + 32.44 = 20 + 67.6 + 32.44 = 120 dB. The link budget adds gains and subtracts losses: P_r = 20 + 6 + 2 − 120 = −92 dBm, about 0.625 pW. Whether that is enough depends on the receiver's sensitivity; a Wi-Fi radio needs roughly −90 dBm for its lowest rate, so this link has almost no margin. The option −100 dBm forgets both antenna gains; −72 dBm uses 1 km in the loss formula.",
+      "handbook": "Communications, link budget (free-space path loss, antenna gains, received power)",
+      "difficulty": 3,
       "status": "draft"
     },
     {
@@ -2736,35 +2736,35 @@
     {
       "id": "networks-002",
       "area": "networks",
-      "topic": "transmission delay",
-      "stem": "A 1,500-byte Ethernet frame is sent over a 100 Mbit/s link. The time to put the whole frame onto the link (the transmission delay) is most nearly:",
+      "topic": "delay analysis",
+      "stem": "A 1,500-byte frame is sent over a 100 Mbit/s link 2 km long, on which signals travel at 2 × 10⁸ m/s. The time from the first bit leaving the sender until the last bit arrives at the receiver is most nearly:",
       "options": [
-        "0.12 µs",
-        "12 µs",
-        "15 µs",
-        "120 µs"
+        "10 µs",
+        "120 µs",
+        "130 µs",
+        "140 µs"
       ],
-      "answer": 3,
-      "explanation": "Transmission delay = frame size/link rate = (1,500 × 8 bits)/(100 × 10⁶ bit/s) = 120 µs. It depends on the link rate, not on the distance. The option 15 µs forgets to convert bytes to bits; 0.12 µs misplaces the decimal by a thousand.",
-      "handbook": "Computer Networks, throughput and latency (transmission delay)",
-      "difficulty": 1,
+      "answer": 2,
+      "explanation": "Two delays add. Transmission: 1,500 × 8 = 12,000 bits at 10⁸ bit/s takes 120 µs to clock onto the wire. Propagation: 2,000 m/(2 × 10⁸ m/s) = 10 µs for a bit to cross the link. The last bit leaves at 120 µs and lands 10 µs later: 130 µs in all. On this short, fast link transmission dominates; on a long satellite hop at the same bit rate the propagation term would dwarf it. The option 140 µs counts a round trip of propagation, which belongs to an acknowledgement, not to the frame.",
+      "handbook": "Computer Networks, delay (transmission plus propagation)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
       "id": "networks-003",
       "area": "networks",
       "topic": "propagation delay",
-      "stem": "A signal travels 2,000 km through optical fiber in which light propagates at 2 × 10⁸ m/s. The propagation delay is most nearly:",
+      "stem": "A geostationary satellite orbits about 36,000 km above the Earth. For two ground stations relaying traffic through it, the round-trip time is most nearly:",
       "options": [
-        "1 ms",
-        "6.67 ms",
-        "10 ms",
-        "100 ms"
+        "120 ms",
+        "240 ms",
+        "480 ms",
+        "960 ms"
       ],
       "answer": 2,
-      "explanation": "Propagation delay = distance/propagation speed = (2 × 10⁶ m)/(2 × 10⁸ m/s) = 10 ms. It depends on the distance and the medium, not on the bit rate. The option 6.67 ms uses the speed of light in vacuum; fiber is about one third slower.",
-      "handbook": "Computer Networks, throughput and latency (propagation delay)",
-      "difficulty": 1,
+      "explanation": "Each one-way trip goes up to the satellite and back down: 2 × 36,000 km = 72,000 km at the speed of light, 72 × 10⁶/(3 × 10⁸) = 240 ms. A round trip (request up and down, reply up and down) is twice that: 480 ms, before any processing or queueing. This is why satellite links feel sluggish for interactive use and need large windows: at 10 Mbit/s the bandwidth-delay product is 600 kB in flight. Low-orbit constellations at 500 to 1,200 km cut the round trip to a few tens of milliseconds. The option 120 ms is a single up-leg.",
+      "handbook": "Computer Networks, delay (propagation over satellite links)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
@@ -2821,35 +2821,35 @@
     {
       "id": "networks-007",
       "area": "networks",
-      "topic": "DNS",
-      "stem": "The Domain Name System (DNS) is used to:",
+      "topic": "name resolution",
+      "stem": "A laptop can open a web page by typing its IP address, 93.184.216.34, but typing the site's name gives a \"server not found\" error. The service most likely at fault is:",
       "options": [
-        "translate host names such as example.com into IP addresses",
-        "assign IP addresses to hosts when they join a network",
-        "translate IP addresses into MAC addresses",
-        "encrypt traffic between a browser and a web server"
+        "DHCP, which assigns the laptop's own address",
+        "ARP, which maps IP addresses to MAC addresses",
+        "TLS, which encrypts the connection",
+        "DNS, which translates names into IP addresses"
       ],
-      "answer": 0,
-      "explanation": "DNS is a distributed directory that resolves human-readable names to IP addresses (and the reverse). Automatic address assignment is DHCP's job, IP-to-MAC resolution on a LAN is ARP's, and browser-to-server encryption is TLS.",
-      "handbook": "Computer Networks, protocols (DNS, DHCP, ARP, TLS)",
-      "difficulty": 1,
+      "answer": 3,
+      "explanation": "Reaching the server by address proves that the laptop's own address, its gateway, routing and the server are all working; the only step missing when a name is used is name resolution, which is DNS. A wrong or unreachable DNS server, or a misconfigured resolver setting, produces exactly this symptom. DHCP has already done its job (the laptop has a usable address); ARP works at the LAN level and would break address-based access too; TLS problems give certificate or security warnings, not a failure to find the server.",
+      "handbook": "Computer Networks, application layer (DNS and fault isolation)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
       "id": "networks-008",
       "area": "networks",
-      "topic": "ARP",
-      "stem": "A host on an Ethernet LAN knows the IP address of another host on the same LAN but needs its MAC address to build a frame. The protocol it uses is:",
+      "topic": "address resolution",
+      "stem": "Host A, 192.168.1.5 with mask 255.255.255.0, sends an IP packet to 10.0.0.9. The destination MAC address in the Ethernet frame A transmits is that of:",
       "options": [
-        "DNS",
-        "DHCP",
-        "ICMP",
-        "ARP"
+        "A's default gateway (router), found with ARP",
+        "the host 10.0.0.9",
+        "the broadcast address FF:FF:FF:FF:FF:FF",
+        "the DNS server"
       ],
-      "answer": 3,
-      "explanation": "The Address Resolution Protocol broadcasts a request (who has this IP address?) on the LAN; the host that owns the address replies with its MAC address, which the sender caches. DNS resolves names, DHCP hands out IP configurations, and ICMP reports errors and carries diagnostics such as ping.",
-      "handbook": "Computer Networks, protocols (ARP on a LAN)",
-      "difficulty": 1,
+      "answer": 0,
+      "explanation": "A compares the destination with its own network: 192.168.1.0/24 does not contain 10.0.0.9, so the packet must leave the LAN through the default gateway. At layer 2 the frame is addressed to the next hop on the local link, which is the router's interface; A learns that MAC address by ARPing for the gateway's IP address (and caches it). The IP header still carries 10.0.0.9 as its destination, hop after hop. A would ARP for the destination host itself only if it were on the same subnet; a broadcast MAC is used by the ARP request, not by the data frame.",
+      "handbook": "Computer Networks, link layer (ARP, default gateway, IP versus MAC addressing)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
@@ -2858,12 +2858,12 @@
       "topic": "parity",
       "stem": "The 7-bit data word 1011001 is to be sent with an even-parity bit appended. The parity bit is:",
       "options": [
-        "0",
         "1",
         "either, since parity does not depend on the data",
-        "undefined, because the word has an odd number of bits"
+        "undefined, because the word has an odd number of bits",
+        "0"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Even parity makes the total number of 1s even. The word has 4 ones already, which is even, so the parity bit is 0 and the 8-bit codeword is 10110010. A single flipped bit would make the count odd and be detected; two flipped bits would slip through, which is parity's limit.",
       "handbook": "Computer Networks, error detection (parity)",
       "difficulty": 1,
@@ -2875,12 +2875,12 @@
       "topic": "Hamming distance",
       "stem": "A block code has a minimum Hamming distance of 3 between codewords. It can:",
       "options": [
-        "detect up to 3 bit errors, or correct 2",
         "detect up to 2 bit errors, or correct 1",
+        "detect up to 3 bit errors, or correct 2",
         "detect 1 bit error only",
         "correct up to 3 bit errors"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "With minimum distance d, a code detects up to d − 1 errors (a received word cannot reach another codeword) and corrects up to ⌊(d − 1)/2⌋ errors (the received word is still closest to the original). For d = 3 that is 2 detected or 1 corrected. The classic Hamming(7,4) code has exactly this property.",
       "handbook": "Computer Networks, error detection and correction (Hamming distance)",
       "difficulty": 2,
@@ -2890,17 +2890,17 @@
       "id": "networks-011",
       "area": "networks",
       "topic": "public-key cryptography",
-      "stem": "In public-key encryption, a message sent to a recipient is encrypted with:",
+      "stem": "Alice wants to send Bob a message that only Bob can read and that Bob can verify came from her. Using public-key cryptography she should:",
       "options": [
-        "the sender's private key and decrypted with the sender's public key",
-        "a shared secret key known to both parties",
-        "the recipient's private key and decrypted with the recipient's public key",
-        "the recipient's public key and decrypted with the recipient's private key"
+        "encrypt the message with her own public key and sign it with Bob's private key",
+        "encrypt the message with Bob's public key and sign it with her own private key",
+        "encrypt and sign with Bob's public key",
+        "encrypt with her private key, which Bob decrypts with his private key"
       ],
-      "answer": 3,
-      "explanation": "Anyone may encrypt with the recipient's public key, but only the holder of the matching private key can decrypt, so confidentiality needs no shared secret. Encrypting with the sender's private key is a digital signature, which anyone can verify with the sender's public key. A shared secret key is symmetric encryption, such as AES, which is faster and is what TLS uses for the bulk data after a public-key handshake.",
-      "handbook": "Computer Networks, network security (symmetric versus public-key encryption)",
-      "difficulty": 1,
+      "answer": 1,
+      "explanation": "Confidentiality comes from encrypting with the recipient's public key: only Bob's private key, which only Bob holds, can decrypt it. Authenticity comes from signing with the sender's private key: anyone can check the signature with Alice's public key, and only Alice could have produced it. In practice the message is encrypted with a fast symmetric session key, and it is that key which is wrapped with Bob's public key; the signature is computed over a hash of the message. Nobody ever has another person's private key, which rules out the options that use Bob's private key for signing or Alice's for Bob's decryption.",
+      "handbook": "Computer Networks, security (public-key encryption and digital signatures)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
@@ -2975,51 +2975,51 @@
       "id": "software-005",
       "area": "software",
       "topic": "binary search trees",
-      "stem": "Which traversal of a binary search tree visits the keys in ascending sorted order?",
+      "stem": "The keys 50, 30, 70, 20, 40, 60, 80 and 35 are inserted in that order into an empty binary search tree. The depth of the node holding 35 (the root has depth 0) and the in-order successor of 30 are:",
       "options": [
-        "pre-order (node, left, right)",
-        "in-order (left, node, right)",
-        "post-order (left, right, node)",
-        "level-order (breadth first)"
+        "depth 3; successor 35",
+        "depth 2; successor 40",
+        "depth 3; successor 40",
+        "depth 2; successor 35"
       ],
-      "answer": 1,
-      "explanation": "In a binary search tree every key in a node's left subtree is smaller and every key in its right subtree is larger, so visiting left subtree, node, right subtree, recursively, produces the keys in ascending order. Pre-order is used to copy a tree, post-order to delete one, and level-order to print it by depth.",
-      "handbook": "Software Engineering, data structures (tree traversal)",
-      "difficulty": 1,
+      "answer": 0,
+      "explanation": "Insertion goes left for smaller keys and right for larger ones: 50 is the root; 30 and 70 become its children; 20 and 40 go under 30, and 60 and 80 under 70. Then 35 is less than 50, greater than 30, less than 40, so it becomes the left child of 40: root → 30 → 40 → 35 is depth 3. The in-order successor of a node with a right subtree is the smallest key in that subtree: 30's right subtree holds 40 and 35, and the smallest is 35. In-order traversal (left, node, right) visits 20, 30, 35, 40, 50, 60, 70, 80, the keys in sorted order, with 35 right after 30.",
+      "handbook": "Software Engineering, data structures (binary search tree insertion, traversal order)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
       "id": "software-006",
       "area": "software",
-      "topic": "linked lists versus arrays",
-      "stem": "Compared with an array, a singly linked list offers which advantage?",
+      "topic": "data structures",
+      "stem": "A program holds a pointer to a node in the middle of a large collection and must delete that node. For which structure is the deletion O(1) rather than O(n)?",
       "options": [
-        "constant-time access to the k-th element",
-        "less memory per element",
-        "faster binary search",
-        "insertion at the front in constant time, without shifting elements"
+        "a sorted array",
+        "an unsorted array that must keep its order",
+        "a binary search tree with that node's key",
+        "a doubly linked list"
       ],
       "answer": 3,
-      "explanation": "Inserting at the head of a linked list only re-points one reference, O(1), whereas an array must shift every element, O(n). The price is that reaching the k-th element means walking k links, O(k), so random access and binary search are slow, and each node carries an extra pointer.",
-      "handbook": "Software Engineering, data structures (linked list trade-offs)",
-      "difficulty": 1,
+      "explanation": "With a pointer to the node, a doubly linked list deletes it by re-linking its two neighbours: node.prev.next = node.next and node.next.prev = node.prev, a constant amount of work wherever the node sits. An array must shift every later element down one place to close the gap, O(n) in the worst case (unless order does not matter, when the last element can be moved into the hole). Deleting from a binary search tree by key first needs a search, O(log n) when balanced and O(n) when degenerate. The price of the linked list is elsewhere: reaching the k-th element costs O(k), and each node carries two extra pointers.",
+      "handbook": "Software Engineering, data structures (linked lists versus arrays, operation costs)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
       "id": "software-007",
       "area": "software",
       "topic": "software design",
-      "stem": "A well-structured software design aims for modules with:",
+      "stem": "Two modules of a control program both read and write the same global status variable to coordinate their work. This is an example of:",
       "options": [
-        "high coupling and high cohesion",
-        "low coupling and low cohesion",
-        "high coupling and low cohesion",
-        "low coupling and high cohesion"
+        "high cohesion, since both modules deal with the same data",
+        "common (global) coupling, which should be replaced by passing the status through a defined interface",
+        "data coupling, the loosest and most desirable form",
+        "functional independence"
       ],
-      "answer": 3,
-      "explanation": "Cohesion measures how closely a module's parts belong together; coupling measures how much modules depend on each other's internals. Low coupling and high cohesion give modules that can be understood, tested and replaced on their own, which is the goal of modular design and information hiding.",
-      "handbook": "Software Engineering, software design methods (coupling and cohesion)",
-      "difficulty": 1,
+      "answer": 1,
+      "explanation": "When modules communicate through shared global data they are commonly coupled: a change to the variable's meaning, type or timing can break either module, bugs in one appear as symptoms in the other, and neither can be tested alone. The remedy is to pass the status explicitly, as a parameter or through an accessor owned by one module (data coupling), so the dependency is visible and narrow. Cohesion is about how closely the parts of one module belong together, not about how modules share data; two modules touching the same global does not make either of them cohesive.",
+      "handbook": "Software Engineering, software design (coupling and cohesion)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
@@ -3043,51 +3043,51 @@
       "id": "software-009",
       "area": "software",
       "topic": "code tracing",
-      "stem": "How many times does the body of this loop execute?\nfor (i = 0; i < 10; i += 3) { … }",
+      "stem": "How many times does count += 1 execute?\n\nfor (i = 1; i <= 100; i = i * 2)\n    for (j = 0; j < i; j = j + 1)\n        count += 1",
       "options": [
-        "3",
-        "4",
-        "5",
-        "10"
+        "127",
+        "128",
+        "7",
+        "700"
       ],
-      "answer": 1,
-      "explanation": "i takes the values 0, 3, 6 and 9, each of which satisfies i < 10; the next value, 12, does not. Four executions. The option 3 forgets that the loop starts at 0; 10 assumes a step of 1.",
-      "handbook": "Software Engineering, software implementation (loop tracing)",
-      "difficulty": 1,
+      "answer": 0,
+      "explanation": "The outer loop runs for i = 1, 2, 4, 8, 16, 32, 64 (seven passes; 128 exceeds 100). The inner loop runs i times on each pass, so the total is 1 + 2 + 4 + 8 + 16 + 32 + 64 = 127, one less than the next power of two. The option 7 counts outer passes only; 700 assumes the inner loop always runs 100 times; 128 is the next power of two rather than the sum of those below it. In general such a doubling outer loop with a linear inner loop is O(n), not O(n log n), because the geometric series is dominated by its last term.",
+      "handbook": "Software Engineering, code tracing (nested loops with a doubling index)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
       "id": "software-010",
       "area": "software",
-      "topic": "integer arithmetic",
-      "stem": "In a language where / on two integers performs integer division and % gives the remainder, the expression (17 / 5) * 5 evaluates to:",
+      "topic": "operator precedence",
+      "stem": "In C, where / on integers truncates and % gives the remainder, the value of 7 + 20 / 6 % 3 * 2 is:",
       "options": [
-        "15",
-        "16",
-        "17",
-        "18"
+        "7",
+        "9",
+        "8",
+        "13"
       ],
       "answer": 0,
-      "explanation": "Integer division truncates: 17 / 5 = 3, and 3 × 5 = 15. The lost part is the remainder 17 % 5 = 2, so (a / b) * b + a % b = 15 + 2 = 17 recovers the original value, an identity worth remembering. The option 17 assumes real-number division.",
-      "handbook": "Software Engineering, software implementation (integer division and modulo)",
-      "difficulty": 1,
+      "explanation": "Multiplicative operators (*, /, %) bind tighter than + and associate left to right: 20 / 6 = 3 (integer division truncates 3.33), 3 % 3 = 0, 0 * 2 = 0, and finally 7 + 0 = 7. Evaluating right to left would give 6 % 3 = 0 first and then a division by zero; treating / as exact gives 3.33 % 3, which is not even defined for integers. When in doubt, parentheses cost nothing: 7 + (((20 / 6) % 3) * 2).",
+      "handbook": "Software Engineering, programming fundamentals (integer arithmetic, operator precedence)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
       "id": "software-011",
       "area": "software",
       "topic": "bitwise operations",
-      "stem": "The expression 5 << 2 (a left shift by two bit positions) evaluates to:",
+      "stem": "The value of (5A₁₆ AND 0F₁₆) OR 30₁₆, using bitwise operators, is:",
       "options": [
-        "7",
-        "10",
-        "20",
-        "25"
+        "3A₁₆",
+        "7F₁₆",
+        "5F₁₆",
+        "1A₁₆"
       ],
-      "answer": 2,
-      "explanation": "5 is 0101 in binary; shifting left by two gives 10100, which is 20. A left shift by k multiplies by 2ᵏ, and a right shift by k divides by 2ᵏ (truncating), as long as no bits are lost. The option 10 shifts by one; 25 is 5².",
-      "handbook": "Software Engineering, software implementation (shift operators)",
-      "difficulty": 1,
+      "answer": 0,
+      "explanation": "AND with 0F₁₆ = 0000 1111 clears the upper nibble and keeps the lower one: 0101 1010 AND 0000 1111 = 0000 1010 = 0A₁₆. OR with 30₁₆ = 0011 0000 then sets bits 4 and 5: 0000 1010 OR 0011 0000 = 0011 1010 = 3A₁₆, which is 58 in decimal. This mask-then-set pattern is how a field inside a register is replaced without disturbing the other bits. The option 5F₁₆ is 5A OR 0F; 7F₁₆ ORs everything together; 1A₁₆ keeps only one of the two bits set by the OR.",
+      "handbook": "Software Engineering, programming fundamentals (bitwise AND, OR, masking)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
@@ -3215,12 +3215,12 @@
       "topic": "virtual memory",
       "stem": "A system uses 32-bit virtual addresses and 4 KB pages. The number of bits in the virtual page number, and the size of the page offset, are:",
       "options": [
+        "20-bit page number, 12-bit offset",
         "12-bit page number, 20-bit offset",
         "22-bit page number, 10-bit offset",
-        "16-bit page number, 16-bit offset",
-        "20-bit page number, 12-bit offset"
+        "16-bit page number, 16-bit offset"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "A 4 KB page holds 2¹² bytes, so 12 address bits select the byte within the page and the remaining 32 − 12 = 20 bits name the page, giving 2²⁰ = 1,048,576 pages per address space. The page table translates the 20-bit virtual page number to a physical frame number; the offset passes through unchanged.",
       "handbook": "Computer Systems, memory hierarchy (paging, address translation)",
       "difficulty": 1,
@@ -3229,52 +3229,52 @@
     {
       "id": "computer-008",
       "area": "computer",
-      "topic": "page faults",
-      "stem": "A page fault occurs when a program:",
+      "topic": "virtual memory performance",
+      "stem": "A memory access takes 100 ns and servicing a page fault takes 8 ms. If one access in a million causes a page fault, the effective memory access time is most nearly:",
       "options": [
-        "references a virtual page that is not currently in physical memory",
-        "references an address outside its address space",
-        "divides by zero",
-        "finds the data it needs in the cache"
+        "8 ns",
+        "100 ns",
+        "108 ns",
+        "180 ns"
       ],
-      "answer": 0,
-      "explanation": "The memory management unit raises a page fault when the page table entry for the referenced page is marked not present; the operating system then loads the page from disk, updates the page table, and restarts the instruction. An access outside the address space is a protection fault (a segmentation fault); divide by zero is an arithmetic exception; a cache hit is the opposite of a fault.",
-      "handbook": "Computer Systems, memory hierarchy (virtual memory, page faults)",
-      "difficulty": 1,
+      "answer": 2,
+      "explanation": "Weight the two cases by their probability: EAT = (1 − p) × 100 ns + p × 8 ms ≈ 100 ns + 10⁻⁶ × 8 × 10⁶ ns = 100 + 8 = 108 ns. A fault rate of just one in a million still adds 8% to every access, because a disk access is some 80,000 times slower than memory. At one fault in 100,000 the effective time would be 180 ns, nearly double; this is why the operating system works so hard to keep the working set in memory. The option 8 ns is the fault contribution alone.",
+      "handbook": "Computer Systems, virtual memory (page faults, effective access time)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
       "id": "computer-009",
       "area": "computer",
       "topic": "direct memory access",
-      "stem": "The main purpose of direct memory access (DMA) is to:",
+      "stem": "A disk delivers data at 1 MB/s. With programmed I/O the CPU spends 1 µs moving each byte; with DMA it spends 2 µs setting up and finishing each 4 KB block. The fraction of CPU time the transfer consumes in each case is most nearly:",
       "options": [
-        "let the CPU access memory faster than the cache",
-        "give the CPU direct control of every byte transferred to a device",
-        "replace interrupts with polling",
-        "transfer blocks of data between an I/O device and memory without the CPU moving each word"
+        "100% with programmed I/O and 0.2% with DMA",
+        "10% with programmed I/O and 0.0488% with DMA",
+        "the same in both cases, since the same bytes cross the bus",
+        "100% with programmed I/O and 0.0488% with DMA"
       ],
       "answer": 3,
-      "explanation": "A DMA controller takes over the bus and moves a block between a device and memory on its own, interrupting the CPU only when the whole transfer is done, so the CPU is free during long transfers such as disk and network I/O. Without DMA, programmed I/O makes the CPU copy every word itself; interrupts tell the CPU when a device needs attention, and polling has the CPU ask repeatedly.",
-      "handbook": "Computer Systems, I/O (DMA, interrupts, polling)",
-      "difficulty": 1,
+      "explanation": "Programmed I/O: 10⁶ bytes a second × 1 µs each = 1 s of CPU time per second, 100%: the processor does nothing else. DMA: the controller moves the bytes itself and interrupts once per block; 10⁶/4,096 ≈ 244 blocks a second × 2 µs = 488 µs, which is 0.0488% of the CPU. That is the purpose of DMA: the data still crosses the memory bus, but the CPU only sets up the transfer and handles the completion interrupt. The option with the same fraction confuses bus traffic with processor time.",
+      "handbook": "Computer Systems, input/output (programmed I/O versus DMA, CPU overhead)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
       "id": "computer-010",
       "area": "computer",
-      "topic": "interrupts versus polling",
-      "stem": "Compared with polling, interrupt-driven I/O has the advantage that:",
+      "topic": "polling versus interrupts",
+      "stem": "A 2 GHz processor polls a device every 50 µs, spending 200 clock cycles on each poll. The fraction of processor time spent polling is most nearly:",
       "options": [
-        "the CPU does other work until a device signals that it needs service",
-        "no context switching is ever needed",
-        "device response time is always slower",
-        "it needs no hardware support in the processor"
+        "0.02%",
+        "0.2%",
+        "2%",
+        "4%"
       ],
-      "answer": 0,
-      "explanation": "With polling the CPU repeatedly checks a status register, wasting cycles while the device is busy. With interrupts the device asserts a signal when it is ready; the CPU saves its state, runs the handler, and resumes, so the time in between is useful. The cost is the hardware and the context-switch overhead of each interrupt, which is why very fast, predictable devices are sometimes polled.",
-      "handbook": "Computer Systems, I/O (interrupts)",
-      "difficulty": 1,
+      "answer": 1,
+      "explanation": "Each poll takes 200 cycles/2 × 10⁹ Hz = 100 ns; one poll every 50 µs is 100 ns/50,000 ns = 0.2% of the time, whether or not the device ever has anything to say. With interrupts the cost is paid only when the device needs service, at the price of a larger per-event overhead (saving and restoring state) and less predictable timing. Polling wins when events are frequent and regular, interrupts when they are rare or urgent. The option 2% slips a factor of ten in the unit conversion.",
+      "handbook": "Computer Systems, input/output (polling overhead versus interrupts)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
@@ -3314,17 +3314,17 @@
     {
       "id": "computer-013",
       "area": "computer",
-      "topic": "ASCII",
-      "stem": "In ASCII, the letter A is 65 (0x41). The code for the letter C is:",
+      "topic": "character codes",
+      "stem": "In ASCII the letter K is 4B₁₆. The code for the lowercase letter k, and the bit operation that converts an uppercase letter to lowercase, are:",
       "options": [
-        "0x43",
-        "0x63",
-        "0x42",
-        "0x03"
+        "6B₁₆; set bit 5 (OR with 20₁₆)",
+        "4C₁₆; add one",
+        "2B₁₆; clear bit 5 (AND with DF₁₆)",
+        "5B₁₆; set bit 4 (OR with 10₁₆)"
       ],
       "answer": 0,
-      "explanation": "Uppercase letters are consecutive from 0x41, so C = 0x41 + 2 = 0x43 = 67. Lowercase letters start at 0x61, exactly 0x20 higher, so case conversion is a matter of setting or clearing bit 5: c = 0x63. The option 0x03 is a control character (end of text).",
-      "handbook": "Computer Systems, data representation (ASCII)",
+      "explanation": "ASCII places the lowercase letters exactly 20₁₆ = 32 above the uppercase ones: A = 41₁₆, a = 61₁₆, so k = 4B₁₆ + 20₁₆ = 6B₁₆. Since 20₁₆ is a single bit (bit 5), uppercase to lowercase is OR with 20₁₆ and lowercase to uppercase is AND with DF₁₆, which clears that bit; both work on any letter without arithmetic. The option 4C₁₆ is the next letter, L; 5B₁₆ is the character [; 2B₁₆ is +.",
+      "handbook": "Computer Systems, data representation (ASCII, case conversion by bit masking)",
       "difficulty": 1,
       "status": "draft"
     },
@@ -3385,12 +3385,12 @@
       "topic": "quadratic equations",
       "stem": "For which values of k does 2x² + kx + 8 = 0 have exactly one real root?",
       "options": [
-        "k = 8 or k = −8",
         "k = 4 or k = −4",
         "k = 16 or k = −16",
-        "k = 0 only"
+        "k = 0 only",
+        "k = 8 or k = −8"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "A quadratic ax² + bx + c has one (repeated) real root when its discriminant b² − 4ac is zero. Here k² − 4(2)(8) = k² − 64 = 0, so k = ±8. With k = 8 the equation is 2(x + 2)² = 0, root x = −2; with k = −8 it is 2(x − 2)² = 0, root x = 2. For |k| < 8 the discriminant is negative and the roots are complex; for |k| > 8 there are two distinct real roots. The option ±4 forgets the factor 4a in the discriminant; ±16 uses (4ac)² by mistake.",
       "handbook": "Mathematics, algebra (quadratic equations, the discriminant)",
       "difficulty": 2,
@@ -3572,12 +3572,12 @@
       "topic": "analytic geometry",
       "stem": "The line through the point (2, −1) that is perpendicular to 3x − 4y = 12 has the equation:",
       "options": [
-        "4x + 3y = 5",
         "3x − 4y = 10",
         "4x + 3y = −5",
-        "3x + 4y = 2"
+        "3x + 4y = 2",
+        "4x + 3y = 5"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Rewrite the given line as y = (3/4)x − 3: its slope is 3/4, so a perpendicular line has slope −4/3 (the negative reciprocal). Point-slope form through (2, −1): y + 1 = −(4/3)(x − 2), or 3y + 3 = −4x + 8, which is 4x + 3y = 5. Check: 4(2) + 3(−1) = 5. The option 3x − 4y = 10 is parallel to the given line, not perpendicular; 4x + 3y = −5 has the right slope but misses the point; 3x + 4y = 2 has slope −3/4, the negative but not the reciprocal.",
       "handbook": "Mathematics, analytic geometry (slopes of perpendicular lines, point-slope form)",
       "difficulty": 2,
@@ -3589,12 +3589,12 @@
       "topic": "circles",
       "stem": "The circle x² + y² − 4x + 6y − 12 = 0 has center and radius:",
       "options": [
+        "center (2, −3), radius 5",
         "center (−2, 3), radius 5",
         "center (2, −3), radius 12",
-        "center (4, −6), radius √12",
-        "center (2, −3), radius 5"
+        "center (4, −6), radius √12"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Complete the squares: (x² − 4x + 4) + (y² + 6y + 9) = 12 + 4 + 9, so (x − 2)² + (y + 3)² = 25. The center is (2, −3) and the radius is √25 = 5. The sign of the center coordinates is the opposite of the signs in the squared binomials, which is the usual slip behind the option (−2, 3).",
       "handbook": "Mathematics, analytic geometry (equation of a circle)",
       "difficulty": 2,
@@ -3641,11 +3641,11 @@
       "stem": "The indefinite integral of x e^(x²) with respect to x is:",
       "options": [
         "e^(x²) + C",
+        "½ e^(x²) + C",
         "x² e^(x²)/2 + C",
-        "2x e^(x²) + C",
-        "½ e^(x²) + C"
+        "2x e^(x²) + C"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Substitute u = x², du = 2x dx, so x dx = du/2 and the integral becomes ½ ∫ e^u du = ½ e^u + C = ½ e^(x²) + C. Check by differentiating: the chain rule brings down 2x, which cancels the ½. The option e^(x²) + C has derivative 2x e^(x²), twice the integrand.",
       "handbook": "Mathematics, integral calculus (substitution)",
       "difficulty": 2,
@@ -3691,12 +3691,12 @@
       "topic": "maxima and minima",
       "stem": "The function f(x) = x³ − 6x² + 9x + 1 has a local maximum at:",
       "options": [
-        "x = 1, where f = 5",
         "x = 3, where f = 1",
         "x = 2, where f = 3",
-        "x = 1, where f = 4"
+        "x = 1, where f = 4",
+        "x = 1, where f = 5"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "f′(x) = 3x² − 12x + 9 = 3(x − 1)(x − 3), so the critical points are x = 1 and x = 3. The second derivative f″(x) = 6x − 12 is −6 at x = 1 (concave down, a local maximum) and +6 at x = 3 (a local minimum). The maximum value is f(1) = 1 − 6 + 9 + 1 = 5; the minimum is f(3) = 27 − 54 + 27 + 1 = 1. x = 2 is the inflection point, where f″ = 0, and f(2) = 3 there. The option with f = 4 drops the constant term.",
       "handbook": "Mathematics, differential calculus (critical points, second-derivative test)",
       "difficulty": 2,
@@ -3742,12 +3742,12 @@
       "topic": "second-order ODE, complex roots",
       "stem": "The general solution of y″ + 4y = 0 is:",
       "options": [
-        "y = A e^(2t) + B e^(−2t)",
         "y = A cos 2t + B sin 2t",
+        "y = A e^(2t) + B e^(−2t)",
         "y = A + B e^(−4t)",
         "y = (A + Bt) e^(−2t)"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "The characteristic equation r² + 4 = 0 has roots r = ±2j: purely imaginary, so the solution oscillates without decay at angular frequency 2. The option with e^(±2t) solves y″ − 4y = 0 (real roots ±2); the repeated-root form (A + Bt)e^(−2t) solves y″ + 4y′ + 4y = 0.",
       "handbook": "Mathematics, ordinary differential equations (second-order, characteristic equation)",
       "difficulty": 2,
@@ -3760,11 +3760,11 @@
       "stem": "The general solution of y″ + 5y′ + 6y = 0 is:",
       "options": [
         "y = A e^(2t) + B e^(3t)",
-        "y = A cos 2t + B sin 3t",
         "y = A e^(−2t) + B e^(−3t)",
+        "y = A cos 2t + B sin 3t",
         "y = (A + Bt) e^(−5t)"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "The characteristic equation r² + 5r + 6 = (r + 2)(r + 3) = 0 has distinct real roots r = −2 and r = −3, so y = A e^(−2t) + B e^(−3t): two decaying exponentials, an overdamped response. The option with positive exponents would grow; the repeated-root form needs a double root.",
       "handbook": "Mathematics, ordinary differential equations (second-order, distinct real roots)",
       "difficulty": 1,
@@ -3776,12 +3776,12 @@
       "topic": "nonhomogeneous ODE",
       "stem": "The general solution of y″ + 4y = 8t is:",
       "options": [
-        "y = C₁ cos 2t + C₂ sin 2t + 2t",
         "y = C₁e^(2t) + C₂e^(−2t) + 2t",
         "y = C₁ cos 2t + C₂ sin 2t + 8t",
-        "y = C₁ cos 4t + C₂ sin 4t + 2t"
+        "y = C₁ cos 4t + C₂ sin 4t + 2t",
+        "y = C₁ cos 2t + C₂ sin 2t + 2t"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "The homogeneous equation y″ + 4y = 0 has characteristic roots r = ±j2, so y_h = C₁ cos 2t + C₂ sin 2t (real exponentials would need r² − 4 = 0). For the forcing 8t, try a particular solution of the same form, y_p = At + B: then y_p″ = 0 and 4(At + B) = 8t gives A = 2, B = 0, so y_p = 2t. The general solution is their sum. The option with 8t forgets to divide by the coefficient 4; cos 4t uses the coefficient instead of its square root.",
       "handbook": "Mathematics, differential equations (second-order nonhomogeneous, undetermined coefficients)",
       "difficulty": 2,
@@ -3879,11 +3879,11 @@
       "stem": "The temperature in a region is T(x, y, z) = x² + y² + z. At the point (1, 2, 5), the greatest rate of increase of T with distance is most nearly:",
       "options": [
         "4.47 per unit length",
-        "4.58 per unit length",
         "7 per unit length",
-        "21 per unit length"
+        "21 per unit length",
+        "4.58 per unit length"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "The gradient ∇T = (2x, 2y, 1) points in the direction of fastest increase and its magnitude is that rate. At (1, 2, 5): ∇T = (2, 4, 1) and |∇T| = √(4 + 16 + 1) = √21 = 4.58 per unit length, in the direction (2, 4, 1)/4.58. The option 7 adds the components instead of combining them in quadrature; 21 is the squared magnitude; 4.47 drops the z-component.",
       "handbook": "Mathematics, vector calculus (gradient as the direction and rate of steepest increase)",
       "difficulty": 2,
@@ -4031,12 +4031,12 @@
       "topic": "uniform distribution",
       "stem": "Resistors from a line have values uniformly distributed between 95 Ω and 105 Ω. The probability that a resistor lies within 2 Ω of 100 Ω, and the standard deviation of the values, are most nearly:",
       "options": [
-        "0.4 and 2.89 Ω",
         "0.2 and 2.89 Ω",
         "0.4 and 5 Ω",
-        "0.4 and 8.33 Ω"
+        "0.4 and 8.33 Ω",
+        "0.4 and 2.89 Ω"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "For a uniform distribution the probability of a band is its width over the whole range: (102 − 98)/(105 − 95) = 4/10 = 0.4. The variance of a uniform distribution on [a, b] is (b − a)²/12 = 100/12 = 8.33 Ω², so the standard deviation is √8.33 = 2.89 Ω. The option 5 Ω is the half-range, which is the maximum deviation, not the standard one; 8.33 Ω is the variance with the wrong unit; 0.2 counts only one side of the band.",
       "handbook": "Probability and Statistics, continuous distributions (uniform: probability, variance)",
       "difficulty": 2,
@@ -4079,18 +4079,18 @@
     {
       "id": "ethics-002",
       "area": "ethics",
-      "topic": "codes of ethics",
-      "stem": "According to the codes of ethics of the engineering profession, an engineer's foremost obligation is to:",
+      "topic": "obligations of the engineer",
+      "stem": "An engineer's manager asks her to sign a report certifying that a power supply meets a safety standard. Her tests show it fails one clause by a small margin, and the manager says the deviation is too small to matter and the shipment is waiting. She should:",
       "options": [
-        "act as a faithful agent of the employer",
-        "hold paramount the safety, health and welfare of the public",
-        "protect the reputation of the profession",
-        "complete projects within budget and schedule"
+        "sign, since the margin is small and the manager takes responsibility",
+        "decline to certify, explain in writing why the unit does not comply, and propose a fix or a formal waiver from the standard's authority",
+        "sign but add a private note to her own files recording the deviation",
+        "certify the unit and report the manager to the licensing board afterward"
       ],
       "answer": 1,
-      "explanation": "Every major engineering code places public safety, health and welfare first; loyalty to employer and client, honesty toward the profession, and competent performance all follow, and none of them may override the first. When they conflict, as when an employer wants a hazard ignored, the public comes first.",
-      "handbook": "Ethics and Professional Practice, codes of ethics (paramount duty)",
-      "difficulty": 1,
+      "explanation": "A certification is a statement of fact to people who will rely on it; signing one she knows to be untrue would be dishonest and could put users at risk, which violates the first duty of the codes of ethics, to hold the public's safety paramount, and their requirement to be objective and truthful. The margin and the schedule do not change what the test showed. The right course is to refuse, document the finding, and offer a constructive path: correct the design, retest, or seek a documented variance from whoever owns the standard. A private note protects no one; a manager cannot take over an engineer's professional responsibility for her own signature.",
+      "handbook": "Ethics and Professional Practice, honesty and the public welfare (certifications)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
@@ -4199,34 +4199,34 @@
       "id": "ethics-009",
       "area": "ethics",
       "topic": "licensure",
-      "stem": "The principal purpose of professional engineering licensure, administered by state licensing boards, is to:",
+      "stem": "An engineering graduate has passed the Fundamentals of Engineering exam and is working under a licensed engineer while gaining experience. On business cards and in proposals he may properly describe himself as:",
       "options": [
-        "protect the public health, safety and welfare by ensuring that practitioners meet minimum standards",
-        "increase the earnings of licensed engineers by limiting competition",
-        "certify that an engineer is an expert in every branch of engineering",
-        "replace the need for engineers to follow a code of ethics"
+        "an engineer intern (or engineer in training), but not a professional engineer",
+        "a professional engineer, since the FE exam is a licensing exam",
+        "a licensed engineer in the discipline of his degree",
+        "a consulting engineer, provided a licensed engineer reviews his work"
       ],
       "answer": 0,
-      "explanation": "Licensing laws exist to protect the public: a license attests that the holder has met education, examination and experience requirements, and the board can discipline or remove those who practice negligently or unethically. Passing the FE exam leads to certification as an engineer-in-training; the PE license follows the PE exam and the required years of progressive experience.",
-      "handbook": "Ethics and Professional Practice, public protection and regulatory issues (licensure)",
-      "difficulty": 1,
+      "explanation": "Licensure is a state function that protects the public by restricting the titles professional engineer and P.E., and the practice of engineering for the public, to people who have met the full requirements: an accredited degree, the FE exam, several years of qualifying experience under a licensed engineer, and the PE exam. Passing the FE earns the Engineer Intern or Engineer in Training certification, which is exactly what he may claim. Using a protected title before licensure is misrepresentation, and offering engineering services to the public without a license is illegal in every state, regardless of who reviews the work.",
+      "handbook": "Ethics and Professional Practice, licensure (protected titles, engineer intern status)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
       "id": "ethics-010",
       "area": "ethics",
       "topic": "contracts",
-      "stem": "For a contract to be legally enforceable, it must generally have:",
+      "stem": "During a project the client asks the engineer by telephone to add a study that was not in the written agreement; the engineer agrees, performs it and invoices for it. The client refuses to pay, saying nothing was signed. In general:",
       "options": [
-        "a written document signed by both parties and notarized",
-        "an offer, an acceptance, and consideration exchanged by competent parties for a lawful purpose",
-        "a fixed price and a completion date",
-        "the approval of a licensed engineer"
+        "no payment is owed, because contracts for engineering services must be in writing to exist",
+        "an oral agreement with offer, acceptance and consideration can be an enforceable contract, but proving its terms is hard; written change orders avoid the dispute",
+        "payment is owed only if the original agreement included an hourly rate",
+        "the engineer must complete the study free of charge as a professional courtesy"
       ],
       "answer": 1,
-      "explanation": "A contract forms when one party makes an offer, the other accepts it, and each gives something of value (consideration), with the parties legally competent and the purpose lawful. Many contracts need not be in writing at all, though construction contracts usually are, and notarization is not a general requirement. Price and schedule are common terms, but their absence does not void an agreement.",
-      "handbook": "Ethics and Professional Practice, agreements and contracts (elements of a contract)",
-      "difficulty": 1,
+      "explanation": "A contract forms when one party offers, the other accepts, and each gives something of value; here the client requested the study (offer), the engineer agreed (acceptance), and work was exchanged for a promise of payment (consideration). Oral contracts are generally enforceable; the difficulty is evidence, since each side may remember the scope and fee differently. Some agreements are required to be written under local law, and many written contracts state that changes are valid only in writing, which is why professional practice is to confirm every change of scope in a written change order before starting it. Working for free is not required by any code of ethics; being clear about scope and fees in advance is.",
+      "handbook": "Ethics and Professional Practice, contracts (formation, oral agreements, change orders)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
@@ -4250,51 +4250,51 @@
       "id": "ethics-012",
       "area": "ethics",
       "topic": "expert testimony",
-      "stem": "An engineer retained as an expert witness in a lawsuit should:",
+      "stem": "An engineer retained as an expert witness by the plaintiff in a product-liability case finds, on analysis, that the failure was partly caused by the plaintiff's own misuse of the equipment. The engineer should:",
       "options": [
-        "advocate for the party that is paying the fee",
-        "withhold findings that would hurt the retaining party's case",
-        "testify on any technical matter the attorney asks about, whether or not it is within the engineer's expertise",
-        "give objective, truthful testimony based on adequate knowledge of the facts and technical competence"
+        "report only the findings that support the plaintiff, since the opposing side has its own expert",
+        "withdraw quietly from the case without stating a reason",
+        "adjust the analysis so that the misuse appears insignificant",
+        "report the complete findings truthfully to the retaining attorney and testify to them if called, whatever their effect on the case"
       ],
       "answer": 3,
-      "explanation": "Codes of ethics require engineers to be objective and truthful in professional reports, statements and testimony, and to express opinions only when founded on adequate knowledge and competence. An expert serves the tribunal's understanding, not the client's advocacy; the attorney does the advocating.",
-      "handbook": "Ethics and Professional Practice, professional responsibility (expert testimony)",
-      "difficulty": 1,
+      "explanation": "An expert witness serves the tribunal's understanding of the technical facts, not the party paying the fee; the codes of ethics require engineers to be objective and truthful in professional reports and testimony and to include all relevant and pertinent information. The retaining attorney needs the full picture to advise the client, and may choose not to call the expert, but the engineer may neither shade the analysis nor omit unfavourable findings under oath. Withdrawing without explanation leaves the attorney uninformed; altering the analysis is fraud.",
+      "handbook": "Ethics and Professional Practice, expert testimony (objectivity and completeness)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
       "id": "econ-002",
       "area": "econ",
       "topic": "future worth",
-      "stem": "$5,000 is deposited today at 6% interest compounded annually. Its value after 10 years is most nearly:",
+      "stem": "$5,000 is deposited today and $2,000 more at the end of year 3, both earning 6% compounded annually. The balance at the end of year 10 is most nearly:",
       "options": [
-        "$6,691",
-        "$8,000",
-        "$8,954",
-        "$10,000"
+        "$10,954",
+        "$11,336",
+        "$11,961",
+        "$12,536"
       ],
       "answer": 2,
-      "explanation": "F = P(1 + i)ⁿ = 5,000 × 1.06¹⁰ = 5,000 × 1.791 = $8,954; the factor is (F/P, 6%, 10) in the interest tables. The option $8,000 uses simple interest (10 × 6% = 60%); compounding adds the interest on interest. $6,691 is the value after five years.",
-      "handbook": "Engineering Economics, time value of money (single payment compound amount)",
-      "difficulty": 1,
+      "explanation": "Each deposit grows for its own number of years. The first compounds for 10 years: 5,000 × 1.06¹⁰ = 5,000 × 1.791 = $8,954. The second is in the account for the 7 years from the end of year 3 to the end of year 10: 2,000 × 1.06⁷ = 2,000 × 1.504 = $3,007. Together: $11,961. The option $12,536 compounds both deposits for 10 years; $10,954 gives the second deposit no interest at all; $11,336 compounds it for 3 years instead of 7.",
+      "handbook": "Engineering Economics, future worth (single payments at different times)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
       "id": "econ-003",
       "area": "econ",
       "topic": "present worth",
-      "stem": "The present worth of $10,000 to be received 8 years from now, at 8% interest compounded annually, is most nearly:",
+      "stem": "The present worth of $10,000 to be received 8 years from now, at a nominal 8% per year compounded quarterly, is most nearly:",
       "options": [
-        "$3,600",
+        "$852",
+        "$5,306",
         "$5,403",
-        "$6,098",
-        "$9,200"
+        "$6,098"
       ],
       "answer": 1,
-      "explanation": "P = F(1 + i)⁻ⁿ = 10,000/1.08⁸ = 10,000/1.851 = $5,403; the factor (P/F, 8%, 8) = 0.5403. The option $6,098 discounts with simple interest; $9,200 discounts for one year only.",
-      "handbook": "Engineering Economics, time value of money (single payment present worth)",
-      "difficulty": 1,
+      "explanation": "Quarterly compounding means 2% per quarter for 8 × 4 = 32 quarters: P = F/(1 + i)ⁿ = 10,000/1.02³² = 10,000/1.885 = $5,306. The effective annual rate is 1.02⁴ − 1 = 8.24%, a little more than 8%, which is why this is less than the $5,403 that annual compounding would give. The option $852 applies 8% to each of 32 periods; $6,098 uses simple interest.",
+      "handbook": "Engineering Economics, present worth (compounding more often than annually)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
@@ -4317,52 +4317,52 @@
     {
       "id": "econ-005",
       "area": "econ",
-      "topic": "uniform series compound amount",
-      "stem": "$1,000 is deposited at the end of each year for 5 years into an account earning 10% annually. The balance immediately after the fifth deposit is most nearly:",
+      "topic": "uniform series",
+      "stem": "$1,000 is deposited at the end of each year for 5 years into an account earning 10% per year, and the money is then left untouched for 3 more years. The balance at the end of year 8 is most nearly:",
       "options": [
-        "$5,000",
-        "$5,500",
         "$6,105",
-        "$8,053"
+        "$8,126",
+        "$9,832",
+        "$11,436"
       ],
-      "answer": 2,
-      "explanation": "F = A(F/A, 10%, 5) = 1,000 × [(1 + i)ⁿ − 1]/i = 1,000 × 6.105 = $6,105. The last deposit earns no interest, the first earns four years of it. The option $5,000 is the deposits alone; $8,053 gives every deposit five years of interest.",
-      "handbook": "Engineering Economics, time value of money (uniform series compound amount)",
-      "difficulty": 1,
+      "answer": 1,
+      "explanation": "First the series: F₅ = A(F/A, 10%, 5) = 1,000 × (1.1⁵ − 1)/0.1 = 1,000 × 6.105 = $6,105 at the end of year 5, the year of the last deposit. That lump sum then compounds for 3 years: F₈ = $6,105 × 1.1³ = $6,105 × 1.331 = $8,126. The option $11,436 assumes deposits continued through year 8; $6,105 stops at year 5.",
+      "handbook": "Engineering Economics, uniform series (F/A factor followed by single-payment compounding)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
       "id": "econ-006",
       "area": "econ",
       "topic": "effective interest rate",
-      "stem": "A loan carries a nominal annual interest rate of 12% compounded monthly. The effective annual interest rate is most nearly:",
+      "stem": "A credit card charges a nominal 18% per year, compounded monthly. The effective annual rate, and the interest on a $2,000 balance carried for a full year, are most nearly:",
       "options": [
-        "12%",
-        "12.4%",
-        "12.7%",
-        "13%"
+        "18% and $360",
+        "19.7% and $394",
+        "1.5% per month and $30",
+        "19.6% and $391"
       ],
-      "answer": 2,
-      "explanation": "i_eff = (1 + r/m)ᵐ − 1 = (1 + 0.12/12)¹² − 1 = 1.01¹² − 1 = 12.7%. More frequent compounding raises the effective rate; continuous compounding would give e^0.12 − 1 = 12.75%. The option 12% is the nominal rate; 12.4% is semiannual compounding.",
-      "handbook": "Engineering Economics, time value of money (nominal and effective interest)",
-      "difficulty": 1,
+      "answer": 3,
+      "explanation": "The monthly rate is 18%/12 = 1.5%, and twelve compoundings give an effective annual rate of (1.015)¹² − 1 = 1.196 − 1 = 19.6%. On $2,000 that is $391 of interest, $31 more than the $360 the nominal rate suggests, because each month's interest itself earns interest. Continuous compounding would give e^0.18 − 1 = 19.7%, the upper limit; the option 1.5% and $30 is a single month.",
+      "handbook": "Engineering Economics, interest rates (nominal versus effective, monthly compounding)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
       "id": "econ-007",
       "area": "econ",
       "topic": "capitalized cost",
-      "stem": "A facility will require $2,000 of maintenance every year forever. At 5% interest, the amount that must be set aside today to fund it (the capitalized cost) is most nearly:",
+      "stem": "A facility needs $2,000 of maintenance every year forever, plus a $10,000 overhaul every 5 years forever. At 5% per year, the amount that must be set aside today to pay for all of it is most nearly:",
       "options": [
-        "$10,000",
-        "$20,000",
         "$40,000",
-        "$100,000"
+        "$76,195",
+        "$84,000",
+        "$240,000"
       ],
-      "answer": 2,
-      "explanation": "For a perpetual uniform series, P = A/i = 2,000/0.05 = $40,000: the fund's annual interest, 5% of $40,000, pays each year's maintenance and the principal is never touched. The option $20,000 would last only about 14 years at 5%.",
-      "handbook": "Engineering Economics, time value of money (capitalized cost)",
-      "difficulty": 1,
+      "answer": 1,
+      "explanation": "A perpetual annual cost A needs a principal of A/i: the $2,000 a year needs 2,000/0.05 = $40,000. Convert the overhaul to an equivalent annual amount with the sinking-fund factor: A = 10,000 (A/F, 5%, 5) = 10,000 × 0.181 = $1,810 a year, which perpetually needs $1,810/0.05 = $36,195. In all: $76,195. The option $40,000 forgets the overhauls; $240,000 treats the overhaul as if it happened every year.",
+      "handbook": "Engineering Economics, capitalized cost (perpetual annual and periodic costs)",
+      "difficulty": 3,
       "status": "draft"
     },
     {
@@ -4385,35 +4385,35 @@
     {
       "id": "econ-009",
       "area": "econ",
-      "topic": "straight-line depreciation",
-      "stem": "Equipment costs $12,000, has a salvage value of $2,000 and a useful life of 5 years. With straight-line depreciation, its book value at the end of year 3 is most nearly:",
+      "topic": "depreciation",
+      "stem": "Equipment costs $12,000, has a salvage value of $2,000 and a 5-year life. Using sum-of-the-years'-digits depreciation, the depreciation charge in year 2 and the book value at the end of year 2 are most nearly:",
       "options": [
-        "$4,800",
-        "$6,000",
-        "$8,000",
-        "$10,000"
+        "$2,000 and $8,000",
+        "$2,667 and $9,333",
+        "$3,333 and $6,000",
+        "$2,667 and $6,000"
       ],
-      "answer": 1,
-      "explanation": "Annual depreciation = (cost − salvage)/life = (12,000 − 2,000)/5 = $2,000. Book value after 3 years = 12,000 − 3 × 2,000 = $6,000; it reaches the $2,000 salvage value at the end of year 5. The option $4,800 depreciates the full cost without salvage.",
-      "handbook": "Engineering Economics, cost estimation (depreciation, book value)",
-      "difficulty": 1,
+      "answer": 3,
+      "explanation": "The sum of the years' digits is 5 + 4 + 3 + 2 + 1 = 15, and the depreciable base is 12,000 − 2,000 = $10,000. Year 1 takes 5/15 of it ($3,333), year 2 takes 4/15: D₂ = $2,667. The book value after two years is the cost less both charges: 12,000 − $3,333 − $2,667 = $6,000. Straight-line would charge $2,000 a year and leave $8,000; accelerated methods front-load the deductions, which is their tax appeal. The option with $9,333 subtracts only the second year's charge.",
+      "handbook": "Engineering Economics, depreciation (sum-of-the-years'-digits, book value)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
       "id": "econ-010",
       "area": "econ",
-      "topic": "benefit-cost ratio",
-      "stem": "A public project has benefits with a present worth of $150,000 and costs with a present worth of $120,000. Its benefit-cost ratio is most nearly:",
+      "topic": "benefit-cost analysis",
+      "stem": "A public project has benefits with a present worth of $150,000, disbenefits to the public of $20,000 and costs of $120,000. Its conventional benefit-cost ratio, and the decision it supports, are:",
       "options": [
-        "0.25",
-        "0.8",
-        "1",
-        "1.25"
+        "1.08; accept, since the ratio exceeds 1",
+        "1.25; accept, ignoring the disbenefits",
+        "1.07; accept",
+        "0.0833; reject, since the ratio is below 1"
       ],
-      "answer": 3,
-      "explanation": "B/C = 150,000/120,000 = 1.25. A ratio above 1.0 means the benefits exceed the costs at the chosen interest rate, so the project is justified. The option 0.8 is C/B, the ratio upside down; 0.25 is the net benefit divided by the cost, a different measure.",
-      "handbook": "Engineering Economics, analysis (benefit-cost ratio)",
-      "difficulty": 1,
+      "answer": 0,
+      "explanation": "In the conventional ratio, disbenefits reduce the benefits in the numerator rather than adding to the costs: B/C = (150,000 − 20,000)/120,000 = 1.08. A ratio above 1 means the public gains more than it pays, so the project is acceptable (the net benefit is $10,000). Putting the disbenefits with the costs gives the modified ratio 150/140 = 1.07; both ratios land on the same side of 1, as they always must, but exam questions specify which convention to use. The option 1.25 ignores the disbenefits altogether.",
+      "handbook": "Engineering Economics, benefit-cost analysis (conventional ratio, treatment of disbenefits)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
@@ -4454,17 +4454,17 @@
       "id": "econ-013",
       "area": "econ",
       "topic": "rate of return",
-      "stem": "An investment of $1,000 returns a single payment of $1,210 two years later. Its annual rate of return is most nearly:",
+      "stem": "An investment of $1,000 returns $300 at the end of each year for four years. Its internal rate of return is most nearly:",
       "options": [
         "5%",
+        "7.71%",
         "10%",
-        "10.5%",
-        "21%"
+        "20%"
       ],
       "answer": 1,
-      "explanation": "Solve 1,000(1 + i)² = 1,210: (1 + i)² = 1.21, so 1 + i = 1.10 and i = 10%. The option 21% is the total two-year gain, not an annual rate; 10.5% splits the 21% in half, which ignores compounding.",
-      "handbook": "Engineering Economics, analysis (rate of return)",
-      "difficulty": 1,
+      "explanation": "The rate of return is the interest rate at which the present worth of the returns equals the investment: 300 (P/A, i, 4) = 1,000, so (P/A, i, 4) = 3.333. From the tables, (P/A, 7%, 4) = 3.387 and (P/A, 8%, 4) = 3.312; interpolating gives i ≈ 7.71%. Check: at 7.71% the net present worth is $0. The simple total return, 1,200 − 1,000 = 20% over four years, is the option 20%; 5% a year would be right only if the money were repaid as a lump sum.",
+      "handbook": "Engineering Economics, rate of return (solving for i with a P/A factor)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
@@ -4505,17 +4505,17 @@
       "id": "materials-002",
       "area": "materials",
       "topic": "resistivity",
-      "stem": "Copper has a resistivity of 1.72 × 10⁻⁸ Ω·m. The resistance of a copper wire 100 m long with a cross-sectional area of 1.0 mm² is most nearly:",
+      "stem": "An aluminum conductor (ρ = 2.82 × 10⁻⁸ Ω·m, density 2,700 kg/m³) is to replace a copper one (ρ = 1.72 × 10⁻⁸ Ω·m, density 8,960 kg/m³) of the same length and resistance. Compared with the copper conductor, the aluminum one needs a cross-section and has a mass that are most nearly:",
       "options": [
-        "0.00172 Ω",
-        "0.172 Ω",
-        "1.72 Ω",
-        "1,720 Ω"
+        "1.64 times the area and 49.4% of the mass",
+        "0.61 times the area and 49.4% of the mass",
+        "1.64 times the area and 164% of the mass",
+        "2.69 times the area and 30.1% of the mass"
       ],
-      "answer": 2,
-      "explanation": "R = ρL/A = (1.72 × 10⁻⁸ Ω·m)(100 m)/(1.0 × 10⁻⁶ m²) = 1.72 Ω. The unit conversion matters: 1 mm² = 10⁻⁶ m². The option 0.00172 Ω uses mm² as if it were 10⁻³ m²; 1,720 Ω uses 10⁻⁹.",
-      "handbook": "Properties of Electrical Materials, electrical (resistivity and wire resistance)",
-      "difficulty": 1,
+      "answer": 0,
+      "explanation": "For equal resistance and length, R = ρL/A gives A_Al/A_Cu = ρ_Al/ρ_Cu = 2.82/1.72 = 1.64: the aluminum conductor must be 64% thicker in area (about 28% larger in diameter). Mass is density × area × length, so m_Al/m_Cu = 1.64 × 2,700/8,960 = 0.494: the aluminum conductor weighs about half as much. That is why overhead lines are aluminum (often with a steel core for strength) even though copper conducts better per unit area. The option 164% of the mass forgets the density difference.",
+      "handbook": "Properties of Electrical Materials, resistivity and density (conductor sizing, aluminum versus copper)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
@@ -4524,12 +4524,12 @@
       "topic": "conductivity",
       "stem": "A material has a resistivity of 1.72 × 10⁻⁸ Ω·m. Its electrical conductivity is most nearly:",
       "options": [
-        "5.81 × 10⁷ S/m",
         "1.72 × 10⁻⁸ S/m",
         "5.81 × 10⁻⁷ S/m",
-        "1.72 × 10⁸ S/m"
+        "1.72 × 10⁸ S/m",
+        "5.81 × 10⁷ S/m"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Conductivity is the reciprocal of resistivity: σ = 1/ρ = 1/(1.72 × 10⁻⁸) = 58,100,000 S/m = 5.81 × 10⁷ S/m, the value for copper. Only silver conducts better among the metals. The option 1.72 × 10⁻⁸ S/m is the resistivity with the wrong unit; 5.81 × 10⁻⁷ S/m has the sign of the exponent wrong; 1.72 × 10⁸ S/m copies the resistivity's digits.",
       "handbook": "Properties of Electrical Materials, electrical (conductivity)",
       "difficulty": 1,
@@ -4573,17 +4573,17 @@
       "id": "materials-006",
       "area": "materials",
       "topic": "magnetic materials",
-      "stem": "A material whose relative permeability is in the thousands, and which can be magnetized strongly by a small applied field, is classified as:",
+      "stem": "A ferromagnetic core has a relative permeability of 2,000 at a field intensity of 400 A/m. The flux density in the core, and what happens to it if H is doubled once the core is saturated, are most nearly:",
       "options": [
-        "diamagnetic",
-        "paramagnetic",
-        "an insulator",
-        "ferromagnetic"
+        "1.01 T; it rises only slightly, since μ_r collapses toward 1 in saturation",
+        "1.01 T; it doubles to 2.01 T",
+        "0.503 mT; it doubles",
+        "1,010 mT; it stays exactly constant"
       ],
-      "answer": 3,
-      "explanation": "Ferromagnetic materials such as iron, nickel, cobalt and their alloys have μ_r from hundreds to hundreds of thousands because their magnetic domains align with an applied field. Paramagnetic materials have μ_r just above 1 and diamagnetic materials just below 1 (copper, water), with no useful magnetization. Electrical insulation says nothing about magnetic behavior: ferrites are both ferrimagnetic and insulating.",
-      "handbook": "Properties of Electrical Materials, electrical (magnetic permeability and classes of materials)",
-      "difficulty": 1,
+      "answer": 0,
+      "explanation": "B = μ_r μ₀ H = 2,000 × 4π × 10⁻⁷ × 400 = 1.01 T, a thousand times what the same H would produce in air (0.503 mT). The large μ_r comes from the material's magnetic domains lining up with the field; once they are all aligned, at saturation (around 1.5 to 2 T for silicon steel), further increases in H add only μ₀ΔH, as in air, so B barely rises and the incremental μ_r falls toward 1. That is why transformer and motor cores are sized to keep B below saturation: beyond it the magnetizing current soars for almost no extra flux.",
+      "handbook": "Properties of Electrical Materials, magnetic materials (permeability, saturation)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
@@ -4592,12 +4592,12 @@
       "topic": "hysteresis",
       "stem": "The core of a power transformer should be made of a magnetic material with:",
       "options": [
-        "a narrow hysteresis loop, so that little energy is lost in each magnetization cycle",
         "a wide hysteresis loop, so that it retains its magnetization",
         "a high electrical conductivity, so that it carries the current well",
-        "a low permeability, so that the flux is spread out"
+        "a low permeability, so that the flux is spread out",
+        "a narrow hysteresis loop, so that little energy is lost in each magnetization cycle"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "The area inside the B-H hysteresis loop is the energy lost as heat each time the core is cycled, 50 or 60 times a second in a transformer, so a soft magnetic material with a narrow loop (silicon steel) is used. The core is also laminated with insulating layers to limit eddy currents, which low electrical conductivity helps. A wide loop belongs to hard magnetic materials used for permanent magnets.",
       "handbook": "Properties of Electrical Materials, electrical (soft and hard magnetic materials, hysteresis loss)",
       "difficulty": 2,
@@ -4609,12 +4609,12 @@
       "topic": "semiconductors and temperature",
       "stem": "As the temperature of a pure (intrinsic) semiconductor rises, its electrical resistivity:",
       "options": [
+        "decreases, because more electron-hole pairs are thermally generated",
         "increases, because lattice vibrations scatter the carriers more",
         "is unchanged, because the carrier concentration is fixed by doping",
-        "drops to zero at a critical temperature",
-        "decreases, because more electron-hole pairs are thermally generated"
+        "drops to zero at a critical temperature"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "In an intrinsic semiconductor the number of carriers grows exponentially with temperature as electrons are excited across the band gap, and that growth outweighs the extra scattering, so resistivity falls. Metals behave the opposite way: their carrier count is fixed and scattering increases, so resistivity rises with temperature. Zero resistance at a critical temperature describes a superconductor.",
       "handbook": "Properties of Electrical Materials, electrical (temperature dependence of semiconductors versus metals)",
       "difficulty": 2,
@@ -4624,17 +4624,17 @@
       "id": "materials-009",
       "area": "materials",
       "topic": "superconductivity",
-      "stem": "A superconductor is characterized by:",
+      "stem": "A superconducting magnet coil is carrying a large current with no voltage across it. A local hot spot pushes part of the winding above its critical temperature. The most immediate consequence is that:",
       "options": [
-        "zero electrical resistance below a critical temperature",
-        "very high resistance at low temperatures",
-        "a resistance that is independent of temperature",
-        "conduction by holes only"
+        "the current stops at once, since superconductors cannot carry current when warm",
+        "the coil's inductance drops to zero",
+        "the magnetic field reverses direction",
+        "that section becomes resistive, dissipates I²R heat, and the stored magnetic energy can drive a runaway quench unless the current is dumped"
       ],
-      "answer": 0,
-      "explanation": "Below its critical temperature a superconductor's DC resistance vanishes entirely, so a current in a closed loop persists without loss; it also expels magnetic flux (the Meissner effect). Above the critical temperature, or in a field above the critical field, it behaves as an ordinary conductor. Practical superconducting magnets, as in MRI machines, use niobium alloys cooled with liquid helium.",
-      "handbook": "Properties of Electrical Materials, electrical (superconductivity)",
-      "difficulty": 1,
+      "answer": 3,
+      "explanation": "A superconductor has zero resistance only below its critical temperature, critical field and critical current density; exceed any one and it reverts to a normal conductor. With a large current flowing, the newly resistive section heats by I²R, which warms its neighbours above their critical temperature in turn: a quench. The energy stored in the field, ½LI², which can be megajoules in a large magnet, is what drives it, so protection circuits detect the first voltage across the coil and divert the current into an external dump resistor. The inductance is a property of the geometry and does not change; the current cannot stop instantly in an inductor, which is exactly why the energy has to go somewhere.",
+      "handbook": "Properties of Electrical Materials, superconductivity (critical temperature, quench)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
@@ -4643,12 +4643,12 @@
       "topic": "piezoelectricity",
       "stem": "A material that produces a voltage when mechanically stressed, and deforms when a voltage is applied, is called:",
       "options": [
+        "piezoelectric",
         "ferromagnetic",
         "thermoelectric",
-        "photovoltaic",
-        "piezoelectric"
+        "photovoltaic"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Piezoelectric materials such as quartz and lead zirconate titanate (PZT) have crystal structures without a center of symmetry, so stress displaces their charge centers and produces a voltage; the effect reverses, which makes them useful as both sensors and actuators, from microphones to ultrasound transducers and crystal oscillators. Thermoelectric materials convert heat flow to voltage; photovoltaic ones convert light.",
       "handbook": "Properties of Electrical Materials, mechanical (piezoelectric effect)",
       "difficulty": 1,
@@ -4658,17 +4658,17 @@
       "id": "materials-011",
       "area": "materials",
       "topic": "thermal expansion",
-      "stem": "A 2.0 m aluminum busbar has a coefficient of linear thermal expansion of 23 × 10⁻⁶ per °C. When its temperature rises by 50 °C, it lengthens by most nearly:",
+      "stem": "A 2.0 m aluminum busbar (α = 23 × 10⁻⁶ per °C, E = 70 GPa) warms from 20 °C to 70 °C. If it were free, it would lengthen by a certain amount; if instead it is rigidly fixed at both ends, the compressive stress induced in it is most nearly:",
       "options": [
-        "0.23 mm",
-        "1.15 mm",
-        "2.3 mm",
-        "23 mm"
+        "2.3 mm free; 161 MPa if fixed",
+        "2.3 mm free; 80.5 MPa if fixed",
+        "3.22 mm free; 80.5 MPa if fixed",
+        "2.3 mm free; no stress, since it cannot move"
       ],
-      "answer": 2,
-      "explanation": "ΔL = αLΔT = (23 × 10⁻⁶ /°C)(2.0 m)(50 °C) = 0.0023 m = 2.3 mm. Busbars and long conductors need expansion joints or flexible links for exactly this reason. The option 1.15 mm uses a 1 m length; 23 mm misplaces the exponent by a factor of 10.",
-      "handbook": "Properties of Electrical Materials, thermal (linear expansion)",
-      "difficulty": 1,
+      "answer": 1,
+      "explanation": "Free expansion: ΔL = αL₀ΔT = 23 × 10⁻⁶ × 2.0 × 50 = 2.3 mm. If the bar is held, that strain, αΔT = 1,150 × 10⁻⁶, is suppressed, and Hooke's law gives the stress needed to do so: σ = EαΔT = 70 × 10⁹ × 1,150 × 10⁻⁶ = 80.5 MPa in compression, independent of the bar's length. That is a large fraction of soft aluminum's yield strength, which is why long busbars get expansion joints or flexible links. The option with no stress has it backwards: the bar is stressed precisely because it cannot move.",
+      "handbook": "Properties of Electrical Materials, thermal expansion (free expansion, thermal stress)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
@@ -4677,12 +4677,12 @@
       "topic": "galvanic corrosion",
       "stem": "A steel structure in seawater is fitted with blocks of zinc that are electrically connected to it. The zinc:",
       "options": [
-        "corrodes in place of the steel, acting as a sacrificial anode",
         "is protected by the steel, which corrodes instead",
         "has no effect, since both metals are immersed in the same electrolyte",
-        "insulates the steel from the seawater"
+        "insulates the steel from the seawater",
+        "corrodes in place of the steel, acting as a sacrificial anode"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "When two dissimilar metals are electrically connected in an electrolyte, the more active (less noble) metal becomes the anode and corrodes while the more noble metal is protected. Zinc is more active than iron, so it is consumed and the steel is spared; the blocks are replaced periodically. This is cathodic protection with sacrificial anodes; galvanizing uses the same principle as a coating.",
       "handbook": "Properties of Electrical Materials, chemical (galvanic corrosion, sacrificial anodes)",
       "difficulty": 1,
@@ -4929,18 +4929,18 @@
     {
       "id": "power-017",
       "area": "power",
-      "topic": "synchronous speed",
-      "stem": "The synchronous speed of a four-pole induction motor connected to a 60 Hz supply is:",
+      "topic": "induction motor slip",
+      "stem": "A four-pole, 60 Hz induction motor runs at 1,740 rpm at full load. Its slip and the frequency of the currents induced in its rotor are most nearly:",
       "options": [
-        "900 rpm",
-        "1,200 rpm",
-        "1,800 rpm",
-        "3,600 rpm"
+        "3.33% and 60 Hz",
+        "96.7% and 2 Hz",
+        "51.7% and 31 Hz",
+        "3.33% and 2 Hz"
       ],
-      "answer": 2,
-      "explanation": "n_s = 120f/P = 120 × 60/4 = 1,800 rpm. The stator field rotates once per cycle for a two-pole machine, and each added pair of poles divides the speed. The rotor of an induction motor turns slightly slower than this; a synchronous motor turns at exactly this speed. The option 3,600 rpm is the two-pole speed; 1,200 rpm is six poles.",
-      "handbook": "Power Systems, motors and generators (synchronous speed)",
-      "difficulty": 1,
+      "answer": 3,
+      "explanation": "The synchronous speed is n_s = 120f/p = 120 × 60/4 = 1,800 rpm. Slip is the fractional lag of the rotor: s = (1,800 − 1,740)/1,800 = 0.0333 = 3.33%. The rotor sees the stator field pass it at slip speed, so its currents are at sf = 0.0333 × 60 = 2 Hz. At standstill the rotor frequency would be the full 60 Hz; it falls toward zero as the motor approaches synchronous speed. The option with 51.7% uses a two-pole synchronous speed of 3,600 rpm.",
+      "handbook": "Power Systems, induction motors (synchronous speed, slip, rotor frequency)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
@@ -5065,35 +5065,35 @@
     {
       "id": "em-002",
       "area": "em",
-      "topic": "Coulomb's law",
-      "stem": "Two point charges of 2 μC and 3 μC are 0.1 m apart in free space. The magnitude of the force between them is most nearly:",
+      "topic": "electric field of point charges",
+      "stem": "A +2 µC charge sits at x = 0 and a −3 µC charge at x = 0.1 m. The electric field at x = 0.2 m is most nearly:",
       "options": [
-        "0.0539 N",
-        "0.539 N",
-        "5.39 N",
-        "53.9 N"
+        "2.25 MV/m toward −x",
+        "3.15 MV/m toward +x",
+        "2.25 MV/m toward +x",
+        "0.449 MV/m toward +x"
       ],
-      "answer": 2,
-      "explanation": "F = q₁q₂/(4πε₀r²) = (8.99 × 10⁹)(2 × 10⁻⁶)(3 × 10⁻⁶)/(0.1)² = 5.39 N, repulsive since both charges are positive. The distance must be squared: the option 0.539 N divides by r once; 53.9 N divides by r³.",
-      "handbook": "Electromagnetics, electrostatics (Coulomb's law)",
-      "difficulty": 1,
+      "answer": 0,
+      "explanation": "Superpose the two fields at the point. The positive charge, 0.2 m away, pushes outward (toward +x): E₁ = kq/r² = 8.99 × 10⁹ × 2 × 10⁻⁶/0.2² = 0.449 MV/m. The negative charge, only 0.1 m away, pulls toward itself (toward −x): E₂ = 8.99 × 10⁹ × 3 × 10⁻⁶/0.1² = 2.7 MV/m. The net field is 2.7 − 0.449 = 2.25 MV/m toward −x: the nearer charge wins by a wide margin because of the inverse square. The option 3.15 MV/m adds the magnitudes, forgetting that the fields point opposite ways.",
+      "handbook": "Electromagnetics, electrostatics (superposition of point-charge fields)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
       "id": "em-003",
       "area": "em",
-      "topic": "field of a point charge",
-      "stem": "The electric field magnitude at a distance of 0.2 m from a 5 nC point charge in free space is most nearly:",
+      "topic": "electric potential and work",
+      "stem": "A +5 nC point charge is fixed in free space. The work required to move a +2 nC charge from 0.2 m away to 0.1 m away is most nearly:",
       "options": [
-        "225 V/m",
-        "1,120 V/m",
-        "5,620 V/m",
-        "11,200 V/m"
+        "0.225 µJ",
+        "0.45 µJ",
+        "0.899 µJ",
+        "1.8 µJ"
       ],
       "answer": 1,
-      "explanation": "E = Q/(4πε₀r²) = (8.99 × 10⁹)(5 × 10⁻⁹)/(0.2)² = 44.9/0.04 = 1,120 V/m, directed radially away from the positive charge. The option 225 V/m divides by r instead of r²; 5,620 V/m divides by r³.",
-      "handbook": "Electromagnetics, electrostatics (electric field of a point charge)",
-      "difficulty": 1,
+      "explanation": "Work against the field equals the charge times the rise in potential. The potential of a point charge is V = kq/r, so ΔV = kq(1/r₂ − 1/r₁) = 8.99 × 10⁹ × 5 × 10⁻⁹ × (1/0.1 − 1/0.2) = 45 × 5 = 225 V. Then W = qΔV = 2 × 10⁻⁹ × 225 = 0.45 µJ, positive because like charges repel and the mover is pushed closer. The option 0.225 µJ multiplies the initial force by the distance, which ignores that the force grows along the way; 0.899 µJ is the potential energy at 0.1 m, not the change.",
+      "handbook": "Electromagnetics, electrostatics (potential of a point charge, work)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
@@ -5134,17 +5134,17 @@
       "id": "em-006",
       "area": "em",
       "topic": "Faraday's law",
-      "stem": "The magnetic flux linking a 200-turn coil rises uniformly from zero to 2 mWb in 10 ms. The magnitude of the voltage induced in the coil is:",
+      "stem": "The flux linking a 200-turn coil of resistance 5 Ω rises uniformly from zero to 2 mWb in 10 ms. During that time the current induced in the coil (closed on itself) is most nearly:",
       "options": [
-        "0.2 V",
-        "4 V",
-        "40 V",
-        "400 V"
+        "0.04 A",
+        "0.08 A",
+        "8 A",
+        "40 A"
       ],
       "answer": 2,
-      "explanation": "Faraday's law: e = N dΦ/dt = 200 × (2 × 10⁻³ Wb)/(10 × 10⁻³ s) = 200 × 0.2 = 40 V, with a polarity (Lenz's law) that opposes the change in flux. The option 0.2 V is the rate of change of flux for a single turn; the turns multiply it.",
-      "handbook": "Electromagnetics, magnetostatics (Faraday's law of induction)",
-      "difficulty": 1,
+      "explanation": "Faraday's law gives the EMF: |e| = N dΦ/dt = 200 × 2 × 10⁻³/10 × 10⁻³ = 40 V, constant while the flux ramps. Ohm's law then gives I = e/R = 40/5 = 8 A, flowing in the direction that opposes the rise in flux (Lenz's law). The charge that passes is It = 0.08 C, which equals NΔΦ/R regardless of how fast the change happens. The option 40 A is the EMF in volts mislabelled as a current; 0.04 A forgets the turns; 0.08 A forgets to divide by the time.",
+      "handbook": "Electromagnetics, Faraday's law (induced EMF and current, Lenz's law)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
@@ -5218,18 +5218,18 @@
     {
       "id": "em-011",
       "area": "em",
-      "topic": "characteristic impedance",
-      "stem": "A lossless transmission line has an inductance of 250 nH/m and a capacitance of 100 pF/m. Its characteristic impedance is:",
+      "topic": "transmission line parameters",
+      "stem": "A lossless cable has an inductance of 250 nH/m and a capacitance of 100 pF/m. Its characteristic impedance, and the delay of a signal through a 10 m length, are most nearly:",
       "options": [
-        "25 Ω",
-        "50 Ω",
-        "100 Ω",
-        "2,500 Ω"
+        "50 Ω and 33.3 ns",
+        "2,500 Ω and 50 ns",
+        "100 Ω and 100 ns",
+        "50 Ω and 50 ns"
       ],
-      "answer": 1,
-      "explanation": "Z₀ = √(L/C) = √(250 × 10⁻⁹/100 × 10⁻¹²) = √2,500 = 50 Ω, the ratio of voltage to current for a wave traveling in one direction. The option 2,500 Ω is L/C without the square root. The same line's propagation velocity is 1/√(LC) = 2 × 10⁸ m/s.",
-      "handbook": "Electromagnetics, transmission lines (characteristic impedance)",
-      "difficulty": 1,
+      "answer": 3,
+      "explanation": "Z₀ = √(L/C) = √(250 × 10⁻⁹/100 × 10⁻¹²) = √2,500 = 50 Ω. The propagation velocity is v = 1/√(LC) = 1/√(250 × 10⁻⁹ × 100 × 10⁻¹²) = 2 × 10⁸ m/s, two-thirds of the speed of light (a velocity factor of 0.67, typical of polyethylene coax). Ten metres therefore take 10/(2 × 10⁸) = 50 ns, about 5 ns per metre. The option 33.3 ns assumes the free-space speed; 2,500 Ω forgets the square root.",
+      "handbook": "Electromagnetics, transmission lines (characteristic impedance, velocity, delay)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
@@ -5307,12 +5307,12 @@
         "alt": "A 20 V source in series with 4 Ω, a 12 Ω resistor across the rails, then 3 Ω in series to terminal a; b on the bottom rail."
       },
       "options": [
+        "15 V in series with 6 Ω",
         "20 V in series with 7 Ω",
         "15 V in series with 3 Ω",
-        "20 V in series with 19 Ω",
-        "15 V in series with 6 Ω"
+        "20 V in series with 19 Ω"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "With a-b open no current flows in the 3 Ω, so V_th is the divider voltage across the 12 Ω: 20 × 12/(4 + 12) = 15 V. For R_th, short the source: from the terminals the 3 Ω is in series with 4 ∥ 12 = 3 Ω, so R_th = 6 Ω. The option with 3 Ω forgets the 4 ∥ 12 behind the 3 Ω; the options with 20 V ignore the divider.",
       "handbook": "Circuit Analysis, Thevenin and Norton equivalents",
       "difficulty": 2,
@@ -5445,12 +5445,12 @@
         "alt": "A 100∠0° V source in series with 30 Ω, j40 Ω and −j20 Ω; the current I is marked."
       },
       "options": [
-        "2.77 ∠−33.7° A",
         "2 ∠−53.1° A",
         "2.77 ∠33.7° A",
-        "1.41 ∠−63.4° A"
+        "1.41 ∠−63.4° A",
+        "2.77 ∠−33.7° A"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Add the impedances: Z = 30 + j40 − j20 = 30 + j20 Ω = 36.1 ∠33.7° Ω. Then I = V/Z = 100∠0°/36.1 ∠33.7° = 2.77 ∠−33.7° A: the current lags the voltage because the net reactance is inductive. The option with +33.7° has the current leading, which would need a capacitive net reactance; 2 ∠−53.1° uses only the inductor's j40 Ω with the 30 Ω.",
       "handbook": "Circuit Analysis, AC steady state (impedance, phasors)",
       "difficulty": 2,
@@ -5491,12 +5491,12 @@
         "alt": "A 240∠0° V source feeding 8 Ω in series with j6 Ω; the current I is marked."
       },
       "options": [
+        "5.76 kVA at 0.8 lagging",
         "4.61 kVA at 0.8 lagging",
         "5.76 kVA at 0.6 lagging",
-        "5.76 kVA at 0.8 leading",
-        "5.76 kVA at 0.8 lagging"
+        "5.76 kVA at 0.8 leading"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Z = 8 + j6 = 10 ∠36.9° Ω, so I = 240/10 = 24 A rms lagging by 36.9°. Apparent power S = VI = 240 × 24 = 5,760 VA = 5.76 kVA; the power factor is cos 36.9° = R/|Z| = 8/10 = 0.8, lagging because the load is inductive. Real power P = I²R = 4,610 W and reactive power Q = I²X = 3,460 var; the option 4.61 kVA is P mislabelled as apparent power.",
       "handbook": "Circuit Analysis, AC power (complex power, power factor)",
       "difficulty": 2,
@@ -5514,12 +5514,12 @@
         "alt": "A 24 V source in series with 6 Ω, a 12 Ω resistor across the rails, then 2 Ω in series to a load resistor R_L."
       },
       "options": [
-        "6 Ω and 10.7 W",
         "4 Ω and 16 W",
         "6 Ω and 42.7 W",
-        "2 Ω and 36 W"
+        "2 Ω and 36 W",
+        "6 Ω and 10.7 W"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "First reduce everything left of R_L to a Thevenin equivalent. V_th = 24 × 12/(6 + 12) = 16 V (no current in the 2 Ω with the load removed). R_th = 6 ∥ 12 + 2 = 4 + 2 = 6 Ω. Maximum power transfer needs R_L = R_th = 6 Ω, and then P_max = V_th²/(4R_th) = 16²/(4 × 6) = 10.7 W. The option with 42.7 W forgets the factor of 4 (the load gets half the voltage); 4 Ω forgets the 2 Ω in series.",
       "handbook": "Circuit Analysis, maximum power transfer",
       "difficulty": 3,
@@ -5951,12 +5951,12 @@
         "alt": "An outer unity-feedback loop around a cascade of 10/(s+1) and 2/s; an inner loop feeds 0.5 times the output of 10/(s+1) back to a summing junction in front of it."
       },
       "options": [
-        "20/(s² + 6s + 20)",
         "20/(s² + s + 20)",
         "20/(s² + 6s)",
-        "10/(s² + 6s + 10)"
+        "10/(s² + 6s + 10)",
+        "20/(s² + 6s + 20)"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Reduce the inner loop first: with G₁ = 10/(s + 1) and feedback 0.5, G₁/(1 + 0.5G₁) = (10/(s + 1))/(1 + 5/(s + 1)) = 10/(s + 6). Cascade with 2/s: G = 20/[s(s + 6)]. The outer unity loop gives Y/R = G/(1 + G) = 20/(s² + 6s + 20). The inner loop's job is visible in the result: it moved the plant pole from −1 to −6 before the outer loop closed.",
       "handbook": "Control Systems, block diagrams (nested loops)",
       "difficulty": 2,
@@ -5997,12 +5997,12 @@
         "alt": "A Bode magnitude plot flat at 20 dB up to 10 rad/s, then falling at 20 dB per decade."
       },
       "options": [
+        "G(s) = 100/(s + 10)",
         "G(s) = 10/(s + 10)",
         "G(s) = 100/(s + 100)",
-        "G(s) = 10s/(s + 10)",
-        "G(s) = 100/(s + 10)"
+        "G(s) = 10s/(s + 10)"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "The low-frequency magnitude is 20 dB, a gain of 10, and the slope breaks to −20 dB/decade at ω = 10 rad/s: a single real pole at s = −10. So G(s) = 10/(1 + s/10) = 100/(s + 10). The option 10/(s + 10) has a DC gain of 1 (0 dB); 100/(s + 100) breaks at 100 rad/s; 10s/(s + 10) has a zero at the origin and would rise at +20 dB/decade before the corner.",
       "handbook": "Control Systems, frequency response (Bode magnitude plots)",
       "difficulty": 2,
@@ -6043,12 +6043,12 @@
         "alt": "An s-plane with a pair of poles marked at −2 + j4 and −2 − j4."
       },
       "options": [
-        "ω_n = 4.47 rad/s, ζ = 0.45",
         "ω_n = 4 rad/s, ζ = 0.5",
         "ω_n = 2 rad/s, ζ = 0.45",
-        "ω_n = 4.47 rad/s, ζ = 0.89"
+        "ω_n = 4.47 rad/s, ζ = 0.89",
+        "ω_n = 4.47 rad/s, ζ = 0.45"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "The poles are at s = −2 ± j4. Their distance from the origin is the natural frequency: ω_n = √(2² + 4²) = √20 = 4.47 rad/s. The damping ratio is the cosine of the angle from the negative real axis: ζ = 2/4.47 = 0.447. The real part −2 = ζω_n sets the decay rate (a 2% settling time of about 4/2 = 2 s); the imaginary part 4 = ω_d is the damped frequency of the oscillation. The option ζ = 0.89 is 4/4.47, the sine of the angle.",
       "handbook": "Control Systems, poles in the s-plane (natural frequency, damping ratio)",
       "difficulty": 2,
@@ -6228,11 +6228,11 @@
       },
       "options": [
         "H(s) = 10⁴/(s + 10⁴), a low-pass filter with corner 10⁴ rad/s",
+        "H(s) = s/(s + 10⁴), a high-pass filter with corner 10⁴ rad/s",
         "H(s) = s/(s + 10), a high-pass filter with corner 10 rad/s",
-        "H(s) = 10/(s + 10), a low-pass filter with corner 10 rad/s",
-        "H(s) = s/(s + 10⁴), a high-pass filter with corner 10⁴ rad/s"
+        "H(s) = 10/(s + 10), a low-pass filter with corner 10 rad/s"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "The output is across the inductor, impedance sL, in a divider with R: H(s) = sL/(R + sL) = s/(s + R/L). With R/L = 100/0.01 = 10⁴ rad/s: H(s) = s/(s + 10⁴). At DC the inductor is a short and the output is zero; at high frequency it is open and the output follows the input: a high-pass filter. Taking the output across the resistor instead would give the low-pass 10⁴/(s + 10⁴). The options with 10 rad/s use L/R.",
       "handbook": "Linear Systems, transfer functions (RL circuit, high-pass response)",
       "difficulty": 2,
@@ -6250,12 +6250,12 @@
         "alt": "A first-order step response rising to 6.32 at t = 2 s and levelling off at 10."
       },
       "options": [
-        "H(s) = 5/(s + 0.5)",
         "H(s) = 10/(s + 2)",
         "H(s) = 10/(2s + 2)",
+        "H(s) = 5/(s + 0.5)",
         "H(s) = 2/(s + 5)"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "A first-order step response is y(t) = K(1 − e^(−t/τ)). It reaches 63.2% of its final value after one time constant, so τ = 2 s, and the final value gives the DC gain K = 10. Hence H(s) = K/(τs + 1) = 10/(2s + 1) = 5/(s + 0.5). The option 10/(s + 2) has τ = 0.5 s and a DC gain of 5; 10/(2s + 2) = 5/(s + 1) has τ = 1 s and K = 5; 2/(s + 5) is far too fast and too small.",
       "handbook": "Linear Systems, step response (time constant, DC gain, first-order transfer function)",
       "difficulty": 2,
@@ -7054,10 +7054,10 @@
       "options": [
         "−6.25",
         "+12.5",
-        "−12.5",
-        "−25"
+        "−25",
+        "−12.5"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Expand the hex: 1100 0001 0100 1000 0000 … The sign bit is 1 (negative). The next 8 bits, 1000 0010 = 130, are the biased exponent, so the true exponent is 130 − 127 = 3. The remaining 23 bits, 100 1000 0…, are the fraction, giving a significand of 1.1001₂ = 1 + 0.5 + 0.0625 = 1.5625. The value is −1.5625 × 2³ = −12.5. The option −6.25 uses an exponent of 2 (forgetting that the bias is 127, not 128); −25 uses 2⁴.",
       "handbook": "Computer Systems, number representation (IEEE 754 single precision)",
       "difficulty": 2,
@@ -7069,12 +7069,12 @@
       "topic": "two's complement arithmetic",
       "stem": "In 8-bit two's-complement arithmetic, 64₁₆ + 3C₁₆ gives the stored result A0₁₆. Interpreted as signed numbers, the operation:",
       "options": [
+        "adds 100 and 60 and overflows, since the result −96 cannot be right",
         "adds 100 and 60 correctly, giving 160",
         "adds 100 and −60, giving 40",
-        "sets the carry flag, so the result 160 is kept as unsigned",
-        "adds 100 and 60 and overflows, since the result −96 cannot be right"
+        "sets the carry flag, so the result 160 is kept as unsigned"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "64₁₆ = 100 and 3C₁₆ = 60, both positive. The true sum, 160, is outside the signed 8-bit range of −128 to +127, and the stored byte A0₁₆ reads as −96: two positives added to give a negative is the classic sign of signed overflow. The processor sets the overflow flag (V), not the carry flag, because no carry leaves bit 7. As unsigned numbers the same bytes add to 160 without any error; which flag matters depends on how the program interprets the bits.",
       "handbook": "Computer Systems, number representation (two's complement, overflow detection)",
       "difficulty": 2,
@@ -7188,12 +7188,12 @@
       "topic": "IPv4 subnetting",
       "stem": "A site needs six subnets, the largest of which must hold 25 hosts, carved from 10.4.8.0/24. The longest prefix (smallest subnets) that meets both requirements is:",
       "options": [
-        "/27",
         "/26",
         "/28",
-        "/29"
+        "/29",
+        "/27"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "25 hosts need 25 + 2 = 27 addresses (network and broadcast included), so at least 5 host bits: 2⁵ = 32 addresses, a /27. A /24 split into /27s gives 2³ = 8 subnets, which covers the six required. A /28 (16 addresses, 14 hosts) is too small for 25 hosts; a /26 (64 addresses) would give only four subnets. Variable-length masks could shrink the smaller subnets further, but the largest one fixes the answer here.",
       "handbook": "Computer Networks, IPv4 addressing (subnet design)",
       "difficulty": 2,
