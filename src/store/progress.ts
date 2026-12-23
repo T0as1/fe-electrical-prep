@@ -1,7 +1,8 @@
 import { useEffect, useSyncExternalStore } from 'react';
 
 import { AREAS, type AreaId } from '@/data/areas';
-import { QUESTIONS, questionById } from '@/data/bank';
+import { FREE_QUESTIONS, QUESTIONS, questionById } from '@/data/bank';
+import { allocate, shuffle } from '@/exam/generate';
 import {
   DEFAULT_EQUIPPED,
   XP,
@@ -17,8 +18,28 @@ import {
 } from '@/game/rules';
 import { createStore } from './storage';
 
-/** The last answer given to a question in practice. */
-export type Answer = { picked: 0 | 1 | 2 | 3; correct: boolean; at: string };
+/**
+ * The last answer given to a question in practice, plus what spaced review
+ * needs: `box` is the Leitner box (0 after a miss, up one after each hit),
+ * `due` the local day it comes up for review again, `tries` how many times
+ * it has been answered, `secs` how long the last answer took.
+ */
+export type Answer = {
+  picked: 0 | 1 | 2 | 3;
+  correct: boolean;
+  at: string;
+  box?: number;
+  due?: string;
+  tries?: number;
+  secs?: number;
+};
+
+/** Days until a question is due again, by the box it lands in. */
+export const REVIEW_INTERVALS = [1, 3, 7, 14, 30, 60] as const;
+export const DAILY_SIZE = 10;
+
+/** The day's fixed set of questions, drawn once and kept so it does not shift under the user. */
+export type Daily = { date: string; ids: string[] };
 
 export type ExamAreaScore = { area: AreaId; asked: number; correct: number };
 
@@ -48,6 +69,7 @@ export type Progress = {
   /** The cosmetic equipped in each slot of the robot. */
   equipped: Record<Slot, string>;
   robotName: string;
+  daily?: Daily;
 };
 
 export const DEFAULT_ROBOT_NAME = 'Volt';
@@ -61,10 +83,15 @@ const EMPTY: Progress = {
   robotName: DEFAULT_ROBOT_NAME,
 };
 
-const store = createStore<Progress>('feprep.progress.v1', EMPTY, (raw) => {
+/** Shapes whatever was saved (by any earlier version of the app) into a full Progress. */
+export function normalizeProgress(raw: unknown): Progress {
   const r = (raw ?? {}) as Partial<Progress>;
   const answers = r.answers && typeof r.answers === 'object' ? r.answers : {};
   const exams = Array.isArray(r.exams) ? r.exams : [];
+  const daily =
+    r.daily && typeof r.daily === 'object' && typeof r.daily.date === 'string' && Array.isArray(r.daily.ids)
+      ? { date: r.daily.date, ids: r.daily.ids.filter((id) => typeof id === 'string') }
+      : undefined;
   return {
     answers,
     exams,
@@ -73,8 +100,11 @@ const store = createStore<Progress>('feprep.progress.v1', EMPTY, (raw) => {
     days: r.days && typeof r.days === 'object' ? r.days : backfillDays(answers, exams),
     equipped: { ...DEFAULT_EQUIPPED, ...(r.equipped && typeof r.equipped === 'object' ? r.equipped : {}) },
     robotName: typeof r.robotName === 'string' && r.robotName.trim() ? r.robotName : DEFAULT_ROBOT_NAME,
+    ...(daily ? { daily } : {}),
   };
-});
+}
+
+const store = createStore<Progress>('feprep.progress.v1', EMPTY, normalizeProgress);
 
 function backfillXp(answers: Record<string, Answer>, exams: ExamResult[]): number {
   let xp = 0;
@@ -126,21 +156,154 @@ function bump(p: Progress, gained: number, questionsToday: number): Progress {
   return { ...p, xp: p.xp + gained, days: { ...p.days, [today]: (p.days[today] ?? 0) + questionsToday } };
 }
 
-export function recordAnswer(questionId: string, picked: 0 | 1 | 2 | 3): Gain | null {
+export function recordAnswer(questionId: string, picked: 0 | 1 | 2 | 3, secs?: number): Gain | null {
   const q = questionById(questionId);
   if (!q) return null;
   const before = store.get();
   const correct = picked === q.answer;
-  const firstTry = !before.answers[questionId];
+  const previous = before.answers[questionId];
+  const firstTry = !previous;
   const gained = XP.answer + (correct ? XP.correct : 0) + (correct && firstTry ? XP.firstTryCorrect : 0);
-  store.set((p) =>
-    bump(
-      { ...p, answers: { ...p.answers, [questionId]: { picked, correct, at: new Date().toISOString() } } },
-      gained,
-      1,
-    ),
-  );
+  const box = correct ? Math.min(REVIEW_INTERVALS.length - 1, (previous?.box ?? 0) + 1) : 0;
+  const answer: Answer = {
+    picked,
+    correct,
+    at: new Date().toISOString(),
+    box,
+    due: shiftDays(dayKey(), REVIEW_INTERVALS[box]),
+    tries: (previous?.tries ?? 0) + 1,
+    ...(secs !== undefined ? { secs: Math.round(secs) } : {}),
+  };
+  store.set((p) => bump({ ...p, answers: { ...p.answers, [questionId]: answer } }, gained, 1));
   return gainBetween(before.xp, before.xp + gained, firstTry);
+}
+
+function shiftDays(key: string, delta: number): string {
+  const [y, m, d] = key.split('-').map(Number);
+  return dayKey(new Date(y, m - 1, d + delta));
+}
+
+/** When an old answer (saved before review existed) is due: misses now, hits a week after they were given. */
+function dueOf(a: Answer): string {
+  if (a.due) return a.due;
+  return a.correct ? shiftDays(dayKey(new Date(a.at)), 7) : dayKey(new Date(a.at));
+}
+
+/**
+ * Questions due for spaced review today, misses first, then the longest
+ * overdue. Only open (free or Pro) questions are offered.
+ */
+export function dueReviews(p: Progress, pro: boolean, today = dayKey()): string[] {
+  const due: { id: string; key: string; miss: boolean }[] = [];
+  for (const [id, a] of Object.entries(p.answers)) {
+    const q = questionById(id);
+    if (!q) continue;
+    if (!pro && !FREE_QUESTIONS.some((f) => f.id === id)) continue;
+    const key = dueOf(a);
+    if (key <= today) due.push({ id, key, miss: !a.correct });
+  }
+  due.sort((x, y) => Number(y.miss) - Number(x.miss) || x.key.localeCompare(y.key));
+  return due.map((d) => d.id);
+}
+
+/**
+ * Today's fixed mix: DAILY_SIZE questions in exam proportions, preferring
+ * ones never answered, then the least recently answered. Drawn once per day
+ * and kept in progress so it stays the same all day.
+ */
+export function dailyMix(p: Progress, pro: boolean, today = dayKey()): string[] {
+  if (p.daily?.date === today && p.daily.ids.length > 0) return p.daily.ids;
+  const pool = pro ? QUESTIONS : FREE_QUESTIONS;
+  const seed = Number(today.replace(/-/g, '')) % 2147483647;
+  let state = seed || 1;
+  const random = () => {
+    state = (state * 48271) % 2147483647;
+    return state / 2147483647;
+  };
+  const byArea = new Map<AreaId, string[]>();
+  for (const q of pool) byArea.set(q.area, [...(byArea.get(q.area) ?? []), q.id]);
+  const rank = (id: string) => {
+    const a = p.answers[id];
+    return a ? a.at : '';
+  };
+  const available = Object.fromEntries(AREAS.map((a) => [a.id, byArea.get(a.id)?.length ?? 0])) as Record<AreaId, number>;
+  const counts = allocate(Math.min(DAILY_SIZE, pool.length), available);
+  const ids: string[] = [];
+  for (const area of AREAS) {
+    const want = counts[area.id] ?? 0;
+    if (!want) continue;
+    // Never answered first (shuffled), then least recently answered.
+    const candidates = shuffle(byArea.get(area.id) ?? [], random).sort((x, y) => rank(x).localeCompare(rank(y)));
+    ids.push(...candidates.slice(0, want));
+  }
+  return shuffle(ids, random);
+}
+
+/** Keep today's mix so it stays the same all day (and across the free/Pro switch). */
+export function rememberDaily(today: string, ids: string[]): void {
+  store.set((cur) => (cur.daily?.date === today ? cur : { ...cur, daily: { date: today, ids } }));
+}
+
+/** Today's mix, drawn once and remembered. */
+export function useDailyMix(p: Progress, pro: boolean): string[] {
+  const today = dayKey();
+  const saved = p.daily?.date === today && p.daily.ids.length > 0 ? p.daily.ids : null;
+  const ids = saved ?? dailyMix(p, pro, today);
+  const loaded = useProgressLoaded();
+  useEffect(() => {
+    if (loaded && !saved) rememberDaily(today, ids);
+  }, [loaded, saved, today, ids]);
+  return ids;
+}
+
+/** How much of today's mix is done: answered since the day began. */
+export function dailyDone(p: Progress, ids: readonly string[], today = dayKey()): number {
+  return ids.filter((id) => {
+    const a = p.answers[id];
+    return a && dayKey(new Date(a.at)) === today;
+  }).length;
+}
+
+/** Average seconds per answered question where it was timed, or null. */
+export function averagePace(p: Progress): number | null {
+  const timed = Object.values(p.answers).filter((a) => typeof a.secs === 'number' && a.secs > 0 && a.secs < 1800);
+  if (timed.length < 3) return null;
+  return timed.reduce((n, a) => n + (a.secs ?? 0), 0) / timed.length;
+}
+
+/** Areas with the lowest accuracy among those practised enough to judge. */
+export function weakestAreas(p: Progress, minAnswered = 3, count = 3): AreaProgress[] {
+  return progressByArea(p)
+    .filter((r) => r.answered >= minAnswered)
+    .sort((x, y) => x.correct / x.answered - y.correct / y.answered)
+    .slice(0, count);
+}
+
+const TRANSFER_PREFIX = 'FEPREP1.';
+
+/** Progress as a code the user can paste into another device. */
+export function exportProgress(): string {
+  const json = JSON.stringify(store.get());
+  const bytes = new TextEncoder().encode(json);
+  let binary = '';
+  for (const b of bytes) binary += String.fromCharCode(b);
+  return TRANSFER_PREFIX + btoa(binary);
+}
+
+/** Replace this device's progress with a transfer code; false if the code is not one of ours. */
+export function importProgress(code: string): boolean {
+  const trimmed = code.trim();
+  if (!trimmed.startsWith(TRANSFER_PREFIX)) return false;
+  try {
+    const binary = atob(trimmed.slice(TRANSFER_PREFIX.length));
+    const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0));
+    const parsed: unknown = JSON.parse(new TextDecoder().decode(bytes));
+    if (!parsed || typeof parsed !== 'object' || !('answers' in parsed)) return false;
+    store.set(normalizeProgress(parsed));
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 export function saveExam(result: ExamResult): Gain {

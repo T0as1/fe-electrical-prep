@@ -90,6 +90,37 @@ for (const q of bank.questions) {
     .filter((t) => typeof t === 'string')
     .join(' ');
   if (/ncees/i.test(allText)) fail(q, 'question text must not mention NCEES');
+
+  // Typography slips that a reader notices: ASCII hyphens as minus signs in
+  // options, doubled spaces, a space before punctuation, straight quotes mixed
+  // with curly ones, and a stray '--'.
+  for (const field of ['stem', 'explanation']) {
+    const t = q[field];
+    if (typeof t !== 'string') continue;
+    if (/ {2,}/.test(t) && !t.includes('\n')) fail(q, `${field} has a double space`);
+    if (/ [,.;:]( |$)/.test(t)) fail(q, `${field} has a space before punctuation`);
+    if (/--/.test(t)) fail(q, `${field} has a double hyphen`);
+    if (/\.\./.test(t) && !/\.\.\./.test(t)) fail(q, `${field} has a doubled period`);
+  }
+  if (Array.isArray(q.options)) {
+    for (const o of q.options) {
+      if (/^-\d/.test(o)) fail(q, `option "${o}" uses a hyphen for a minus sign (use −)`);
+      if (/ {2,}/.test(o) || /\s$/.test(o) || /^\s/.test(o)) fail(q, `option "${o}" has stray spaces`);
+    }
+    // A numeric correct answer should be quoted in the worked explanation
+    // (small counts may be spelled out: "four flip-flops").
+    const correct = q.options[q.answer];
+    const num = typeof correct === 'string' ? correct.match(/^([−-]?[\d.,]+)(?:\s[^\s,]+)*$/) : null;
+    if (num && typeof q.explanation === 'string') {
+      const plain = num[1].replace(/,/g, '');
+      const hay = q.explanation.replace(/,/g, '');
+      const words = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+      const spelled = /^\d{1,2}$/.test(plain) && Number(plain) <= 12 ? new RegExp(`\\b${words[Number(plain)]}\\b`, 'i') : null;
+      if (!hay.includes(plain) && !(spelled && spelled.test(hay))) {
+        fail(q, `explanation never states the correct answer ${num[1]}`);
+      }
+    }
+  }
 }
 
 report();

@@ -337,7 +337,7 @@
         "192.168.10.96"
       ],
       "answer": 1,
-      "explanation": "A /26 mask leaves 6 host bits, so subnets in the last octet step by 64: .0, .64, .128, .192. Host .77 falls in the block starting at .64. Its broadcast address is .127 and the usable host range is .65 to .126.",
+      "explanation": "A /26 mask leaves 6 host bits, so subnets in the last octet step by 64: .0, .64, .128, .192. Host .77 falls in the block starting at .64, so the network address is 192.168.10.64. Its broadcast address is .127 and the usable host range is .65 to .126. The option .96 would be a /27 boundary; .0 is the whole /24.",
       "handbook": "Computer Networks, IPv4 addressing and subnet masks",
       "difficulty": 1,
       "status": "draft"

@@ -13,8 +13,9 @@ import { Robot } from '@/game/Robot';
 import { levelForXp, stageForLevel } from '@/game/rules';
 import { useEntitlement } from '@/pro/entitlements';
 import { equippedCosmetics, recordAnswer, useProgress, type Gain } from '@/store/progress';
+import { clearQueue, queuePosition, useQueue, type Queue } from '@/store/queue';
 import { display, spacing, usePalette } from '@/theme';
-import { Badge, Button, Card, Kbd, Meta, Row, Screen, TextLink } from '@/ui';
+import { Badge, Button, Card, Heading, Kbd, Meta, Row, Screen, TextLink } from '@/ui';
 import { Figure } from '@/ui/Figure';
 import { LETTERS, Options } from '@/ui/Options';
 import { RichText } from '@/ui/RichText';
@@ -63,39 +64,60 @@ export default function QuestionScreen() {
   }
   // Keyed on the question and the review pick, so moving to the next question starts with a clean slate.
   const reviewPick = pickedParam === undefined ? null : pickedParam === '' ? -1 : Number(pickedParam);
+  const flow: Flow = mode === 'wrong' ? 'wrong' : mode === 'queue' ? 'queue' : 'area';
   return (
-    <QuestionView
-      key={`${question.id}:${pickedParam ?? ''}`}
-      question={question}
-      reviewPick={reviewPick}
-      wrongOnly={mode === 'wrong'}
-    />
+    <QuestionView key={`${question.id}:${pickedParam ?? ''}`} question={question} reviewPick={reviewPick} flow={flow} />
   );
 }
 
-function QuestionView({
-  question,
-  reviewPick,
-  wrongOnly,
-}: {
-  question: Question;
-  reviewPick: number | null;
-  /** Opened from an area's "wrong" filter: Next moves to the next question answered wrong before. */
-  wrongOnly: boolean;
-}) {
+/**
+ * How "Next" moves on: through the area in order, through the questions of
+ * the area answered wrong before, or through a session queue (today's mix or
+ * spaced review).
+ */
+type Flow = 'area' | 'wrong' | 'queue';
+
+/** Exam pace, for comparison: 5 h 20 min for 110 questions. */
+const EXAM_SECONDS_PER_QUESTION = Math.round((5 * 3600 + 20 * 60) / 110);
+
+/** Seconds elapsed since a timestamp; kept out of the component so the render stays pure. */
+function secondsSince(startedAt: number): number {
+  return (Date.now() - startedAt) / 1000;
+}
+
+function clock(seconds: number): string {
+  const m = Math.floor(seconds / 60);
+  const s = Math.round(seconds % 60);
+  return `${m}:${String(s).padStart(2, '0')}`;
+}
+
+function QuestionView({ question, reviewPick, flow }: { question: Question; reviewPick: number | null; flow: Flow }) {
   const palette = usePalette();
   const { pro } = useEntitlement();
   const progress = useProgress();
+  const queue = useQueue();
   const [picked, setPicked] = useState<number | null>(reviewPick);
   const [gain, setGain] = useState<Gain | null>(null);
+  const [startedAt] = useState(() => Date.now());
+  const [secs, setSecs] = useState<number | null>(null);
 
   const area = AREA_BY_ID[question.area];
   const siblings = questionsInArea(question.area);
   const position = siblings.findIndex((q) => q.id === question.id);
   const locked = !pro && !isFreeQuestion(question.id);
-  const next = siblings
-    .slice(position + 1)
-    .find((q) => (pro || isFreeQuestion(q.id)) && (!wrongOnly || progress.answers[q.id]?.correct === false));
+  const open = (q: Question) => pro || isFreeQuestion(q.id);
+  const inQueue = flow === 'queue' ? queuePosition(queue, question.id) : null;
+  const next =
+    flow === 'queue'
+      ? inQueue && queue
+        ? queue.ids
+            .slice(inQueue.index + 1)
+            .map((qid) => questionById(qid))
+            .find((q): q is Question => !!q && open(q))
+        : undefined
+      : siblings
+          .slice(position + 1)
+          .find((q) => open(q) && (flow !== 'wrong' || progress.answers[q.id]?.correct === false));
   const reviewing = reviewPick !== null;
   const answered = picked !== null;
   const previous = progress.answers[question.id];
@@ -104,7 +126,9 @@ function QuestionView({
     setPicked(index);
     const correct = index === question.answer;
     buzz(correct ? 'correct' : 'wrong');
-    setGain(recordAnswer(question.id, index));
+    const taken = secondsSince(startedAt);
+    setSecs(taken);
+    setGain(recordAnswer(question.id, index, taken));
   };
   const cosmetics = equippedCosmetics(progress);
   const stage = stageForLevel(levelForXp(progress.xp));
@@ -114,8 +138,12 @@ function QuestionView({
     setPicked(null);
     router.replace({
       pathname: '/question/[id]',
-      params: wrongOnly ? { id: next.id, mode: 'wrong' } : { id: next.id },
+      params: flow === 'area' ? { id: next.id } : { id: next.id, mode: flow },
     });
+  };
+  const finishQueue = () => {
+    clearQueue();
+    router.dismissTo('/');
   };
 
   // Web keyboard shortcuts: A to D (or 1 to 4) answer, Enter or the right arrow moves on.
@@ -155,8 +183,12 @@ function QuestionView({
     );
   }
 
-  const title = `Question ${position + 1} of ${siblings.length}`;
+  const title =
+    inQueue && queue
+      ? `${queue.title} · ${inQueue.index + 1} of ${inQueue.total}`
+      : `Question ${position + 1} of ${siblings.length}`;
   const blankInExam = reviewing && picked === -1;
+  const sessionScore = inQueue && queue ? queueScore(queue, progress.answers) : null;
 
   return (
     <>
@@ -230,6 +262,9 @@ function QuestionView({
               <Meta style={styles.flex}>
                 Difficulty {'●'.repeat(question.difficulty)}
                 {'○'.repeat(3 - question.difficulty)}
+                {secs !== null && secs >= 1
+                  ? ` · ${clock(secs)} taken, exam pace is ${clock(EXAM_SECONDS_PER_QUESTION)} a question`
+                  : ''}
               </Meta>
               <TextLink label="Report a problem" onPress={() => Linking.openURL(reportUrl(question))} />
             </Row>
@@ -237,7 +272,7 @@ function QuestionView({
         )}
 
         {answered && !reviewing && next && (
-          <Button title={wrongOnly ? 'Next wrong one' : 'Next question'} onPress={goNext} />
+          <Button title={flow === 'wrong' ? 'Next wrong one' : 'Next question'} onPress={goNext} />
         )}
         {Platform.OS === 'web' && !reviewing && (
           <Row style={styles.keys}>
@@ -251,10 +286,24 @@ function QuestionView({
             <Meta>next</Meta>
           </Row>
         )}
-        {answered && !reviewing && !next && (
+        {answered && !reviewing && !next && flow === 'queue' && queue && (
+          <Card>
+            <Heading>{queue.title} done</Heading>
+            <Meta>
+              {sessionScore
+                ? `${sessionScore.correct} of ${sessionScore.answered} right this session.`
+                : 'Session complete.'}{' '}
+              {queue.kind === 'review'
+                ? 'Each one comes back in a few days: sooner if you missed it, later if you got it.'
+                : 'Come back tomorrow for a fresh mix.'}
+            </Meta>
+            <Button title="Back home" onPress={finishQueue} />
+          </Card>
+        )}
+        {answered && !reviewing && !next && flow !== 'queue' && (
           <View style={styles.doneBox}>
             <Meta style={styles.done}>
-              {wrongOnly
+              {flow === 'wrong'
                 ? 'That was the last one you had wrong here.'
                 : 'That was the last open question in this area.'}
             </Meta>
@@ -265,6 +314,20 @@ function QuestionView({
       </Screen>
     </>
   );
+}
+
+/** Right and answered counts for the questions of a session, counting answers given since it started. */
+function queueScore(queue: Queue, answers: Record<string, { correct: boolean; at: string }>) {
+  let answered = 0;
+  let correct = 0;
+  for (const qid of queue.ids) {
+    const a = answers[qid];
+    if (a && a.at >= queue.startedAt) {
+      answered += 1;
+      if (a.correct) correct += 1;
+    }
+  }
+  return { answered, correct };
 }
 
 const styles = StyleSheet.create({
