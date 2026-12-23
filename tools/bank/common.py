@@ -57,6 +57,7 @@ class Q:
     handbook: str
     difficulty: int = 2
     status: str = "draft"
+    figure: dict | None = None
 
     def check(self) -> None:
         assert self.area in AREA_IDS, self.id
@@ -82,6 +83,48 @@ def numeric_options(correct: float, wrong: list[float], unit: str = "", sig: int
     return options, values.index(correct)
 
 
+def record(q: Q) -> dict:
+    r = {
+        "id": q.id,
+        "area": q.area,
+        "topic": q.topic,
+        "stem": q.stem,
+    }
+    if q.figure:
+        r["figure"] = q.figure
+    r.update({
+        "options": q.options,
+        "answer": q.answer,
+        "explanation": q.explanation,
+        "handbook": q.handbook,
+        "difficulty": q.difficulty,
+        "status": q.status,
+    })
+    return r
+
+
+def drop_questions(ids: list[str]) -> None:
+    """Remove questions by id (for re-running a generator before launch; never for published ids)."""
+    bank = json.loads(BANK.read_text())
+    wanted = set(ids)
+    bank["questions"] = [q for q in bank["questions"] if q["id"] not in wanted]
+    BANK.write_text(json.dumps(bank, ensure_ascii=False, indent=2) + "\n")
+
+
+def replace_questions(questions: list[Q]) -> None:
+    """Overwrite questions that already exist (same id), keeping their place in the bank."""
+    for q in questions:
+        q.check()
+    bank = json.loads(BANK.read_text())
+    index = {q["id"]: i for i, q in enumerate(bank["questions"])}
+    missing = [q.id for q in questions if q.id not in index]
+    assert not missing, f"not in the bank: {missing}"
+    for q in questions:
+        bank["questions"][index[q.id]] = record(q)
+    BANK.write_text(json.dumps(bank, ensure_ascii=False, indent=2) + "\n")
+    print(f"replaced {len(questions)} questions")
+
+
 def write_batch(questions: list[Q]) -> None:
     """Append the batch to questions.json, refusing duplicate ids."""
     for q in questions:
@@ -92,21 +135,7 @@ def write_batch(questions: list[Q]) -> None:
     dupes = [q.id for q in questions if q.id in existing]
     if dupes:
         print(f"skipping {len(dupes)} already in the bank: {', '.join(dupes)}", file=sys.stderr)
-    bank["questions"].extend(
-        {
-            "id": q.id,
-            "area": q.area,
-            "topic": q.topic,
-            "stem": q.stem,
-            "options": q.options,
-            "answer": q.answer,
-            "explanation": q.explanation,
-            "handbook": q.handbook,
-            "difficulty": q.difficulty,
-            "status": q.status,
-        }
-        for q in new
-    )
+    bank["questions"].extend(record(q) for q in new)
     BANK.write_text(json.dumps(bank, ensure_ascii=False, indent=2) + "\n")
     print(f"added {len(new)} questions; bank now holds {len(bank['questions'])}")
 

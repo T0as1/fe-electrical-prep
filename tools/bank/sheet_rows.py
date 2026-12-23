@@ -5,7 +5,8 @@ writeCells edit on the review Sheet.
     python3 tools/bank/sheet_rows.py --area electronics --from 2
 
 Columns, in the sheet's order: id, area, your verdict, your note, question,
-A, B, C, D, answer, explanation, handbook, topic, difficulty.
+A, B, C, D, answer, explanation, handbook, topic, difficulty, figure (yes or
+blank), open (a link to the question on the live site, where the figure shows).
 Values that a spreadsheet would read as a number, a date or a formula get a
 leading apostrophe so they stay text.
 """
@@ -41,6 +42,8 @@ def row(q: dict) -> list:
         q["id"], f"{a['number']:02d} {SHORT[q['area']]}", None, None,
         text(q["stem"]), *[text(o) for o in q["options"]], "ABCD"[q["answer"]],
         text(q["explanation"]), text(q["handbook"]), q["topic"], q["difficulty"],
+        "yes" if q.get("figure") else None,
+        f"https://t0as1.github.io/fe-electrical-prep/question/{q['id']}",
     ]
 
 

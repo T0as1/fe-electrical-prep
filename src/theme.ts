@@ -1,4 +1,5 @@
-import { Platform, useColorScheme, useWindowDimensions } from 'react-native';
+import { useSyncExternalStore } from 'react';
+import { Appearance, Platform, useWindowDimensions } from 'react-native';
 
 export type Palette = {
   background: string;
@@ -45,8 +46,27 @@ const dark: Palette = {
   warn: '#E3B341',
 };
 
+function subscribeScheme(onChange: () => void) {
+  const sub = Appearance.addChangeListener(onChange);
+  return () => sub.remove();
+}
+
+function getScheme(): 'light' | 'dark' {
+  return Appearance.getColorScheme() === 'dark' ? 'dark' : 'light';
+}
+
+/**
+ * The colour scheme as an external store. The static web pages are rendered
+ * light; this hook reports 'light' on the server and re-renders with the real
+ * scheme once the page is live, which plain useColorScheme does not do after
+ * hydration.
+ */
+export function useColorSchemeName(): 'light' | 'dark' {
+  return useSyncExternalStore(subscribeScheme, getScheme, () => 'light');
+}
+
 export function usePalette(): Palette {
-  return useColorScheme() === 'dark' ? dark : light;
+  return useColorSchemeName() === 'dark' ? dark : light;
 }
 
 export const spacing = { xs: 4, s: 8, m: 16, l: 24, xl: 32 } as const;

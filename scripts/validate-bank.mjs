@@ -65,6 +65,17 @@ for (const q of bank.questions) {
     }
   }
 
+  if (q.figure !== undefined) {
+    const f = q.figure;
+    if (!f || typeof f.svg !== 'string' || !f.svg.startsWith('<svg') || !f.svg.endsWith('</svg>')) {
+      fail(q, 'figure.svg must be an <svg>…</svg> string');
+    } else if (!tagsBalance(f.svg)) {
+      fail(q, 'figure.svg has unbalanced tags');
+    }
+    if (typeof f.width !== 'number' || typeof f.height !== 'number') fail(q, 'figure needs width and height');
+    if (typeof f.alt !== 'string' || f.alt.trim().length < 10) fail(q, 'figure.alt must describe the figure');
+  }
+
   if (![0, 1, 2, 3].includes(q.answer)) fail(q, 'answer must be 0, 1, 2 or 3');
   if (![1, 2, 3].includes(q.difficulty)) fail(q, 'difficulty must be 1, 2 or 3');
 
@@ -82,6 +93,22 @@ for (const q of bank.questions) {
 }
 
 report();
+
+/** A cheap well-formedness check: every opening tag is closed in order. */
+function tagsBalance(svg) {
+  const stack = [];
+  const re = /<\/?([a-zA-Z][\w:-]*)[^>]*?(\/?)>/g;
+  let m;
+  while ((m = re.exec(svg))) {
+    const [whole, name, selfClosing] = m;
+    if (whole.startsWith('</')) {
+      if (stack.pop() !== name) return false;
+    } else if (!selfClosing) {
+      stack.push(name);
+    }
+  }
+  return stack.length === 0;
+}
 
 function report() {
   const counts = new Map(areas.map((a) => [a.id, { total: 0, approved: 0 }]));

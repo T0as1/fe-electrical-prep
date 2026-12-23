@@ -15,6 +15,7 @@ import { useEntitlement } from '@/pro/entitlements';
 import { equippedCosmetics, recordAnswer, useProgress, type Gain } from '@/store/progress';
 import { spacing, usePalette } from '@/theme';
 import { Badge, Button, Card, Meta, Row, Screen } from '@/ui';
+import { Figure } from '@/ui/Figure';
 import { LETTERS, Options } from '@/ui/Options';
 
 /**
@@ -126,6 +127,7 @@ function QuestionView({ question, reviewPick }: { question: Question; reviewPick
           )}
         </Row>
         <Text style={[styles.stem, { color: palette.text }]}>{question.stem}</Text>
+        {question.figure && <Figure figure={question.figure} />}
 
         <Options
           options={question.options}

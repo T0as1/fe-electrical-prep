@@ -8,6 +8,7 @@ import { questionById } from '@/data/bank';
 import { finishExam, goTo, pick, secondsLeft, toggleFlag, useExamSession, type ExamSession } from '@/exam/session';
 import { MAX_CONTENT_WIDTH, monospace, spacing, tint, usePalette } from '@/theme';
 import { Button, Meta } from '@/ui';
+import { Figure } from '@/ui/Figure';
 import { Options } from '@/ui/Options';
 
 export default function ExamRunScreen() {
@@ -140,6 +141,7 @@ export default function ExamRunScreen() {
             </Pressable>
           </View>
           <Text style={[styles.stem, { color: palette.text }]}>{question.stem}</Text>
+          {question.figure && <Figure figure={question.figure} />}
           <Options
             options={question.options}
             answer={question.answer}
