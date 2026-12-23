@@ -135,3 +135,17 @@ def pfmt(z: complex, unit: str = "", sig: int = 3) -> str:
     """Polar form: 5 ∠53.1° Ω."""
     mag, ang = polar(z)
     return f"{fmt(mag, '', sig)} ∠{fmt(ang, '', sig)}° {unit}".strip()
+
+
+def money_options(correct: float, wrong: list[float]) -> tuple[list[str], int]:
+    """Four dollar amounts in ascending order, formatted $1,234; returns (options, index)."""
+    assert len(wrong) == 3, wrong
+    values = sorted([correct, *wrong])
+
+    def dollars(x: float) -> str:
+        s = f"${abs(x):,.0f}"
+        return f"−{s}" if x < 0 else s
+
+    options = [dollars(v) for v in values]
+    assert len(set(options)) == 4, (correct, wrong, options)
+    return options, values.index(correct)
