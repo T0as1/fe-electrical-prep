@@ -31,17 +31,31 @@ To look at it in a browser instead: `npx expo start --web`.
 
 ## Commands
 
-| Command | What it does |
-|---|---|
-| `npx expo start` | Dev server for Expo Go and the browser |
-| `npm run validate` | Checks every question in the bank and prints the count per area |
-| `npm run typecheck` | TypeScript check |
-| `npm run lint` | ESLint with Expo's rules |
-| `npm run check` | All three of the above, run before every commit (the deploy runs it too) |
-| `npm run build:web` | Exports the web app to `dist/` (set `EXPO_PUBLIC_INCLUDE_DRAFTS=1` to include drafts) |
+| Command             | What it does                                                                                   |
+| ------------------- | ---------------------------------------------------------------------------------------------- |
+| `npx expo start`    | Dev server for Expo Go and the browser                                                         |
+| `npm run validate`  | Checks every question in the bank and prints the count per area                                |
+| `npm run typecheck` | TypeScript check                                                                               |
+| `npm run lint`      | ESLint with Expo's rules                                                                       |
+| `npm run check`     | All three of the above, run before every commit (the deploy runs it too)                       |
+| `npm run build:web` | Exports the web app to `dist/` (set `EXPO_PUBLIC_INCLUDE_DRAFTS=1` to include drafts)          |
 | `npm run serve:web` | Serves `dist/` locally the way GitHub Pages will, at http://localhost:8787/fe-electrical-prep/ |
 
-Store purchases (RevenueCat) need a development build, not Expo Go; that comes with `npx eas-cli@latest build --platform android --profile development`.
+Store purchases (RevenueCat) need a development build, not Expo Go; that comes with `npx eas-cli@latest build --platform android --profile development`. The build profiles are in `eas.json` (development, preview APK, production).
+
+`python3 tools/brand/make_icons.py` redraws the app icon, the Android adaptive and themed icons, the splash mark, the favicons and the Open Graph card from the robot, so a change to Volt only needs one command.
+
+## Web keyboard shortcuts
+
+In practice: A to D (or 1 to 4) answer, Enter, → or N moves on. In an exam: A to D pick (again to clear), ← and → move, F flags, Esc closes the question grid. The hints under the options only show on the web.
+
+## Notation in questions
+
+Stems, options and explanations use a light notation that `src/ui/RichText.tsx` renders as real sub- and superscripts: `V_DS`, `R_{eq}`, `x^2`, `e^(−t/τ)`. The same rule draws labels in the figures (`tools/bank/fig.py`), so a symbol reads the same in the text and in the diagram. Unicode sub- and superscripts (`10⁻⁶`, `I₁`) are fine too.
+
+## Figures
+
+A question may carry `figure: {svg, width, height, alt}`. The SVGs are drawn in code by `tools/bank/fig.py` (resistors, sources, op amps, transistors, gates, flip-flops, block diagrams, axes and plots), rendered by `src/ui/Figure.tsx`, recoloured for dark mode, and open enlarged on a tap. The validator checks that every figure is well-formed and has alt text.
 
 ## The game layer
 
@@ -77,13 +91,17 @@ src/exam/                    exam generator (exam proportions, timing) and the i
 src/game/                    XP, levels, streaks, mastery, achievements, cosmetics (rules.ts); the robot (Robot.tsx)
 src/pro/                     free/Pro entitlements, Polar license keys, config.json
 src/store/                   progress saved on the device (AsyncStorage; localStorage on the web)
-src/ui/                      shared components: Screen, Card, Button, Options, ProgressBar
-src/theme.ts                 colours and spacing, light and dark
-public/                      copied as-is into the web build: privacy.html, robots.txt
+src/ui/                      shared components: Screen, Card, Button, Options, Figure, RichText, Chip, keyboard shortcuts
+src/theme.ts                 colours, spacing and the display font, light and dark
+public/                      copied as-is into the web build: privacy.html, robots.txt, fonts, favicons, og.png
+assets/images/               app icon, Android adaptive and themed icons, splash mark (generated)
+store/                       store listing text and the beta launch posts
 scripts/validate-bank.mjs    the bank checker behind npm run validate
 scripts/sitemap.mjs          sitemap.xml and 404.html for the web build
-tools/bank/                  the Python generators that wrote the bank, arithmetic computed in code
+tools/bank/                  the Python generators that wrote the bank, arithmetic computed in code; fig.py draws the figures
+tools/brand/make_icons.py    draws every icon and the share card from the robot
 .github/workflows/web.yml    builds and deploys the web app to GitHub Pages
+eas.json                     Expo build profiles for the store apps
 ```
 
 ## Adding questions
