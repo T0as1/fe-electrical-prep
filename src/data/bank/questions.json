@@ -7,12 +7,12 @@
       "topic": "complex numbers",
       "stem": "The quotient (3 + j4) / (1 − j2) is most nearly:",
       "options": [
-        "−1 + j2",
         "1 − j2",
         "2.2 + j0.4",
-        "−1 − j2"
+        "−1 − j2",
+        "−1 + j2"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Multiply numerator and denominator by the conjugate of the denominator, (1 + j2). Numerator: (3 + j4)(1 + j2) = 3 + j6 + j4 + j²8 = 3 − 8 + j10 = −5 + j10. Denominator: 1² + 2² = 5. The quotient is −1 + j2.",
       "handbook": "Mathematics, complex numbers (conjugates and division)",
       "difficulty": 1,
@@ -58,12 +58,12 @@
       "topic": "codes of ethics",
       "stem": "During a peer review, an engineer finds a safety flaw in a colleague's design that the client has already approved. The most appropriate first action is to:",
       "options": [
+        "notify the colleague and the employer, document the concern, and see that the flaw is corrected before the design is built",
         "say nothing, because the client has approved the design",
         "correct the drawings quietly without telling anyone, to spare the colleague",
-        "report the colleague to the licensing board before raising the issue internally",
-        "notify the colleague and the employer, document the concern, and see that the flaw is corrected before the design is built"
+        "report the colleague to the licensing board before raising the issue internally"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Engineering codes of ethics place the safety of the public above loyalty to a client or a colleague. The duty is to raise the flaw with the people who can correct it, in writing, and to see that it is corrected before construction. Going straight to the licensing board is the escalation if the employer refuses to act, not the first step; quietly changing drawings hides the problem and the record.",
       "handbook": "Ethics and Professional Practice, codes of ethics (public welfare, duty to employer and client)",
       "difficulty": 1,
@@ -109,12 +109,12 @@
       "topic": "Thevenin equivalent",
       "stem": "A 12 V source feeds a 4 Ω resistor in series with a 6 Ω resistor. The output terminals are across the 6 Ω resistor. The Thevenin equivalent seen at the terminals is most nearly:",
       "options": [
-        "7.2 V in series with 2.4 Ω",
         "12 V in series with 10 Ω",
         "7.2 V in series with 10 Ω",
-        "4.8 V in series with 2.4 Ω"
+        "4.8 V in series with 2.4 Ω",
+        "7.2 V in series with 2.4 Ω"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "The open-circuit voltage is the divider voltage across the 6 Ω resistor: 12 × 6 / (4 + 6) = 7.2 V. With the source replaced by a short, the terminals see 4 Ω in parallel with 6 Ω: (4 × 6) / (4 + 6) = 2.4 Ω.",
       "handbook": "Circuit Analysis, Thevenin and Norton equivalents",
       "difficulty": 1,
@@ -127,11 +127,11 @@
       "stem": "A series circuit of R = 30 Ω and L = 0.1 H is driven by a 100 V rms source at ω = 400 rad/s. The rms current is most nearly:",
       "options": [
         "1.43 A",
-        "2.00 A, lagging the voltage by 53°",
         "2.50 A",
-        "3.33 A"
+        "3.33 A",
+        "2.00 A, lagging the voltage by 53°"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "X_L = ωL = 400 × 0.1 = 40 Ω. Z = 30 + j40 = 50 ∠53.1° Ω. I = V / |Z| = 100 / 50 = 2.00 A, lagging the voltage by 53.1° because the circuit is inductive. The option 3.33 A divides by R alone, 2.50 A by X_L alone, and 1.43 A adds R and X_L arithmetically instead of as a phasor.",
       "handbook": "Circuit Analysis, AC circuits (phasors, impedance of R and L)",
       "difficulty": 2,
@@ -194,12 +194,12 @@
       "topic": "operational amplifiers",
       "stem": "An inverting amplifier uses an ideal op-amp with input resistor R_in = 10 kΩ and feedback resistor R_f = 47 kΩ. With 0.50 V at the input, the output is most nearly:",
       "options": [
-        "−0.106 V",
         "−2.35 V",
+        "−0.106 V",
         "+2.35 V",
         "−2.85 V"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "The inverting gain is −R_f / R_in = −47 / 10 = −4.7, so V_out = −4.7 × 0.50 = −2.35 V. The option −2.85 V uses the non-inverting gain magnitude (1 + 4.7); −0.106 V inverts the resistor ratio.",
       "handbook": "Electronics, operational amplifier configurations (inverting amplifier)",
       "difficulty": 1,
@@ -382,11 +382,11 @@
       "stem": "At a node, 4 A enters through one branch and 7 A enters through a second. A third branch carries 3 A away from the node. The current in the fourth branch is:",
       "options": [
         "3 A toward the node",
-        "8 A away from the node",
         "8 A toward the node",
-        "14 A away from the node"
+        "14 A away from the node",
+        "8 A away from the node"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "KCL: the currents entering a node equal the currents leaving it. Entering: 4 + 7 = 11 A. Leaving so far: 3 A. The fourth branch must carry the remaining 11 − 3 = 8 A away from the node. The option 14 A adds all three currents as if they all entered.",
       "handbook": "Circuit Analysis, Kirchhoff's current law",
       "difficulty": 1,
@@ -740,10 +740,10 @@
       "options": [
         "i(t) = 2 cos(377t − 45°) A",
         "i(t) = 2.83 cos(377t + 45°) A",
-        "i(t) = 2 cos(45t − 377°) A",
-        "i(t) = 2.83 cos(377t − 45°) A"
+        "i(t) = 2.83 cos(377t − 45°) A",
+        "i(t) = 2 cos(45t − 377°) A"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "An rms phasor of 2 A corresponds to a peak of 2√2 = 2.83 A, and the phasor angle becomes the phase of the cosine: i(t) = 2.83 cos(377t − 45°) A. The option with amplitude 2 forgets the rms-to-peak conversion; the +45° option flips the sign of the phase.",
       "handbook": "Circuit Analysis, phasors (rms and peak, time-domain conversion)",
       "difficulty": 1,
@@ -755,12 +755,12 @@
       "topic": "phasor division",
       "stem": "A voltage V = 100 ∠0° V is applied to an impedance Z = 25 ∠60° Ω. The current phasor is most nearly:",
       "options": [
-        "4 ∠−60° A",
         "4 ∠60° A",
         "2,500 ∠60° A",
-        "0.25 ∠−60° A"
+        "0.25 ∠−60° A",
+        "4 ∠−60° A"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "I = V/Z: divide the magnitudes and subtract the angles, 100/25 = 4 A at 0° − 60° = −60°, so I = 4 ∠−60° A. The current lags the voltage, as it must for an impedance with a positive (inductive) angle. The option 4 ∠60° adds the angles, which is multiplication; 2,500 ∠60° multiplies the magnitudes.",
       "handbook": "Circuit Analysis, phasors and impedance (Ohm's law for phasors)",
       "difficulty": 1,
@@ -944,10 +944,10 @@
       "options": [
         "is +128, correct",
         "is −1, correct",
-        "is 0 with a carry out, correct",
-        "is −128, an overflow has occurred"
+        "is −128, an overflow has occurred",
+        "is 0 with a carry out, correct"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "0x7F is +127, the largest positive 8-bit value. Adding 1 produces 1000 0000, which in two's complement is −128: two positive operands gave a negative sum, the signature of signed overflow. No carry out of the top bit occurs, so the carry flag does not catch it; the overflow flag (carry into the sign bit XOR carry out) does.",
       "handbook": "Digital Systems, number systems (overflow detection)",
       "difficulty": 2,
@@ -978,10 +978,10 @@
       "options": [
         "A′ + B′",
         "AB",
-        "A′ + B",
-        "A′B′"
+        "A′B′",
+        "A′ + B"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "De Morgan: the complement of a sum is the product of the complements, (A + B)′ = A′B′, and the complement of a product is the sum of the complements, (AB)′ = A′ + B′. In gate terms, a NOR gate is the same as an AND gate with inverted inputs. A′ + B′ is the complement of AB, not of A + B.",
       "handbook": "Digital Systems, Boolean algebra (De Morgan's theorems)",
       "difficulty": 1,
@@ -1010,12 +1010,12 @@
       "topic": "absorption",
       "stem": "The Boolean expression A(A + B) simplifies to:",
       "options": [
+        "A",
         "B",
         "AB",
-        "A + B",
-        "A"
+        "A + B"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Distribute: AA + AB = A + AB = A(1 + B) = A. This is the absorption theorem: a term absorbs any product that contains it. The dual form, A + AB = A, is proved the same way.",
       "handbook": "Digital Systems, Boolean algebra (absorption theorem)",
       "difficulty": 1,
@@ -1029,10 +1029,10 @@
       "options": [
         "both inputs are 1",
         "both inputs are 0",
-        "at least one input is 1",
-        "the inputs are different"
+        "the inputs are different",
+        "at least one input is 1"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "XOR is 1 only when exactly one input is 1, that is, when the inputs differ: A ⊕ B = A′B + AB′. Both inputs 1 gives 0 (that is what separates XOR from OR), and both 0 gives 0. At least one input 1 describes OR. XOR is the sum bit of a half adder and the building block of parity circuits.",
       "handbook": "Digital Systems, logic gates (XOR)",
       "difficulty": 1,
@@ -1078,12 +1078,12 @@
       "topic": "Karnaugh maps",
       "stem": "The function F(A, B, C, D) = Σm(0, 1, 2, 3, 8, 9, 10, 11) has the minimal sum-of-products form:",
       "options": [
+        "B′",
         "A′B′ + AB′",
         "A′ + B′",
-        "C′D′ + CD",
-        "B′"
+        "C′D′ + CD"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Minterms 0 to 3 are A = 0, B = 0 with C and D taking all four values; minterms 8 to 11 are A = 1, B = 0 with the same. In every one of the eight cells B = 0, and every other variable takes both values, so the group of eight gives F = B′. A′B′ + AB′ is the same function written as two groups of four, which the combining theorem reduces to B′.",
       "handbook": "Digital Systems, logic minimization (Karnaugh maps, groups of eight)",
       "difficulty": 2,
@@ -1131,10 +1131,10 @@
       "options": [
         "is set to 1",
         "is reset to 0",
-        "is unchanged",
-        "toggles"
+        "toggles",
+        "is unchanged"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "The JK characteristic table: J = K = 0 holds, J = 1 and K = 0 sets, J = 0 and K = 1 resets, and J = K = 1 toggles (Q⁺ = Q′). The toggle case is what makes a JK flip-flop a one-stage counter; the equivalent with a T flip-flop is T = 1.",
       "handbook": "Digital Systems, flip-flops (JK characteristic table)",
       "difficulty": 1,
@@ -1214,12 +1214,12 @@
       "topic": "Mealy and Moore machines",
       "stem": "In a finite state machine, the outputs depend on both the current state and the current inputs. This machine is:",
       "options": [
+        "a Mealy machine",
         "a Moore machine",
         "a ripple counter",
-        "a combinational circuit",
-        "a Mealy machine"
+        "a combinational circuit"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "A Mealy machine's outputs are functions of the state and the inputs, so an output can change as soon as an input changes, within a clock period. A Moore machine's outputs depend on the state alone and change only at clock edges. A Mealy design often needs fewer states for the same job; a Moore design gives glitch-free, synchronous outputs.",
       "handbook": "Digital Systems, state machine design (Mealy versus Moore)",
       "difficulty": 1,
@@ -1267,10 +1267,10 @@
       "options": [
         "replace the OR gate with a NOR gate",
         "add a flip-flop on the A input",
-        "use a faster inverter for A′",
-        "add the consensus term BC to the expression"
+        "add the consensus term BC to the expression",
+        "use a faster inverter for A′"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "This is a static-1 hazard: with B = C = 1 the output should stay 1 while A changes, but for the delay of the inverter neither AB nor A′C is 1, and the output glitches low. Adding the consensus term BC, which is 1 whenever B = C = 1 regardless of A, covers the transition; the function is unchanged (AB + A′C + BC = AB + A′C) and the hazard is gone. A faster inverter only shortens the glitch.",
       "handbook": "Digital Systems, timing (static hazards and the consensus term)",
       "difficulty": 2,
@@ -1333,12 +1333,12 @@
       "topic": "inverse Laplace transform",
       "stem": "The inverse Laplace transform of F(s) = 5/[s(s + 5)] is:",
       "options": [
-        "1 − e^(−5t)",
         "5 − 5e^(−5t)",
         "e^(−5t)",
-        "5t e^(−5t)"
+        "5t e^(−5t)",
+        "1 − e^(−5t)"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Partial fractions: 5/[s(s + 5)] = A/s + B/(s + 5) with A = 5/5 = 1 and B = 5/(−5) = −1, so F(s) = 1/s − 1/(s + 5) and f(t) = 1 − e^(−5t) for t ≥ 0. Check with the final value theorem: lim s→0 of sF(s) = 5/5 = 1, which matches f(∞) = 1. The option 5 − 5e^(−5t) forgets to divide by the pole.",
       "handbook": "Linear Systems, Laplace transforms (partial fractions)",
       "difficulty": 2,
@@ -1418,12 +1418,12 @@
       "topic": "second-order systems",
       "stem": "A system has the characteristic equation s² + 6s + 25 = 0. Its natural frequency ω_n and damping ratio ζ are most nearly:",
       "options": [
+        "ω_n = 5 rad/s, ζ = 0.6",
         "ω_n = 25 rad/s, ζ = 6",
         "ω_n = 5 rad/s, ζ = 1.2",
-        "ω_n = 6 rad/s, ζ = 0.24",
-        "ω_n = 5 rad/s, ζ = 0.6"
+        "ω_n = 6 rad/s, ζ = 0.24"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Match s² + 2ζω_n s + ω_n² = 0: ω_n² = 25 gives ω_n = 5 rad/s, and 2ζω_n = 6 gives ζ = 6/(2 × 5) = 0.6. The system is underdamped (ζ < 1), with poles at −3 ± j4. The option with ζ = 1.2 forgets the factor 2; the one with ω_n = 25 takes ω_n² for ω_n.",
       "handbook": "Linear Systems, transient response (second-order parameters)",
       "difficulty": 1,
@@ -1453,11 +1453,11 @@
       "stem": "On a Bode magnitude plot, a transfer function with a single real pole and no zeros has a high-frequency slope of:",
       "options": [
         "−6 dB per decade",
-        "−20 dB per decade",
         "−40 dB per decade",
-        "−20 dB per octave"
+        "−20 dB per octave",
+        "−20 dB per decade"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Each pole contributes −20 dB per decade (equivalently −6 dB per octave) above its corner frequency; each zero contributes +20 dB per decade. One pole therefore gives −20 dB/decade, two poles −40 dB/decade. −20 dB per octave would be a slope of about −66 dB per decade, which takes more than three poles.",
       "handbook": "Linear Systems, frequency response (Bode plot asymptotes)",
       "difficulty": 1,
@@ -1554,12 +1554,12 @@
       "topic": "Z-transform pairs",
       "stem": "The Z-transform of the unit step sequence u[n] is:",
       "options": [
-        "z/(z − 1), for |z| > 1",
         "1/(z − 1), for |z| < 1",
         "z/(z + 1), for |z| > 1",
-        "1, for all z"
+        "1, for all z",
+        "z/(z − 1), for |z| > 1"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "U(z) = Σ z^(−n) for n ≥ 0 is a geometric series in z⁻¹ that converges for |z⁻¹| < 1, that is |z| > 1, to 1/(1 − z⁻¹) = z/(z − 1). The pole at z = 1 is the discrete-time counterpart of the Laplace pole at s = 0 for the continuous step. 1 for all z is the transform of the unit impulse δ[n].",
       "handbook": "Signal Processing, Z-transforms (basic pairs and region of convergence)",
       "difficulty": 1,
@@ -1674,11 +1674,11 @@
       "stem": "A causal, linear, time-invariant discrete-time system is stable if and only if:",
       "options": [
         "all poles of H(z) lie in the left half of the z-plane",
+        "all poles of H(z) lie inside the unit circle",
         "all zeros of H(z) lie inside the unit circle",
-        "H(z) has more zeros than poles",
-        "all poles of H(z) lie inside the unit circle"
+        "H(z) has more zeros than poles"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "For a causal discrete-time system, bounded-input bounded-output stability requires every pole of H(z) to have magnitude less than 1, so that each mode aⁿ decays. The left half-plane criterion belongs to continuous-time systems in the s-plane; the mapping z = e^(sT) sends the left half of the s-plane to the inside of the unit circle. Zeros affect the response's shape, not its stability.",
       "handbook": "Signal Processing, digital filters (stability and the unit circle)",
       "difficulty": 1,
@@ -1742,11 +1742,11 @@
       "stem": "The discrete-time signal x[n] = cos(0.25πn) is periodic with a period of:",
       "options": [
         "4 samples",
-        "8 samples",
         "16 samples",
+        "8 samples",
         "it is not periodic"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "A discrete sinusoid cos(ω₀n) is periodic with period N if ω₀N = 2πk for integers N and k. Here 0.25πN = 2πk gives N = 8k, so the fundamental period is 8 samples (k = 1). If ω₀/2π were irrational, as for cos(n), the sequence would not be periodic at all. 4 samples would need ω₀ = 0.5π.",
       "handbook": "Signal Processing, discrete-time signals (periodicity)",
       "difficulty": 2,
@@ -1826,12 +1826,12 @@
       "topic": "BJT operating regions",
       "stem": "In a measured npn transistor circuit, the base-emitter junction is forward biased with a substantial base current, and V_CE is 0.15 V. The transistor is operating in the:",
       "options": [
+        "saturation region",
         "active region",
         "cutoff region",
-        "breakdown region",
-        "saturation region"
+        "breakdown region"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "With both junctions forward biased, V_CE collapses to about 0.1 to 0.3 V and the collector current is set by the external circuit, not by βI_B: that is saturation, the ON state of a transistor switch. In the active region V_CE is well above 0.3 V and I_C = βI_B; in cutoff there is no base current and no collector current.",
       "handbook": "Electronics, discrete devices (BJT regions of operation)",
       "difficulty": 1,
@@ -1862,10 +1862,10 @@
       "options": [
         "cutoff region",
         "saturation region",
-        "breakdown region",
-        "triode (ohmic) region"
+        "triode (ohmic) region",
+        "breakdown region"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "The channel exists because V_GS = 3 V is above V_t. It pinches off only when V_DS ≥ V_GS − V_t = 2 V; here V_DS = 1 V is below that, so the device is in the triode (ohmic, linear) region, where it behaves like a voltage-controlled resistor. Raising V_DS past 2 V would move it into saturation, where I_D becomes nearly independent of V_DS.",
       "handbook": "Electronics, discrete devices (MOSFET regions of operation)",
       "difficulty": 1,
@@ -2268,12 +2268,12 @@
       "topic": "root locus breakaway",
       "stem": "For the open-loop transfer function K/[s(s + 2)] with unity feedback, the two root-locus branches leave the real axis at s equal to:",
       "options": [
-        "0",
         "−1",
+        "0",
         "−2",
         "they never leave the real axis"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "The closed-loop poles are the roots of s² + 2s + K = 0, that is s = −1 ± √(1 − K). For K < 1 they are real and move toward each other from 0 and −2; at K = 1 they meet at s = −1, the breakaway point, and for K > 1 they move vertically as a complex pair with real part −1. The same point comes from dK/ds = 0 with K = −s(s + 2): −2s − 2 = 0 gives s = −1.",
       "handbook": "Control Systems, stability (root locus breakaway point)",
       "difficulty": 2,
@@ -2285,12 +2285,12 @@
       "topic": "PID control actions",
       "stem": "In a PID controller, the integral term primarily:",
       "options": [
+        "eliminates steady-state error to a step input, at some cost to stability margins",
         "adds damping and reduces overshoot",
         "increases the bandwidth without affecting stability",
-        "removes measurement noise from the error signal",
-        "eliminates steady-state error to a step input, at some cost to stability margins"
+        "removes measurement noise from the error signal"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Integral action keeps accumulating the error until it is zero, which drives the steady-state step error to zero; its −90° of phase lag, however, reduces the phase margin, so too much integral gain makes the loop oscillatory. Damping and overshoot reduction come from the derivative term, which anticipates the error's trend; derivative action amplifies noise rather than removing it.",
       "handbook": "Control Systems, controller performance (PID actions)",
       "difficulty": 1,
@@ -2336,12 +2336,12 @@
       "topic": "sinusoidal steady state",
       "stem": "A stable system G(s) = 2/(s + 2) is driven by the input sin(2t). Its steady-state output is most nearly:",
       "options": [
-        "0.707 sin(2t − 45°)",
         "sin(2t − 45°)",
         "0.707 sin(2t + 45°)",
-        "2 sin(2t − 90°)"
+        "2 sin(2t − 90°)",
+        "0.707 sin(2t − 45°)"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "In sinusoidal steady state the output is |G(jω)| sin(ωt + ∠G(jω)). At ω = 2: G(j2) = 2/(j2 + 2), magnitude 2/√8 = 0.707 and angle −atan(2/2) = −45°, so y(t) = 0.707 sin(2t − 45°). The transient part decays with time constant 0.5 s and is gone in steady state. The option with +45° has the sign of the phase wrong; a first-order lag always delays.",
       "handbook": "Control Systems, frequency response (steady-state sinusoidal response)",
       "difficulty": 2,
@@ -2676,12 +2676,12 @@
       "topic": "transport protocols",
       "stem": "Which transport-layer protocol provides reliable, in-order delivery with flow and congestion control?",
       "options": [
+        "TCP",
         "UDP",
         "IP",
-        "ICMP",
-        "TCP"
+        "ICMP"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "TCP numbers every byte, acknowledges received data, retransmits what is lost, delivers bytes in order, and throttles the sender with window-based flow and congestion control. UDP sends datagrams with no such guarantees, which suits real-time traffic that would rather drop a packet than wait. IP is the network-layer protocol beneath both; ICMP carries control messages such as ping and destination unreachable.",
       "handbook": "Computer Networks, protocols (TCP versus UDP)",
       "difficulty": 1,
@@ -2710,12 +2710,12 @@
       "topic": "DNS",
       "stem": "The Domain Name System (DNS) is used to:",
       "options": [
+        "translate host names such as example.com into IP addresses",
         "assign IP addresses to hosts when they join a network",
         "translate IP addresses into MAC addresses",
-        "encrypt traffic between a browser and a web server",
-        "translate host names such as example.com into IP addresses"
+        "encrypt traffic between a browser and a web server"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "DNS is a distributed directory that resolves human-readable names to IP addresses (and the reverse). Automatic address assignment is DHCP's job, IP-to-MAC resolution on a LAN is ARP's, and browser-to-server encryption is TLS.",
       "handbook": "Computer Networks, protocols (DNS, DHCP, ARP, TLS)",
       "difficulty": 1,
@@ -2762,11 +2762,11 @@
       "stem": "A block code has a minimum Hamming distance of 3 between codewords. It can:",
       "options": [
         "detect up to 3 bit errors, or correct 2",
+        "detect up to 2 bit errors, or correct 1",
         "detect 1 bit error only",
-        "correct up to 3 bit errors",
-        "detect up to 2 bit errors, or correct 1"
+        "correct up to 3 bit errors"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "With minimum distance d, a code detects up to d − 1 errors (a received word cannot reach another codeword) and corrects up to ⌊(d − 1)/2⌋ errors (the received word is still closest to the original). For d = 3 that is 2 detected or 1 corrected. The classic Hamming(7,4) code has exactly this property.",
       "handbook": "Computer Networks, error detection and correction (Hamming distance)",
       "difficulty": 2,
@@ -2880,12 +2880,12 @@
       "topic": "linked lists versus arrays",
       "stem": "Compared with an array, a singly linked list offers which advantage?",
       "options": [
+        "insertion at the front in constant time, without shifting elements",
         "constant-time access to the k-th element",
         "less memory per element",
-        "faster binary search",
-        "insertion at the front in constant time, without shifting elements"
+        "faster binary search"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Inserting at the head of a linked list only re-points one reference, O(1), whereas an array must shift every element, O(n). The price is that reaching the k-th element means walking k links, O(k), so random access and binary search are slow, and each node carries an extra pointer.",
       "handbook": "Software Engineering, data structures (linked list trade-offs)",
       "difficulty": 1,
@@ -3101,12 +3101,12 @@
       "topic": "virtual memory",
       "stem": "A system uses 32-bit virtual addresses and 4 KB pages. The number of bits in the virtual page number, and the size of the page offset, are:",
       "options": [
-        "20-bit page number, 12-bit offset",
         "12-bit page number, 20-bit offset",
         "22-bit page number, 10-bit offset",
-        "16-bit page number, 16-bit offset"
+        "16-bit page number, 16-bit offset",
+        "20-bit page number, 12-bit offset"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "A 4 KB page holds 2¹² bytes, so 12 address bits select the byte within the page and the remaining 32 − 12 = 20 bits name the page, giving 2²⁰ = 1,048,576 pages per address space. The page table translates the 20-bit virtual page number to a physical frame number; the offset passes through unchanged.",
       "handbook": "Computer Systems, memory hierarchy (paging, address translation)",
       "difficulty": 1,
@@ -3118,12 +3118,12 @@
       "topic": "page faults",
       "stem": "A page fault occurs when a program:",
       "options": [
+        "references a virtual page that is not currently in physical memory",
         "references an address outside its address space",
         "divides by zero",
-        "finds the data it needs in the cache",
-        "references a virtual page that is not currently in physical memory"
+        "finds the data it needs in the cache"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "The memory management unit raises a page fault when the page table entry for the referenced page is marked not present; the operating system then loads the page from disk, updates the page table, and restarts the instruction. An access outside the address space is a protection fault (a segmentation fault); divide by zero is an arithmetic exception; a cache hit is the opposite of a fault.",
       "handbook": "Computer Systems, memory hierarchy (virtual memory, page faults)",
       "difficulty": 1,
@@ -3152,12 +3152,12 @@
       "topic": "interrupts versus polling",
       "stem": "Compared with polling, interrupt-driven I/O has the advantage that:",
       "options": [
+        "the CPU does other work until a device signals that it needs service",
         "no context switching is ever needed",
         "device response time is always slower",
-        "it needs no hardware support in the processor",
-        "the CPU does other work until a device signals that it needs service"
+        "it needs no hardware support in the processor"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "With polling the CPU repeatedly checks a status register, wasting cycles while the device is busy. With interrupts the device asserts a signal when it is ready; the CPU saves its state, runs the handler, and resumes, so the time in between is useful. The cost is the hardware and the context-switch overhead of each interrupt, which is why very fast, predictable devices are sometimes polled.",
       "handbook": "Computer Systems, I/O (interrupts)",
       "difficulty": 1,
@@ -3271,12 +3271,12 @@
       "topic": "quadratic equations",
       "stem": "The roots of x² − 5x + 6 = 0 are:",
       "options": [
-        "2 and 3",
         "−2 and −3",
         "1 and 6",
-        "−1 and −6"
+        "−1 and −6",
+        "2 and 3"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Factor: x² − 5x + 6 = (x − 2)(x − 3), so x = 2 or x = 3. Check with the quadratic formula: x = [5 ± √(25 − 24)]/2 = (5 ± 1)/2. The roots sum to 5 (−b/a) and multiply to 6 (c/a); −2 and −3 would give x² + 5x + 6.",
       "handbook": "Mathematics, algebra (quadratic equations)",
       "difficulty": 1,
@@ -3356,12 +3356,12 @@
       "topic": "roots of complex numbers",
       "stem": "A square root of j (that is, a number whose square is j) is:",
       "options": [
-        "0.707 + j0.707",
         "1 + j",
         "−1",
-        "0.5 + j0.5"
+        "0.5 + j0.5",
+        "0.707 + j0.707"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "j = 1 ∠90°, so its square roots have magnitude √1 = 1 and angles 45° and 225°: 1 ∠45° = cos 45° + j sin 45° = 0.707 + j0.707 (and its negative). Check: (0.707 + j0.707)² = 0.5 + 2(0.5)j + 0.5j² = j. The option 1 + j squares to 2j.",
       "handbook": "Mathematics, complex numbers (roots in polar form)",
       "difficulty": 2,
@@ -3441,12 +3441,12 @@
       "topic": "distance in space",
       "stem": "The distance between the points (1, 2, 3) and (4, 6, 3) is:",
       "options": [
-        "5",
         "7",
         "√7",
+        "5",
         "25"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Distance = √[(4 − 1)² + (6 − 2)² + (3 − 3)²] = √(9 + 16 + 0) = √25 = 5. The z-coordinates are equal, so the points lie in a plane parallel to the xy-plane and the 3-4-5 triangle appears. The option 7 adds the coordinate differences; 25 is the squared distance.",
       "handbook": "Mathematics, analytic geometry (distance formula)",
       "difficulty": 1,
@@ -3492,12 +3492,12 @@
       "topic": "differentiation",
       "stem": "The derivative of f(x) = x² sin x is:",
       "options": [
-        "2x sin x + x² cos x",
         "2x cos x",
+        "2x sin x + x² cos x",
         "2x sin x − x² cos x",
         "x² cos x"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Apply the product rule, (uv)′ = u′v + uv′, with u = x² and v = sin x: u′ = 2x and v′ = cos x, so f′(x) = 2x sin x + x² cos x. The option 2x cos x differentiates each factor and multiplies, which is not a rule; the sign in the third option belongs to the derivative of cos x, not sin x.",
       "handbook": "Mathematics, differential calculus (product rule)",
       "difficulty": 1,
@@ -3526,12 +3526,12 @@
       "topic": "integration by substitution",
       "stem": "The indefinite integral of x e^(x²) with respect to x is:",
       "options": [
-        "½ e^(x²) + C",
         "e^(x²) + C",
         "x² e^(x²)/2 + C",
-        "2x e^(x²) + C"
+        "2x e^(x²) + C",
+        "½ e^(x²) + C"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Substitute u = x², du = 2x dx, so x dx = du/2 and the integral becomes ½ ∫ e^u du = ½ e^u + C = ½ e^(x²) + C. Check by differentiating: the chain rule brings down 2x, which cancels the ½. The option e^(x²) + C has derivative 2x e^(x²), twice the integrand.",
       "handbook": "Mathematics, integral calculus (substitution)",
       "difficulty": 2,
@@ -3544,11 +3544,11 @@
       "stem": "The limit of sin(3x)/x as x approaches 0 is:",
       "options": [
         "0",
-        "1",
         "3",
+        "1",
         "undefined"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Write sin(3x)/x = 3 × sin(3x)/(3x). As x → 0, 3x → 0 and sin(3x)/(3x) → 1, so the limit is 3. L'Hôpital's rule gives the same: the ratio of derivatives is 3 cos(3x)/1 → 3. The form 0/0 is indeterminate, not undefined; the limit exists.",
       "handbook": "Mathematics, calculus (limits, L'Hôpital's rule)",
       "difficulty": 1,
@@ -3560,12 +3560,12 @@
       "topic": "partial derivatives",
       "stem": "For f(x, y) = x²y + y³, the partial derivative ∂f/∂y is:",
       "options": [
-        "x² + 3y²",
         "2xy + 3y²",
         "2xy",
+        "x² + 3y²",
         "x² + y³"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Differentiate with respect to y while treating x as a constant: ∂(x²y)/∂y = x² and ∂(y³)/∂y = 3y², so ∂f/∂y = x² + 3y². The option 2xy + 3y² mixes in ∂f/∂x = 2xy; the partial with respect to x alone is 2xy.",
       "handbook": "Mathematics, differential calculus (partial derivatives)",
       "difficulty": 1,
@@ -3578,11 +3578,11 @@
       "stem": "The function f(x) = x³ − 3x has a local minimum at:",
       "options": [
         "x = −1, where f = 2",
-        "x = 1, where f = −2",
         "x = 0, where f = 0",
-        "x = √3, where f = 0"
+        "x = √3, where f = 0",
+        "x = 1, where f = −2"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "f′(x) = 3x² − 3 = 0 gives x = ±1. The second derivative f″(x) = 6x is negative at x = −1 (a local maximum, f = 2) and positive at x = 1 (a local minimum, f = 1 − 3 = −2). x = 0 is an inflection point, where f″ changes sign, not an extremum.",
       "handbook": "Mathematics, differential calculus (critical points, second-derivative test)",
       "difficulty": 1,
@@ -3629,11 +3629,11 @@
       "stem": "The general solution of y″ + 4y = 0 is:",
       "options": [
         "y = A e^(2t) + B e^(−2t)",
+        "y = A cos 2t + B sin 2t",
         "y = A + B e^(−4t)",
-        "y = (A + Bt) e^(−2t)",
-        "y = A cos 2t + B sin 2t"
+        "y = (A + Bt) e^(−2t)"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "The characteristic equation r² + 4 = 0 has roots r = ±2j: purely imaginary, so the solution oscillates without decay at angular frequency 2. The option with e^(±2t) solves y″ − 4y = 0 (real roots ±2); the repeated-root form (A + Bt)e^(−2t) solves y″ + 4y′ + 4y = 0.",
       "handbook": "Mathematics, ordinary differential equations (second-order, characteristic equation)",
       "difficulty": 2,
@@ -3647,10 +3647,10 @@
       "options": [
         "y = A e^(2t) + B e^(3t)",
         "y = A cos 2t + B sin 3t",
-        "y = (A + Bt) e^(−5t)",
-        "y = A e^(−2t) + B e^(−3t)"
+        "y = A e^(−2t) + B e^(−3t)",
+        "y = (A + Bt) e^(−5t)"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "The characteristic equation r² + 5r + 6 = (r + 2)(r + 3) = 0 has distinct real roots r = −2 and r = −3, so y = A e^(−2t) + B e^(−3t): two decaying exponentials, an overdamped response. The option with positive exponents would grow; the repeated-root form needs a double root.",
       "handbook": "Mathematics, ordinary differential equations (second-order, distinct real roots)",
       "difficulty": 1,
@@ -3696,12 +3696,12 @@
       "topic": "eigenvalues",
       "stem": "The eigenvalues of the matrix [[4, 1], [2, 3]] (rows 4, 1 and 2, 3) are:",
       "options": [
-        "2 and 5",
         "4 and 3",
+        "2 and 5",
         "1 and 6",
         "−2 and −5"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Solve det(A − λI) = (4 − λ)(3 − λ) − 2 = λ² − 7λ + 10 = (λ − 2)(λ − 5) = 0, so λ = 2 and λ = 5. Check: the eigenvalues sum to the trace (7) and multiply to the determinant (10). The diagonal entries 4 and 3 are eigenvalues only for a triangular matrix.",
       "handbook": "Mathematics, linear algebra (eigenvalues of a 2 × 2 matrix)",
       "difficulty": 2,
@@ -3715,10 +3715,10 @@
       "options": [
         "x = 1, y = 3",
         "x = 3, y = −1",
-        "x = 2, y = −1",
-        "x = 2, y = 1"
+        "x = 2, y = 1",
+        "x = 2, y = −1"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Add the equations to eliminate y: 3x = 6, so x = 2; then y = x − 1 = 1. Check in the first equation: 4 + 1 = 5. By Cramer's rule the same follows from determinants: x = det([[5, 1], [1, −1]])/det([[2, 1], [1, −1]]) = (−6)/(−3) = 2.",
       "handbook": "Mathematics, linear algebra (solving linear systems)",
       "difficulty": 1,
@@ -3747,12 +3747,12 @@
       "topic": "cross product",
       "stem": "The cross product (2, 1, 0) × (1, 3, 0) is:",
       "options": [
-        "(0, 0, 5)",
         "(0, 0, −5)",
         "(5, 0, 0)",
-        "(2, 3, 0)"
+        "(2, 3, 0)",
+        "(0, 0, 5)"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Both vectors lie in the xy-plane, so their cross product points along z: the z-component is a_x b_y − a_y b_x = (2)(3) − (1)(1) = 5, giving (0, 0, 5). The sign follows the right-hand rule; reversing the order of the vectors gives (0, 0, −5). The magnitude 5 is also the area of the parallelogram the vectors span.",
       "handbook": "Mathematics, vector analysis (cross product)",
       "difficulty": 1,
@@ -3969,11 +3969,11 @@
       "stem": "According to the codes of ethics of the engineering profession, an engineer's foremost obligation is to:",
       "options": [
         "act as a faithful agent of the employer",
+        "hold paramount the safety, health and welfare of the public",
         "protect the reputation of the profession",
-        "complete projects within budget and schedule",
-        "hold paramount the safety, health and welfare of the public"
+        "complete projects within budget and schedule"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Every major engineering code places public safety, health and welfare first; loyalty to employer and client, honesty toward the profession, and competent performance all follow, and none of them may override the first. When they conflict, as when an employer wants a hazard ignored, the public comes first.",
       "handbook": "Ethics and Professional Practice, codes of ethics (paramount duty)",
       "difficulty": 1,
@@ -3985,12 +3985,12 @@
       "topic": "competence",
       "stem": "An electrical engineer is asked by a client to design the structural steel for a small building, work outside the engineer's training and experience. The engineer should:",
       "options": [
-        "decline, or arrange for a qualified structural engineer to perform and take responsibility for that work",
         "accept, since a licensed engineer may practice in any discipline",
         "accept and learn the subject from textbooks during the project",
+        "decline, or arrange for a qualified structural engineer to perform and take responsibility for that work",
         "accept if the client signs a waiver of liability"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Engineers must practice only in areas of their competence. The ethical course is to decline the structural design or to bring in a qualified engineer who takes responsible charge of it. A license does not confer competence in every field, and a client's waiver does not remove the duty to the public who will use the building.",
       "handbook": "Ethics and Professional Practice, codes of ethics (practice within competence)",
       "difficulty": 1,
@@ -4037,11 +4037,11 @@
       "stem": "While working for a client, an engineer learns details of the client's unreleased product. A competitor later offers the engineer a consulting job and asks about those details. The engineer should:",
       "options": [
         "disclose it, because the earlier project is finished",
+        "refuse to disclose the confidential information, with or without the new job",
         "disclose it only if the competitor pays for the information",
-        "disclose it if the first client is not told",
-        "refuse to disclose the confidential information, with or without the new job"
+        "disclose it if the first client is not told"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Engineers must not reveal confidential information about the business affairs or technical processes of a present or former client or employer without consent. The duty survives the end of the engagement. The only exceptions are where disclosure is required by law or needed to protect the public.",
       "handbook": "Ethics and Professional Practice, ethical considerations (confidentiality)",
       "difficulty": 1,
@@ -4053,12 +4053,12 @@
       "topic": "gifts and inducements",
       "stem": "A supplier competing for a contract that an engineer will help award offers the engineer an all-expenses-paid holiday. The engineer should:",
       "options": [
-        "decline the offer, because it could influence or appear to influence the award",
         "accept it, as long as the contract decision is made on merit",
         "accept it and declare it as income",
+        "decline the offer, because it could influence or appear to influence the award",
         "accept it if other bidders are offered the same"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Codes of ethics prohibit soliciting or accepting gifts or other valuable consideration from parties dealing with the engineer's client or employer in connection with the engineer's work. The appearance of influence is enough; a fair decision afterward does not cure it. A token item of nominal value, such as a branded pen, is generally allowed; a holiday is not.",
       "handbook": "Ethics and Professional Practice, ethical considerations (gifts)",
       "difficulty": 1,
@@ -4072,10 +4072,10 @@
       "options": [
         "do nothing further, having fulfilled the duty by informing the employer",
         "post the defect on social media to warn the public",
-        "report the hazard to the appropriate regulatory authority",
-        "resign quietly and sign a nondisclosure agreement"
+        "resign quietly and sign a nondisclosure agreement",
+        "report the hazard to the appropriate regulatory authority"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "When the employer will not address a danger to the public, the duty to hold public safety paramount requires the engineer to notify the authority that can act, such as a product-safety regulator. Informing the employer is the first step, not the last. Public posting bypasses the bodies able to verify and remedy the hazard and can expose the engineer to defamation claims; resignation leaves the danger in place.",
       "handbook": "Ethics and Professional Practice, public protection (reporting hazards)",
       "difficulty": 2,
@@ -4087,12 +4087,12 @@
       "topic": "licensure",
       "stem": "The principal purpose of professional engineering licensure, administered by state licensing boards, is to:",
       "options": [
+        "protect the public health, safety and welfare by ensuring that practitioners meet minimum standards",
         "increase the earnings of licensed engineers by limiting competition",
         "certify that an engineer is an expert in every branch of engineering",
-        "replace the need for engineers to follow a code of ethics",
-        "protect the public health, safety and welfare by ensuring that practitioners meet minimum standards"
+        "replace the need for engineers to follow a code of ethics"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Licensing laws exist to protect the public: a license attests that the holder has met education, examination and experience requirements, and the board can discipline or remove those who practice negligently or unethically. Passing the FE exam leads to certification as an engineer-in-training; the PE license follows the PE exam and the required years of progressive experience.",
       "handbook": "Ethics and Professional Practice, public protection and regulatory issues (licensure)",
       "difficulty": 1,
@@ -4104,12 +4104,12 @@
       "topic": "contracts",
       "stem": "For a contract to be legally enforceable, it must generally have:",
       "options": [
-        "an offer, an acceptance, and consideration exchanged by competent parties for a lawful purpose",
         "a written document signed by both parties and notarized",
+        "an offer, an acceptance, and consideration exchanged by competent parties for a lawful purpose",
         "a fixed price and a completion date",
         "the approval of a licensed engineer"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "A contract forms when one party makes an offer, the other accepts it, and each gives something of value (consideration), with the parties legally competent and the purpose lawful. Many contracts need not be in writing at all, though construction contracts usually are, and notarization is not a general requirement. Price and schedule are common terms, but their absence does not void an agreement.",
       "handbook": "Ethics and Professional Practice, agreements and contracts (elements of a contract)",
       "difficulty": 1,

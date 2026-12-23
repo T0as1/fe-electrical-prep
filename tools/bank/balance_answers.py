@@ -3,8 +3,8 @@
 Numeric options are written in ascending order, so their answer position is
 already random. Text options come out of the generators with the correct
 answer first, which a student would learn to exploit. This script moves the
-correct option of each such question to the letter that is least used so far,
-keeping the other options in their order, and reports the distribution.
+correct option of each such question to the letter least used so far within
+its area, keeping the other options in their order, and reports the result.
 
 Explanations never refer to options by letter, only by their content, so a
 rotation changes nothing in the prose. Questions whose options have a natural
@@ -22,24 +22,34 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 BANK = ROOT / "src" / "data" / "bank" / "questions.json"
 
-KEEP_ORDER_IDS = {"networks-006", "software-005", "digital-003", "digital-017", "math-022"}
-ORDERED = re.compile(r"^(?:[−-]?[\d$]|O\(|0x|\(\d)")
+KEEP_ORDER_IDS = {"networks-006", "software-005", "digital-003", "digital-017"}
+NUMERIC = re.compile(r"[−-]?\$?[\d.,]+(?:\s*\S+)?")
+CLASS = re.compile(r"^(?:O\(|0x)")
 
 
 def rotatable(q: dict) -> bool:
+    """True for questions whose options have no natural order."""
     if q["id"] in KEEP_ORDER_IDS:
         return False
-    return not any(ORDERED.match(o.strip()) for o in q["options"])
+    opts = [o.strip() for o in q["options"]]
+    if all(NUMERIC.fullmatch(o) for o in opts):
+        return False
+    return not any(CLASS.match(o) for o in opts)
 
 
 def main(dry_run: bool) -> None:
     bank = json.loads(BANK.read_text())
-    counts = Counter(q["answer"] for q in bank["questions"] if not rotatable(q))
+    # Balance within each area, so no area reads as "mostly D".
+    counts = {}
+    for q in bank["questions"]:
+        if not rotatable(q):
+            counts.setdefault(q["area"], Counter())[q["answer"]] += 1
     changed = []
     for q in bank["questions"]:
         if not rotatable(q):
             continue
-        target = min(range(4), key=lambda i: (counts[i], i))
+        area_counts = counts.setdefault(q["area"], Counter())
+        target = min(range(4), key=lambda i: (area_counts[i], i))
         if target != q["answer"]:
             opts = q["options"]
             correct = opts[q["answer"]]
@@ -48,7 +58,7 @@ def main(dry_run: bool) -> None:
             q["options"] = rest[:target] + [correct] + rest[target:]
             q["answer"] = target
             changed.append(q["id"])
-        counts[target] += 1
+        area_counts[target] += 1
     final = Counter(q["answer"] for q in bank["questions"])
     print("answer positions:", {"ABCD"[k]: final[k] for k in sorted(final)})
     print(f"{len(changed)} rotated:", " ".join(changed))
