@@ -6,7 +6,7 @@ Not affiliated with or endorsed by NCEES. All questions are original.
 
 The plan, pricing, timeline and rules live in the launch-plan doc; this file is only about running the code.
 
-**Live on the web:** https://t0as1.github.io/fe-electrical-prep/ (rebuilt by GitHub Actions on every push to `main`; the beta shows draft questions, see `.github/workflows/web.yml`).
+**Live on the web:** https://t0as1.github.io/fe-electrical-prep/ (GitHub Actions rebuilds it on every push to `main` and publishes it to the `gh-pages` branch, which Pages serves; the beta shows draft questions, see `.github/workflows/web.yml`).
 
 ## Run it on your phone (first time, about 15 minutes)
 
