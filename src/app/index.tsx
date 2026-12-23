@@ -75,7 +75,7 @@ export default function HomeScreen() {
         {SHOWS_DRAFTS && (
           <Row>
             <Badge label="BETA" color={palette.warn} />
-            <Meta style={styles.flex}>Questions are still being reviewed. Spot a mistake? Tell us from Settings.</Meta>
+            <Meta style={styles.flex}>Questions are still being reviewed. Spot a mistake? Use Report a problem under any explanation.</Meta>
           </Row>
         )}
       </View>

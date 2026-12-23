@@ -10,7 +10,7 @@ import { MAX_CONTENT_WIDTH, display, monospace, spacing, tint, usePalette } from
 import { Button, Kbd, Meta } from '@/ui';
 import { Figure } from '@/ui/Figure';
 import { Options } from '@/ui/Options';
-import { RichText } from '@/ui/RichText';
+import { Stem } from '@/ui/Stem';
 import { useKeys } from '@/ui/useKeys';
 
 export default function ExamRunScreen() {
@@ -162,7 +162,7 @@ export default function ExamRunScreen() {
               </Text>
             </Pressable>
           </View>
-          <RichText style={[styles.stem, { color: palette.text }]}>{question.stem}</RichText>
+          <Stem text={question.stem} style={[styles.stem, { color: palette.text }]} />
           {question.figure && <Figure figure={question.figure} />}
           <Options
             options={question.options}

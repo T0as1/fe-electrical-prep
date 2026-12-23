@@ -22,6 +22,8 @@ export default function Root({ children }: PropsWithChildren) {
         <meta name="color-scheme" content="light dark" />
         <link rel="icon" href={`${BASE}/favicon.png`} type="image/png" />
         <link rel="apple-touch-icon" href={`${BASE}/apple-touch-icon.png`} />
+        <link rel="manifest" href={`${BASE}/manifest.json`} />
+        <meta name="apple-mobile-web-app-title" content="FE Prep" />
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="FE Electrical Exam Prep" />
         <meta property="og:image" content={`${SITE}/og.png`} />

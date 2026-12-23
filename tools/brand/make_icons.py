@@ -10,6 +10,7 @@ them to PNG with headless Chrome:
   assets/images/splash-icon.png               512 × 512, splash mark on a transparent background
   assets/images/favicon.png                   48 × 48
   public/favicon.png                          64 × 64
+  public/icon-192.png, public/icon-512.png    the web app manifest icons (maskable: full-bleed)
   public/apple-touch-icon.png                 180 × 180
   public/og.png                               1200 × 630, the link preview card
 
@@ -81,9 +82,10 @@ def svg(width: int, height: int, body: str, background: str | None = None) -> st
     )
 
 
-def icon_svg() -> str:
+def icon_svg(size: int = 1024) -> str:
     # Full-bleed gradient square; iOS and the web round the corners themselves.
-    return svg(1024, 1024, f'<rect width="1024" height="1024" fill="url(#bg)"/>' + head(512, 540, 10.6))
+    k = size / 1024
+    return svg(size, size, f'<rect width="{size}" height="{size}" fill="url(#bg)"/>' + head(512 * k, 540 * k, 10.6 * k))
 
 
 def adaptive_svg(size: int = 512) -> str:
@@ -127,7 +129,7 @@ def og_svg() -> str:
     text = (
         f'<text x="80" y="250" font-family="Space Grotesk" font-weight="700" font-size="74" fill="#FFFFFF" letter-spacing="-2">FE Electrical</text>'
         f'<text x="80" y="330" font-family="Space Grotesk" font-weight="700" font-size="74" fill="#FFFFFF" letter-spacing="-2">Exam Prep</text>'
-        f'<text x="82" y="392" font-family="{SANS}" font-size="27" fill="#B9C6DA">355 original practice questions, each with a worked</text>'
+        f'<text x="82" y="392" font-family="{SANS}" font-size="27" fill="#B9C6DA">405 original practice questions, each with a worked</text>'
         f'<text x="82" y="430" font-family="{SANS}" font-size="27" fill="#B9C6DA">explanation, and timed mock exams in the real exam\'s</text>'
         f'<text x="82" y="468" font-family="{SANS}" font-size="27" fill="#B9C6DA">proportions. 30 questions are free, no account needed.</text>'
         f'<rect x="80" y="510" width="196" height="44" rx="22" fill="{BLUE}"/>'
@@ -178,6 +180,8 @@ def main() -> None:
         (os.path.join(assets, 'splash-icon.png'), splash_svg(512), 512, 512),
         (os.path.join(assets, 'favicon.png'), favicon_svg(48), 48, 48),
         (os.path.join(public, 'favicon.png'), favicon_svg(64), 64, 64),
+        (os.path.join(public, 'icon-192.png'), icon_svg(192), 192, 192),
+        (os.path.join(public, 'icon-512.png'), icon_svg(512), 512, 512),
         (os.path.join(public, 'apple-touch-icon.png'), favicon_svg(180), 180, 180),
         (os.path.join(public, 'og.png'), og_svg(), 1200, 630),
     ]

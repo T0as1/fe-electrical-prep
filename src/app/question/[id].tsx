@@ -18,6 +18,7 @@ import { Badge, Button, Card, Kbd, Meta, Row, Screen, TextLink } from '@/ui';
 import { Figure } from '@/ui/Figure';
 import { LETTERS, Options } from '@/ui/Options';
 import { RichText } from '@/ui/RichText';
+import { Stem } from '@/ui/Stem';
 import { useKeys } from '@/ui/useKeys';
 
 /** A prefilled GitHub issue for a question someone thinks is wrong. */
@@ -176,7 +177,7 @@ function QuestionView({
             />
           )}
         </Row>
-        <RichText style={[styles.stem, { color: palette.text }]}>{question.stem}</RichText>
+        <Stem text={question.stem} style={[styles.stem, { color: palette.text }]} />
         {question.figure && <Figure figure={question.figure} />}
 
         <Options

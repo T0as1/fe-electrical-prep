@@ -2748,12 +2748,12 @@
       "topic": "transport protocols",
       "stem": "Which transport-layer protocol provides reliable, in-order delivery with flow and congestion control?",
       "options": [
-        "TCP",
         "UDP",
         "IP",
-        "ICMP"
+        "ICMP",
+        "TCP"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "TCP numbers every byte, acknowledges received data, retransmits what is lost, delivers bytes in order, and throttles the sender with window-based flow and congestion control. UDP sends datagrams with no such guarantees, which suits real-time traffic that would rather drop a packet than wait. IP is the network-layer protocol beneath both; ICMP carries control messages such as ping and destination unreachable.",
       "handbook": "Computer Networks, protocols (TCP versus UDP)",
       "difficulty": 1,
@@ -2952,12 +2952,12 @@
       "topic": "linked lists versus arrays",
       "stem": "Compared with an array, a singly linked list offers which advantage?",
       "options": [
-        "insertion at the front in constant time, without shifting elements",
         "constant-time access to the k-th element",
         "less memory per element",
-        "faster binary search"
+        "faster binary search",
+        "insertion at the front in constant time, without shifting elements"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Inserting at the head of a linked list only re-points one reference, O(1), whereas an array must shift every element, O(n). The price is that reaching the k-th element means walking k links, O(k), so random access and binary search are slow, and each node carries an extra pointer.",
       "handbook": "Software Engineering, data structures (linked list trade-offs)",
       "difficulty": 1,
@@ -2986,12 +2986,12 @@
       "topic": "software testing",
       "stem": "A function accepts an integer between 1 and 100 inclusive. Boundary-value testing would most usefully include the inputs:",
       "options": [
-        "0, 1, 100 and 101",
         "1, 50 and 100",
         "−100, 0 and 200",
+        "0, 1, 100 and 101",
         "2, 3, 98 and 99"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Defects cluster at the edges of valid ranges, typically off-by-one errors in comparisons, so boundary-value analysis tests each boundary and its immediate neighbors on both sides: the smallest valid value and the one below it, the largest valid value and the one above it. This is black-box testing, which uses the specification rather than the code; white-box testing chooses inputs to cover the code's branches.",
       "handbook": "Software Engineering, software testing (boundary-value analysis)",
       "difficulty": 1,
@@ -3396,10 +3396,10 @@
       "options": [
         "0.0347 per hour",
         "0.05 per hour",
-        "0.0693 per hour",
-        "0.1 per hour"
+        "0.1 per hour",
+        "0.0693 per hour"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "At the half-life, e^(−kT) = 1/2, so kT = ln 2 and k = ln 2/T = 0.693/10 = 0.0693 per hour. The option 0.1 per hour treats the half-life as a time constant (which would be 1/k = 14.4 h); 0.05 is simply 1/(2 × 10) with no logarithm; 0.0347 halves k.",
       "handbook": "Mathematics, algebra (exponential functions, half-life)",
       "difficulty": 1,
@@ -3768,12 +3768,12 @@
       "topic": "eigenvalues",
       "stem": "The eigenvalues of the matrix [[4, 1], [2, 3]] (rows 4, 1 and 2, 3) are:",
       "options": [
-        "4 and 3",
         "2 and 5",
+        "4 and 3",
         "1 and 6",
         "−2 and −5"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Solve det(A − λI) = (4 − λ)(3 − λ) − 2 = λ² − 7λ + 10 = (λ − 2)(λ − 5) = 0, so λ = 2 and λ = 5. Check: the eigenvalues sum to the trace (7) and multiply to the determinant (10). The diagonal entries 4 and 3 are eigenvalues only for a triangular matrix.",
       "handbook": "Mathematics, linear algebra (eigenvalues of a 2 × 2 matrix)",
       "difficulty": 2,
@@ -3786,11 +3786,11 @@
       "stem": "The solution of the system 2x + y = 5 and x − y = 1 is:",
       "options": [
         "x = 1, y = 3",
-        "x = 3, y = −1",
         "x = 2, y = 1",
+        "x = 3, y = −1",
         "x = 2, y = −1"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Add the equations to eliminate y: 3x = 6, so x = 2; then y = x − 1 = 1. Check in the first equation: 4 + 1 = 5. By Cramer's rule the same follows from determinants: x = det([[5, 1], [1, −1]])/det([[2, 1], [1, −1]]) = (−6)/(−3) = 2.",
       "handbook": "Mathematics, linear algebra (solving linear systems)",
       "difficulty": 1,
@@ -3821,10 +3821,10 @@
       "options": [
         "(0, 0, −5)",
         "(5, 0, 0)",
-        "(2, 3, 0)",
-        "(0, 0, 5)"
+        "(0, 0, 5)",
+        "(2, 3, 0)"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Both vectors lie in the xy-plane, so their cross product points along z: the z-component is a_x b_y − a_y b_x = (2)(3) − (1)(1) = 5, giving (0, 0, 5). The sign follows the right-hand rule; reversing the order of the vectors gives (0, 0, −5). The magnitude 5 is also the area of the parallelogram the vectors span.",
       "handbook": "Mathematics, vector analysis (cross product)",
       "difficulty": 1,
@@ -3836,12 +3836,12 @@
       "topic": "gradient",
       "stem": "The gradient of f(x, y) = x²y at the point (1, 2) is:",
       "options": [
-        "(4, 1)",
         "(2, 1)",
         "(4, 2)",
-        "(1, 4)"
+        "(1, 4)",
+        "(4, 1)"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "∇f = (∂f/∂x, ∂f/∂y) = (2xy, x²). At (1, 2): (2 × 1 × 2, 1²) = (4, 1). The gradient points in the direction of steepest increase of f and is perpendicular to the level curve through the point. The option (4, 2) uses y for ∂f/∂y; (2, 1) forgets to multiply by y in the x-component.",
       "handbook": "Mathematics, vector analysis (gradient)",
       "difficulty": 1,
@@ -4448,12 +4448,12 @@
       "topic": "comparing alternatives",
       "stem": "Two machines do the same job: one costs more but lasts 6 years, the other costs less but lasts 4 years. The most direct way to compare them is to:",
       "options": [
-        "compute the equivalent uniform annual cost of each over its own life and compare",
         "compare their initial costs only",
         "compare their present worths over 4 years, ignoring the sixth-year machine's remaining life",
-        "choose the one with the longer life"
+        "choose the one with the longer life",
+        "compute the equivalent uniform annual cost of each over its own life and compare"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Alternatives with unequal lives are compared on an annual basis: convert each cash-flow series to an equivalent uniform annual cost (EUAC) over its own life, which assumes each is repeated at the same cost. A present-worth comparison would require a common study period, such as 12 years with replacements. First cost alone ignores operating costs and life; a longer life is only better if its annual cost is lower.",
       "handbook": "Engineering Economics, analysis (unequal lives, annual cost comparison)",
       "difficulty": 2,
@@ -4602,11 +4602,11 @@
       "stem": "A material that produces a voltage when mechanically stressed, and deforms when a voltage is applied, is called:",
       "options": [
         "ferromagnetic",
-        "piezoelectric",
         "thermoelectric",
-        "photovoltaic"
+        "photovoltaic",
+        "piezoelectric"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Piezoelectric materials such as quartz and lead zirconate titanate (PZT) have crystal structures without a center of symmetry, so stress displaces their charge centers and produces a voltage; the effect reverses, which makes them useful as both sensors and actuators, from microphones to ultrasound transducers and crystal oscillators. Thermoelectric materials convert heat flow to voltage; photovoltaic ones convert light.",
       "handbook": "Properties of Electrical Materials, mechanical (piezoelectric effect)",
       "difficulty": 1,
@@ -4635,12 +4635,12 @@
       "topic": "galvanic corrosion",
       "stem": "A steel structure in seawater is fitted with blocks of zinc that are electrically connected to it. The zinc:",
       "options": [
+        "corrodes in place of the steel, acting as a sacrificial anode",
         "is protected by the steel, which corrodes instead",
         "has no effect, since both metals are immersed in the same electrolyte",
-        "insulates the steel from the seawater",
-        "corrodes in place of the steel, acting as a sacrificial anode"
+        "insulates the steel from the seawater"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "When two dissimilar metals are electrically connected in an electrolyte, the more active (less noble) metal becomes the anode and corrodes while the more noble metal is protected. Zinc is more active than iron, so it is consumed and the steel is spared; the blocks are replaced periodically. This is cathodic protection with sacrificial anodes; galvanizing uses the same principle as a coating.",
       "handbook": "Properties of Electrical Materials, chemical (galvanic corrosion, sacrificial anodes)",
       "difficulty": 1,
@@ -6424,6 +6424,856 @@
       "explanation": "The constellation has 16 points (a 4 × 4 grid): 16-QAM. Each symbol carries log₂16 = 4 bits, so the bit rate is 4 bits/symbol × 1 Msymbol/s = 4 Mbit/s. The option 16 Mbit/s uses the number of points instead of its logarithm; 2 Mbit/s would be 4-QAM (QPSK) with 2 bits per symbol.",
       "handbook": "Communications, digital modulation (QAM constellations, bits per symbol)",
       "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math-034",
+      "area": "math",
+      "topic": "complex arithmetic",
+      "stem": "The magnitude of z = (3 + j4)(1 − j2)/(2 + j) is most nearly:",
+      "options": [
+        "2.24",
+        "5",
+        "11.2",
+        "25"
+      ],
+      "answer": 1,
+      "explanation": "Magnitudes multiply and divide, so there is no need to expand: |z| = |3 + j4| × |1 − j2| / |2 + j| = 5 × √5 / √5 = 5. Doing it the long way confirms it: (3 + j4)(1 − j2) = 3 − j6 + j4 + 8 = 11 − j2, and (11 − j2)/(2 + j) = (11 − j2)(2 − j)/5 = (22 − j11 − j4 − 2)/5 = 4 − j3, whose magnitude is 5 and angle −36.9°. The option 25 multiplies all three magnitudes; 11.2 forgets the division; 2.24 forgets the second factor.",
+      "handbook": "Mathematics, complex numbers (polar form, products and quotients)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "math-035",
+      "area": "math",
+      "topic": "systems of linear equations",
+      "stem": "The system 2x + y − z = 1, x + 3y + 2z = 13, 3x − y + z = 4 has the solution (x, y, z) =",
+      "options": [
+        "(1, 2, 3)",
+        "(2, 1, 3)",
+        "(1, 3, 2)",
+        "(3, 2, 1)"
+      ],
+      "answer": 0,
+      "explanation": "Eliminate z: adding the first and third equations gives 5x = 5, so x = 1 at once. Then the first equation gives y − z = −1 and the third gives −y + z = 1 (the same line), so use the second: 1 + 3y + 2z = 13, or 3y + 2z = 12. With z = y + 1: 3y + 2y + 2 = 12, so y = 2 and z = 3. Check in all three: 2 + 2 − 3 = 1, 1 + 6 + 6 = 13, 3 − 2 + 3 = 4. Cramer's rule gives the same with det(A) = 25. On the exam, substituting the options into the equations is often faster than solving.",
+      "handbook": "Mathematics, linear algebra (solving systems, Cramer's rule)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "math-036",
+      "area": "math",
+      "topic": "first-order linear ODE",
+      "stem": "The solution of y′ + 2y = 4 with y(0) = 1, evaluated at t = 1, is most nearly:",
+      "options": [
+        "1.27",
+        "1.86",
+        "2.14",
+        "3.59"
+      ],
+      "answer": 1,
+      "explanation": "The homogeneous solution is Ce^(−2t) and a constant particular solution satisfies 2y_p = 4, so y_p = 2. The general solution is y = 2 + Ce^(−2t); y(0) = 1 gives C = −1, so y = 2 − e^(−2t), which rises from 1 toward the steady value 2. At t = 1: y = 2 − e^(−2) = 2 − 0.1353 = 1.86. The option 2.14 has the sign of C wrong and would start at 3; 3.59 uses the particular solution 4 (forgetting the coefficient 2).",
+      "handbook": "Mathematics, differential equations (first-order linear, integrating factor)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "math-037",
+      "area": "math",
+      "topic": "second-order ODE, repeated roots",
+      "stem": "For y″ + 4y′ + 4y = 0 with y(0) = 1 and y′(0) = 0, the value of y(1) is most nearly:",
+      "options": [
+        "0.0183",
+        "0.135",
+        "0.271",
+        "0.406"
+      ],
+      "answer": 3,
+      "explanation": "The characteristic equation r² + 4r + 4 = (r + 2)² = 0 has the repeated root r = −2, so y = (C₁ + C₂t)e^(−2t). y(0) = 1 gives C₁ = 1; y′ = (C₂ − 2C₁ − 2C₂t)e^(−2t), and y′(0) = 0 gives C₂ = 2. So y = (1 + 2t)e^(−2t) and y(1) = 3e^(−2) = 0.406. This is the critically damped case. The option 0.135 forgets the t e^(−2t) term that a repeated root requires; 0.0183 uses e^(−4t).",
+      "handbook": "Mathematics, differential equations (second-order homogeneous, repeated roots)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "math-038",
+      "area": "math",
+      "topic": "divergence",
+      "stem": "For the vector field F = x²y i + yz j + z² k, the divergence ∇·F at the point (1, 2, 3) is:",
+      "options": [
+        "7",
+        "10",
+        "13",
+        "17"
+      ],
+      "answer": 2,
+      "explanation": "Divergence is the sum of the partial derivatives of each component with respect to its own variable: ∂(x²y)/∂x + ∂(yz)/∂y + ∂(z²)/∂z = 2xy + z + 2z = 2xy + 3z. At (1, 2, 3): 2(1)(2) + 3(3) = 4 + 9 = 13. A positive divergence means the point is a net source of the field. The option 7 forgets the z from the middle term; 17 adds the component values themselves instead of differentiating.",
+      "handbook": "Mathematics, vector calculus (divergence)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "math-039",
+      "area": "math",
+      "topic": "integration by parts",
+      "stem": "The value of ∫₀^{π/2} x cos x dx is most nearly:",
+      "options": [
+        "0.571",
+        "1",
+        "1.57",
+        "2.57"
+      ],
+      "answer": 0,
+      "explanation": "Integrate by parts with u = x and dv = cos x dx, so du = dx and v = sin x: ∫ x cos x dx = x sin x − ∫ sin x dx = x sin x + cos x. Between 0 and π/2: (π/2 × 1 + 0) − (0 + 1) = π/2 − 1 = 0.571. The option 1.57 drops the −∫ v du term; 2.57 has its sign wrong (cos 0 = 1 is subtracted, not added).",
+      "handbook": "Mathematics, integral calculus (integration by parts)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "math-040",
+      "area": "math",
+      "topic": "distance to a plane",
+      "stem": "The distance from the point (3, 1, −2) to the plane 2x − y + 2z = 5 is most nearly:",
+      "options": [
+        "0.333",
+        "0.444",
+        "1.33",
+        "4"
+      ],
+      "answer": 2,
+      "explanation": "For a plane ax + by + cz = d₀ and a point (x₀, y₀, z₀), the distance is |ax₀ + by₀ + cz₀ − d₀|/√(a² + b² + c²). Here the numerator is |6 − 1 − 4 − 5| = 4 and the normal has length √(4 + 1 + 4) = 3, so the distance is 4/3 = 1.33. The option 4 forgets to divide by the length of the normal vector; 4/9 divides by its squared length.",
+      "handbook": "Mathematics, analytic geometry (planes, distance from a point)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "math-041",
+      "area": "math",
+      "topic": "inverse Laplace transform",
+      "stem": "The inverse Laplace transform of F(s) = 1/[s(s + 3)], evaluated at t = 1, is most nearly:",
+      "options": [
+        "0.0166",
+        "0.211",
+        "0.317",
+        "0.95"
+      ],
+      "answer": 2,
+      "explanation": "Partial fractions: 1/[s(s + 3)] = (1/3)/s − (1/3)/(s + 3). Term by term, f(t) = (1/3)(1 − e^(−3t)) u(t): a step response rising to the final value 1/3 with time constant 1/3 s. At t = 1: (1 − e^(−3))/3 = (1 − 0.0498)/3 = 0.317. The final-value theorem checks the limit: lim s·F(s) as s → 0 = 1/3. The option 0.95 forgets the 1/3 from the partial fractions; 0.0166 keeps only the decaying term.",
+      "handbook": "Mathematics, Laplace transforms (partial fractions, inverse transform)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "prob-013",
+      "area": "prob",
+      "topic": "Bayes' theorem",
+      "stem": "2% of the boards from a line are faulty. A test flags 95% of faulty boards and wrongly flags 10% of good ones. A board is flagged. The probability that it is faulty is most nearly:",
+      "options": [
+        "0.019",
+        "0.1",
+        "0.162",
+        "0.95"
+      ],
+      "answer": 2,
+      "explanation": "Bayes' theorem: P(faulty | flagged) = P(flagged | faulty) P(faulty) / P(flagged). The numerator is 0.95 × 0.02 = 0.019. The denominator counts both ways of being flagged: 0.95 × 0.02 + 0.10 × 0.98 = 0.019 + 0.098 = 0.117. So the probability is 0.019/0.117 = 0.162. Most flagged boards are good ones, because good boards are so much more common than faulty ones; a 10% false-alarm rate on 98% of the boards outweighs a 95% hit rate on 2%. The option 0.95 confuses the sensitivity with the answer.",
+      "handbook": "Probability and Statistics, conditional probability (Bayes' theorem)",
+      "difficulty": 3,
+      "status": "draft"
+    },
+    {
+      "id": "prob-014",
+      "area": "prob",
+      "topic": "binomial distribution",
+      "stem": "Each capacitor in a batch is defective with probability 0.1, independently. In a sample of five, the probability that at least two are defective is most nearly:",
+      "options": [
+        "0.0729",
+        "0.0815",
+        "0.328",
+        "0.41"
+      ],
+      "answer": 1,
+      "explanation": "At least two means everything except zero or one defective. P(0) = 0.9⁵ = 0.59 and P(1) = 5 × 0.1 × 0.9⁴ = 0.328, so P(≥ 2) = 1 − 0.59 − 0.328 = 0.0815. The option 0.0729 is P(exactly 2); 0.41 is P(at least 1), forgetting to remove the one-defective case.",
+      "handbook": "Probability and Statistics, binomial distribution",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "prob-015",
+      "area": "prob",
+      "topic": "normal distribution",
+      "stem": "Exam scores are normally distributed with mean 70 and standard deviation 8. The fraction of candidates scoring above 80 is most nearly:",
+      "options": [
+        "0.106",
+        "0.394",
+        "0.438",
+        "0.894"
+      ],
+      "answer": 0,
+      "explanation": "Standardise: z = (80 − 70)/8 = 1.25. The table gives Φ(1.25) = 0.8944, the fraction below 80, so the fraction above is 1 − 0.8944 = 0.106, about 10.6%. The option 0.894 is the fraction below 80; 0.438 divides by the variance instead of the standard deviation.",
+      "handbook": "Probability and Statistics, normal distribution (z-scores, tail probabilities)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "prob-016",
+      "area": "prob",
+      "topic": "expected value and variance",
+      "stem": "A discrete random variable takes the values 0, 1, 2 and 3 with probabilities 0.5, 0.2, 0.2 and 0.1. Its variance is most nearly:",
+      "options": [
+        "0.9",
+        "1.04",
+        "1.09",
+        "1.9"
+      ],
+      "answer": 2,
+      "explanation": "The mean is E[X] = 0(0.5) + 1(0.2) + 2(0.2) + 3(0.1) = 0.9. Then E[X²] = 0 + 0.2 + 0.8 + 0.9 = 1.9, and Var(X) = E[X²] − (E[X])² = 1.9 − 0.81 = 1.09. The option 1.9 is E[X²] without subtracting the squared mean; 1.04 is the standard deviation.",
+      "handbook": "Probability and Statistics, expected value and variance of a discrete distribution",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "prob-017",
+      "area": "prob",
+      "topic": "sample statistics",
+      "stem": "Five measurements of a resistor read 12, 15, 11, 18 and 14 Ω. The sample variance is most nearly:",
+      "options": [
+        "2.74 Ω²",
+        "6 Ω²",
+        "7.5 Ω²",
+        "30 Ω²"
+      ],
+      "answer": 2,
+      "explanation": "The sample mean is (12 + 15 + 11 + 18 + 14)/5 = 14 Ω. The squared deviations are 4, 1, 9, 16 and 0, which sum to 30. A sample variance divides by n − 1 = 4: s² = 30/4 = 7.5 Ω². Dividing by n = 5 gives the population variance 6 Ω², which is only right when the five values are the whole population; 2.74 Ω is the sample standard deviation, not the variance.",
+      "handbook": "Probability and Statistics, sample mean and variance",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "prob-018",
+      "area": "prob",
+      "topic": "Poisson distribution",
+      "stem": "Calls arrive at a help desk as a Poisson process at 3 per hour. The probability of no calls in a 20-minute span is most nearly:",
+      "options": [
+        "0.0498",
+        "0.135",
+        "0.368",
+        "0.632"
+      ],
+      "answer": 2,
+      "explanation": "Scale the rate to the interval: 3 per hour is 1 per 20 minutes, so λ = 1 for the span. P(0) = e^(−λ) λ⁰/0! = e^(−1) = 0.368. The option 0.0498 uses the hourly rate without rescaling; 0.632 is the probability of at least one call; 0.135 is P(0) for a 40-minute span. With λ = 1, P(exactly 1) happens to equal P(0), both e^(−1).",
+      "handbook": "Probability and Statistics, Poisson distribution",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "prob-019",
+      "area": "prob",
+      "topic": "confidence intervals",
+      "stem": "A sample of 36 resistors has a mean of 99.4 Ω and a sample standard deviation of 4.2 Ω. The half-width of a 95% confidence interval for the mean resistance is most nearly:",
+      "options": [
+        "0.229 Ω",
+        "1.15 Ω",
+        "1.37 Ω",
+        "8.23 Ω"
+      ],
+      "answer": 2,
+      "explanation": "For a large sample the interval is x̄ ± z σ/√n with z = 1.96 for 95%: 1.96 × 4.2/√36 = 1.96 × 0.7 = 1.37 Ω, so the mean lies in 99.4 ± 1.37 Ω with 95% confidence. The option 8.23 Ω forgets to divide by √n; 0.229 Ω divides by n instead of √n; 1.15 Ω uses z = 1.645, the 90% value.",
+      "handbook": "Probability and Statistics, confidence intervals for the mean",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "econ-016",
+      "area": "econ",
+      "topic": "net present value",
+      "stem": "A test fixture costs $10,000 and saves $3,000 a year for five years with no salvage value. At 8% per year, its net present value is most nearly:",
+      "options": [
+        "−$64",
+        "$209",
+        "$1,978",
+        "$5,000"
+      ],
+      "answer": 2,
+      "explanation": "NPV = −10,000 + 3,000 (P/A, 8%, 5). The factor is (1 − 1.08⁻⁵)/0.08 = 3.993, so NPV = −10,000 + 3,000 × 3.993 = −10,000 + $11,978 = $1,978. Positive, so the fixture pays for itself at 8%. The option $5,000 ignores the time value of money; −$64 uses four years, and $209 discounts all five savings as if they arrived together in year 5.",
+      "handbook": "Engineering Economics, present worth (P/A factor, net present value)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "econ-017",
+      "area": "econ",
+      "topic": "equivalent uniform annual cost",
+      "stem": "A machine costs $50,000, lasts 8 years and is then sold for $10,000. At 10% per year, its equivalent uniform annual cost (capital recovery) is most nearly:",
+      "options": [
+        "$5,000",
+        "$7,498",
+        "$8,498",
+        "$9,372"
+      ],
+      "answer": 2,
+      "explanation": "Capital recovery: EUAC = P (A/P, 10%, 8) − S (A/F, 10%, 8). (A/P, 10%, 8) = 0.1874 and (A/F, 10%, 8) = 0.08744, so EUAC = 50,000 × 0.1874 − 10,000 × 0.08744 = $9,372 − $874 = $8,498 a year. The same answer comes from (P − S)(A/P) + S·i = 40,000 × 0.1874 + 1,000. The option $9,372 ignores the salvage; $5,000 ignores interest; $7,498 forgets that the salvage value still ties up capital.",
+      "handbook": "Engineering Economics, capital recovery (A/P and A/F factors, salvage value)",
+      "difficulty": 3,
+      "status": "draft"
+    },
+    {
+      "id": "econ-018",
+      "area": "econ",
+      "topic": "depreciation",
+      "stem": "Equipment costing $20,000 with a 5-year life is depreciated by the double-declining-balance method. Its book value at the end of year 3 is most nearly:",
+      "options": [
+        "$4,320",
+        "$7,200",
+        "$8,000",
+        "$24,000"
+      ],
+      "answer": 0,
+      "explanation": "The double-declining rate is 2/n = 40% of the remaining book value each year: 20,000 → 12,000 → 7,200 → 4,320. In one step, BV₃ = 20,000 × 0.6³ = $4,320. Straight-line would give 20,000 − 3 × 4,000 = $8,000; $7,200 is the value after two years; $24,000 applies 40% of the cost each year, which is what declining balance does not do.",
+      "handbook": "Engineering Economics, depreciation (declining balance, book value)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "econ-019",
+      "area": "econ",
+      "topic": "breakeven analysis",
+      "stem": "A product has fixed costs of $50,000 a year, a variable cost of $15 a unit and sells for $25. The annual profit at 8,000 units is most nearly:",
+      "options": [
+        "$25,000",
+        "$30,000",
+        "$80,000",
+        "$150,000"
+      ],
+      "answer": 1,
+      "explanation": "Each unit contributes 25 − 15 = $10 toward fixed costs, so breakeven is 50,000/10 = 5,000 units. At 8,000 units the contribution is 8,000 × 10 = $80,000, and the profit is 80,000 − 50,000 = $30,000. The option $80,000 forgets the fixed costs; $150,000 forgets the variable costs.",
+      "handbook": "Engineering Economics, breakeven analysis",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "econ-020",
+      "area": "econ",
+      "topic": "arithmetic gradient",
+      "stem": "Maintenance on a transformer is expected to cost $2,000 the first year and rise by $500 each year for five years. At 6% per year, the present worth of the maintenance is most nearly:",
+      "options": [
+        "$8,425",
+        "$10,531",
+        "$12,392",
+        "$15,000"
+      ],
+      "answer": 2,
+      "explanation": "Split the series into a uniform part and a gradient part: PW = 2,000 (P/A, 6%, 5) + 500 (P/G, 6%, 5) = 2,000 × 4.212 + 500 × 7.935 = $8,425 + $3,967 = $12,392. Remember that the gradient starts in year 2 (the first-year cost is the base). The option $8,425 ignores the increases; $15,000 ignores interest; $10,531 treats the $500 as a uniform series instead of a growing one.",
+      "handbook": "Engineering Economics, arithmetic gradient series (P/G factor)",
+      "difficulty": 3,
+      "status": "draft"
+    },
+    {
+      "id": "econ-021",
+      "area": "econ",
+      "topic": "comparing alternatives",
+      "stem": "Pump A costs $30,000, lasts 6 years and costs $4,000 a year to run. Pump B costs $45,000, lasts 10 years and costs $2,500 a year to run. Neither has salvage value. At 8% per year, which should be chosen, and by how much per year?",
+      "options": [
+        "B, cheaper by about $1,280 a year",
+        "A, cheaper by about $1,280 a year",
+        "A, cheaper by about $2,000 a year",
+        "They cost the same within $100 a year"
+      ],
+      "answer": 0,
+      "explanation": "Different lives call for annual-cost comparison. EUAC_A = 30,000 (A/P, 8%, 6) + 4,000 = 30,000 × 0.2163 + 4,000 = $10,489. EUAC_B = 45,000 (A/P, 8%, 10) + 2,500 = 45,000 × 0.149 + 2,500 = $9,206. B is cheaper by about $1,280 a year. Comparing present worths over 6 and 10 years directly would be wrong, since the study periods differ; the option with $2,000 ignores interest by dividing the cost by the life.",
+      "handbook": "Engineering Economics, comparing alternatives with unequal lives (annual cost)",
+      "difficulty": 3,
+      "status": "draft"
+    },
+    {
+      "id": "econ-022",
+      "area": "econ",
+      "topic": "payback period",
+      "stem": "A project costs $20,000 and returns $6,000 at the end of each year for five years. At 10% per year, its discounted payback period is most nearly:",
+      "options": [
+        "3.26 years",
+        "3.33 years",
+        "4.26 years",
+        "5 years"
+      ],
+      "answer": 2,
+      "explanation": "Discount each return: 6,000 × 0.9091 = 5,455 (year 1), 4,959 (year 2), 4,508 (year 3), 4,098 (year 4). The cumulative discounted returns are 5,455, 10,413, 14,921 and 19,019 after four years, still short of 20,000; year 5 adds 3,726. The shortfall of 981 is covered 0.26 of the way through year 5, so the discounted payback is 4.26 years. The simple payback, 20,000/6,000 = 3.33 years, ignores interest and is always shorter.",
+      "handbook": "Engineering Economics, payback period (discounted)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "materials-013",
+      "area": "materials",
+      "topic": "resistivity",
+      "stem": "A copper conductor (ρ = 1.72 × 10⁻⁸ Ω·m) is 150 m long and 2.05 mm in diameter. Its resistance at 20 °C is most nearly:",
+      "options": [
+        "0.195 Ω",
+        "0.782 Ω",
+        "1.56 Ω",
+        "2.46 Ω"
+      ],
+      "answer": 1,
+      "explanation": "R = ρL/A with A = πd²/4 = π(2.05 × 10⁻³)²/4 = 3.30 × 10⁻⁶ m². So R = 1.72 × 10⁻⁸ × 150/(3.30 × 10⁻⁶) = 0.782 Ω. The option 0.195 Ω uses πd² instead of πd²/4 (radius and diameter confused); 1.56 Ω would be the round-trip resistance of a two-wire line of this length.",
+      "handbook": "Properties of Electrical Materials, resistivity and conductor resistance",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "materials-014",
+      "area": "materials",
+      "topic": "resistance and temperature",
+      "stem": "A copper winding measures 100 Ω at 20 °C. With α = 0.00393 per °C, its resistance at 75 °C is most nearly:",
+      "options": [
+        "21.6 Ω",
+        "78.4 Ω",
+        "122 Ω",
+        "129 Ω"
+      ],
+      "answer": 2,
+      "explanation": "R_T = R₂₀[1 + α(T − 20)] = 100 × [1 + 0.00393 × 55] = 100 × 1.216 = 122 Ω. The rise is 21.6 Ω, about 21.6%, which is why a motor's winding resistance is measured hot for loss calculations. The option 129 Ω measures the rise from 0 °C instead of from the 20 °C reference.",
+      "handbook": "Properties of Electrical Materials, temperature dependence of resistance",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "materials-015",
+      "area": "materials",
+      "topic": "dielectrics",
+      "stem": "A dielectric with relative permittivity 4 is stressed at 2 MV/m. The electric energy stored per cubic metre is most nearly:",
+      "options": [
+        "17.7 J/m³",
+        "35.4 J/m³",
+        "70.8 J/m³",
+        "142 J/m³"
+      ],
+      "answer": 2,
+      "explanation": "Energy density w = ½εE² = ½ × 4 × 8.854 × 10⁻¹² × (2 × 10⁶)² = ½ × 3.54 × 10⁻¹¹ × 4 × 10¹² = 70.8 J/m³. The option 17.7 J/m³ forgets the relative permittivity; 142 J/m³ forgets the ½ (it is the energy density of the D·E product, not of the field).",
+      "handbook": "Properties of Electrical Materials, dielectrics (permittivity, energy density)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "materials-016",
+      "area": "materials",
+      "topic": "conduction in metals",
+      "stem": "A copper wire 2.05 mm in diameter carries 10 A. Copper has 8.5 × 10²⁸ free electrons per m³. The electron drift velocity is most nearly:",
+      "options": [
+        "0.0222 mm/s",
+        "0.222 mm/s",
+        "0.89 mm/s",
+        "222 mm/s"
+      ],
+      "answer": 1,
+      "explanation": "I = nqAv_d, so v_d = I/(nqA). The area is π(1.025 × 10⁻³)² = 3.30 × 10⁻⁶ m², and nqA = 8.5 × 10²⁸ × 1.602 × 10⁻¹⁹ × 3.30 × 10⁻⁶ = 44,900 C/m. So v_d = 10/44,900 = 2.22 × 10⁻⁴ m/s = 0.222 mm/s. Electrons drift at less than a millimetre per second even at a hefty current; the signal travels at nearly the speed of light because the field, not the electrons, carries it. The option 0.89 mm/s divides the diameter by two twice (an area four times too small); 222 mm/s slips a factor of 10³ in the units.",
+      "handbook": "Properties of Electrical Materials, conduction (carrier density, drift velocity)",
+      "difficulty": 3,
+      "status": "draft"
+    },
+    {
+      "id": "em-015",
+      "area": "em",
+      "topic": "force between conductors",
+      "stem": "Two long parallel bus bars 5 cm apart each carry 200 A in opposite directions. The force per metre on each bar is most nearly:",
+      "options": [
+        "0.16 N/m, repelling",
+        "0.16 N/m, attracting",
+        "1.01 N/m, repelling",
+        "0.0016 N/m, attracting"
+      ],
+      "answer": 0,
+      "explanation": "Each bar sits in the other's field B = μ₀I/(2πd), so the force per unit length is F/ℓ = μ₀I₁I₂/(2πd) = 4π × 10⁻⁷ × 200 × 200/(2π × 0.05) = 0.16 N/m. Opposite currents repel (parallel currents attract). The option 1.01 N/m drops the 2π; the small option mixes up centimetres and metres. Fault currents of tens of kiloamps make these forces large enough to bend bus bars, which is why they are braced.",
+      "handbook": "Electromagnetics, magnetic force on a current-carrying conductor",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "em-016",
+      "area": "em",
+      "topic": "coaxial capacitance",
+      "stem": "A coaxial cable has an inner conductor of radius 0.5 mm, an outer conductor of inner radius 1.75 mm, and polyethylene insulation (ε_r = 2.3). Its capacitance per metre is most nearly:",
+      "options": [
+        "16.3 pF/m",
+        "44.4 pF/m",
+        "102 pF/m",
+        "128 pF/m"
+      ],
+      "answer": 2,
+      "explanation": "For a coaxial geometry C′ = 2πε/ln(b/a). With ε = 2.3 × 8.854 × 10⁻¹² = 2.04 × 10⁻¹¹ F/m and ln(1.75/0.5) = ln 3.5 = 1.25: C′ = 2π × 2.04 × 10⁻¹¹/1.25 = 1.02 × 10⁻¹⁰ F/m = 102 pF/m, close to the 100 pF/m of RG-58. The option 44.4 pF/m forgets the dielectric; 128 pF/m multiplies by the logarithm instead of dividing.",
+      "handbook": "Electromagnetics, capacitance of a coaxial line",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "em-017",
+      "area": "em",
+      "topic": "Faraday's law",
+      "stem": "A 100-turn coil of area 0.02 m² sits in a uniform field B(t) = 0.5 sin(377t) T normal to its plane. The peak EMF induced in the coil is most nearly:",
+      "options": [
+        "1 V",
+        "3.77 V",
+        "60 V",
+        "377 V"
+      ],
+      "answer": 3,
+      "explanation": "Faraday's law: e = −N dΦ/dt with Φ = BA = 0.5 × 0.02 sin(377t) = 0.01 sin(377t) Wb. Differentiating gives dΦ/dt = 0.01 × 377 cos(377t), so the peak EMF is N × 0.01 × 377 = 100 × 3.77 = 377 V. The EMF is a cosine: it peaks when the flux is changing fastest, as the flux crosses zero. The option 3.77 V forgets the turns; 1 V forgets to differentiate; 60 V uses the frequency in hertz instead of radians per second.",
+      "handbook": "Electromagnetics, Faraday's law (induced EMF, sinusoidal flux)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "em-018",
+      "area": "em",
+      "topic": "plane waves",
+      "stem": "A uniform plane wave in free space has a peak electric field of 10 V/m. The time-average power density it carries is most nearly:",
+      "options": [
+        "133 mW/m²",
+        "265 mW/m²",
+        "417 mW/m²",
+        "531 mW/m²"
+      ],
+      "answer": 0,
+      "explanation": "In free space the magnetic field is H₀ = E₀/η₀ = 10/377 = 26.5 mA/m, and the average Poynting vector of a sinusoidal wave is S_av = ½E₀H₀ = E₀²/(2η₀) = 100/(2 × 377) = 0.133 W/m² = 133 mW/m². The option 265 mW/m² forgets the ½ that the time average of a sinusoid brings (it would be right for rms values); 417 mW/m² uses 120 instead of 120π for the impedance.",
+      "handbook": "Electromagnetics, plane waves (intrinsic impedance, Poynting vector)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "em-019",
+      "area": "em",
+      "topic": "transmission line stubs",
+      "stem": "A lossless 50 Ω line one-eighth of a wavelength long is short-circuited at its far end. Its input impedance is:",
+      "options": [
+        "−j50 Ω (capacitive)",
+        "0 Ω",
+        "50 Ω (resistive)",
+        "j50 Ω (inductive)"
+      ],
+      "answer": 3,
+      "explanation": "A short-circuited lossless line has Z_in = jZ₀ tan(βℓ). For ℓ = λ/8, βℓ = (2π/λ)(λ/8) = π/4 and tan(π/4) = 1, so Z_in = j50 Ω: a pure inductive reactance, equal in size to the characteristic impedance. A shorted stub shorter than λ/4 always looks inductive; between λ/4 and λ/2 it looks capacitive; at exactly λ/4 it is an open circuit. An open-circuited λ/8 stub would give −j50 Ω. Such stubs replace lumped inductors and capacitors in matching networks at microwave frequencies.",
+      "handbook": "Electromagnetics, transmission lines (input impedance of a shorted stub)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "em-020",
+      "area": "em",
+      "topic": "magnetic circuits",
+      "stem": "A 200-turn coil carries 2 A around an iron core (μ_r = 2000) of mean length 40 cm and cross-section 4 cm², with no air gap. The flux density in the core is most nearly:",
+      "options": [
+        "0.00126 T",
+        "2.51 T",
+        "10.1 T",
+        "1,000 T"
+      ],
+      "answer": 1,
+      "explanation": "The magnetomotive force is NI = 400 A·t and the reluctance is ℜ = ℓ/(μ_r μ₀ A) = 0.40/(2000 × 4π × 10⁻⁷ × 4 × 10⁻⁴) = 398,000 A·t/Wb. The flux is Φ = NI/ℜ = 400/398,000 = 1.01 mWb, and B = Φ/A = 1.01 × 10⁻³/(4 × 10⁻⁴) = 2.51 T. Equivalently B = μ_r μ₀ NI/ℓ = μ_r μ₀ H with H = NI/ℓ = 1,000 A/m. The option 1,000 is H, not B; 0.00126 T forgets the iron's permeability. At 2.5 T the iron would in fact be saturated, which is the point of checking B.",
+      "handbook": "Electromagnetics, magnetic circuits (reluctance, flux, flux density)",
+      "difficulty": 3,
+      "status": "draft"
+    },
+    {
+      "id": "computer-016",
+      "area": "computer",
+      "topic": "cache organization",
+      "stem": "A 64 KB, 4-way set-associative cache has 64-byte blocks and 32-bit byte addresses. The numbers of tag, index and offset bits are:",
+      "options": [
+        "16, 10, 6",
+        "20, 6, 6",
+        "24, 8, 0",
+        "18, 8, 6"
+      ],
+      "answer": 3,
+      "explanation": "The offset addresses a byte within a 64-byte block: 6 bits. The cache holds 64 KB/64 B = 1,024 blocks, grouped 4 to a set, so there are 256 sets and the index needs 8 bits. The tag is what is left: 32 − 8 − 6 = 18 bits. A direct-mapped cache of the same size would have 1,024 sets and need 10 index bits with a 16-bit tag; associativity trades index bits for tag bits.",
+      "handbook": "Computer Systems, memory hierarchy (set-associative cache address fields)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "computer-017",
+      "area": "computer",
+      "topic": "pipelining",
+      "stem": "A 5-stage pipeline has a 2 ns stage time. With no stalls, the time to execute 1,000 instructions, and the speedup over the same processor without pipelining, are most nearly:",
+      "options": [
+        "2.01 µs and 4.98",
+        "10 µs and 1",
+        "2 µs and 5",
+        "2.01 µs and 5"
+      ],
+      "answer": 0,
+      "explanation": "The first instruction takes all 5 stages (10 ns) and then one instruction completes every stage time: T = (k + n − 1) τ = (5 + 1,000 − 1) × 2 ns = 2,010 ns = 2.01 µs. Unpipelined, each instruction takes 5 × 2 = 10 ns: 10 µs. The speedup is 10,000/2,010 = 4.98, just under the ideal of 5 because of the fill time. Hazards and stalls lower it further in practice.",
+      "handbook": "Computer Systems, pipelining (execution time, speedup)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "computer-018",
+      "area": "computer",
+      "topic": "floating-point representation",
+      "stem": "The IEEE 754 single-precision word C1480000₁₆ represents the value:",
+      "options": [
+        "−6.25",
+        "+12.5",
+        "−12.5",
+        "−25"
+      ],
+      "answer": 2,
+      "explanation": "Expand the hex: 1100 0001 0100 1000 0000 … The sign bit is 1 (negative). The next 8 bits, 1000 0010 = 130, are the biased exponent, so the true exponent is 130 − 127 = 3. The remaining 23 bits, 100 1000 0…, are the fraction, giving a significand of 1.1001₂ = 1 + 0.5 + 0.0625 = 1.5625. The value is −1.5625 × 2³ = −12.5. The option −6.25 uses an exponent of 2 (forgetting that the bias is 127, not 128); −25 uses 2⁴.",
+      "handbook": "Computer Systems, number representation (IEEE 754 single precision)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "computer-019",
+      "area": "computer",
+      "topic": "two's complement arithmetic",
+      "stem": "In 8-bit two's-complement arithmetic, 64₁₆ + 3C₁₆ gives the stored result A0₁₆. Interpreted as signed numbers, the operation:",
+      "options": [
+        "adds 100 and 60 correctly, giving 160",
+        "adds 100 and −60, giving 40",
+        "sets the carry flag, so the result 160 is kept as unsigned",
+        "adds 100 and 60 and overflows, since the result −96 cannot be right"
+      ],
+      "answer": 3,
+      "explanation": "64₁₆ = 100 and 3C₁₆ = 60, both positive. The true sum, 160, is outside the signed 8-bit range of −128 to +127, and the stored byte A0₁₆ reads as −96: two positives added to give a negative is the classic sign of signed overflow. The processor sets the overflow flag (V), not the carry flag, because no carry leaves bit 7. As unsigned numbers the same bytes add to 160 without any error; which flag matters depends on how the program interprets the bits.",
+      "handbook": "Computer Systems, number representation (two's complement, overflow detection)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "computer-020",
+      "area": "computer",
+      "topic": "storage access time",
+      "stem": "A hard disk has an average seek time of 8 ms, spins at 7,200 rpm and transfers data at 100 MB/s. The average time to read one 4 KB block is most nearly:",
+      "options": [
+        "8.04 ms",
+        "12.2 ms",
+        "16.4 ms",
+        "53.1 ms"
+      ],
+      "answer": 1,
+      "explanation": "Three parts add: the seek (8 ms); the rotational latency, on average half a revolution, ½ × 60/7,200 s = 4.17 ms; and the transfer, 4,096 B/(100 × 10⁶ B/s) = 41 µs. Total ≈ 8 + 4.17 + 0.041 = 12.2 ms. Mechanical positioning dominates; the transfer itself is negligible for a small block, which is why disks are so slow for random reads and why SSDs, with no seek or rotation, are orders of magnitude faster. The option 16.4 ms counts a full revolution instead of the average half.",
+      "handbook": "Computer Systems, storage (disk access time)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "computer-021",
+      "area": "computer",
+      "topic": "CPU performance",
+      "stem": "A program runs 4 × 10⁹ instructions on a 2 GHz processor. 50% are ALU instructions (1 cycle), 30% loads and stores (3 cycles) and 20% branches (2 cycles). The execution time is most nearly:",
+      "options": [
+        "2 s",
+        "3.6 s",
+        "4 s",
+        "12 s"
+      ],
+      "answer": 1,
+      "explanation": "The average CPI is the weighted sum: 0.5 × 1 + 0.3 × 3 + 0.2 × 2 = 1.8. Time = instructions × CPI/clock = 4 × 10⁹ × 1.8/(2 × 10⁹) = 3.6 s. The option 2 s assumes one cycle per instruction; 12 s adds the cycle counts instead of weighting them. Cutting the load/store CPI to 2 with a better cache would save 0.6 s.",
+      "handbook": "Computer Systems, performance (CPI, execution time)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "networks-013",
+      "area": "networks",
+      "topic": "IPv4 subnetting",
+      "stem": "The network 192.168.10.0/24 is divided into /26 subnets. The broadcast address of the second subnet is:",
+      "options": [
+        "192.168.10.127",
+        "192.168.10.64",
+        "192.168.10.126",
+        "192.168.10.191"
+      ],
+      "answer": 0,
+      "explanation": "A /26 mask leaves 32 − 26 = 6 host bits, so each subnet holds 2⁶ = 64 addresses (62 usable) and the block size is 64. The subnets start at .0, .64, .128 and .192. The second subnet is 192.168.10.64 to 192.168.10.127: its network address is .64, its usable hosts are .65 to .126, and its broadcast address is the last one, .127. The option .126 is the last usable host; .191 is the broadcast of the third subnet.",
+      "handbook": "Computer Networks, IPv4 addressing (subnet masks, broadcast addresses)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "networks-014",
+      "area": "networks",
+      "topic": "delay analysis",
+      "stem": "A 1 MB file is sent as 100 packets of 10 kB over a path of three 10 Mbps links joined by two store-and-forward routers. The total propagation delay along the path is 20 ms and queueing is negligible. The time until the last bit arrives is most nearly:",
+      "options": [
+        "44 ms",
+        "820 ms",
+        "836 ms",
+        "2,420 ms"
+      ],
+      "answer": 2,
+      "explanation": "One packet takes 10,000 × 8/10⁷ = 8 ms to transmit on a link. The first packet reaches the end after three transmissions, 24 ms, and the remaining 99 packets follow in a pipeline, one every 8 ms, adding 792 ms. With 20 ms of propagation: 24 + 792 + 20 = 836 ms. The option 820 ms ignores the store-and-forward delay of the two routers; 2,420 ms forgets that packets overlap on different links.",
+      "handbook": "Computer Networks, delay (transmission, propagation, store-and-forward)",
+      "difficulty": 3,
+      "status": "draft"
+    },
+    {
+      "id": "networks-015",
+      "area": "networks",
+      "topic": "error correction",
+      "stem": "A Hamming code is to correct any single-bit error in an 11-bit data word. The minimum number of check bits needed is:",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "11"
+      ],
+      "answer": 1,
+      "explanation": "With r check bits the syndrome can name 2^r patterns: no error, or an error in any of the m + r bit positions, so 2^r ≥ m + r + 1 is required. For m = 11: r = 3 gives 8 < 15, too few; r = 4 gives 16 ≥ 16, exactly enough. The result is the (15, 11) Hamming code, 15 bits sent for 11 of data. Three check bits would only cover up to 4 data bits (the (7, 4) code). Adding a fifth, overall parity bit extends the code to detect double errors as well (SECDED), which is what ECC memory uses.",
+      "handbook": "Computer Networks, error detection and correction (Hamming codes)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "networks-016",
+      "area": "networks",
+      "topic": "flow control",
+      "stem": "A stop-and-wait protocol sends 1,000-byte frames over a 1 Mbps link with a 40 ms round-trip time; the acknowledgement is tiny. The link utilization is most nearly:",
+      "options": [
+        "16.7%",
+        "20%",
+        "28.6%",
+        "50%"
+      ],
+      "answer": 0,
+      "explanation": "A frame takes 8,000 bits/10⁶ bps = 8 ms to send, then the sender waits a full round trip of 40 ms for the acknowledgement before sending the next. Utilization = 8/(8 + 40) = 16.7%, a throughput of only 167 kbps. The cure is a sliding window: with 6 frames in flight the link would be fully used (the bandwidth-delay product is 1 Mbps × 40 ms = 40 kb = 5 frames). The option 28.6% uses the one-way delay instead of the round trip.",
+      "handbook": "Computer Networks, flow control (stop-and-wait, link utilization)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "networks-017",
+      "area": "networks",
+      "topic": "IPv4 subnetting",
+      "stem": "A site needs six subnets, the largest of which must hold 25 hosts, carved from 10.4.8.0/24. The longest prefix (smallest subnets) that meets both requirements is:",
+      "options": [
+        "/27",
+        "/26",
+        "/28",
+        "/29"
+      ],
+      "answer": 0,
+      "explanation": "25 hosts need 25 + 2 = 27 addresses (network and broadcast included), so at least 5 host bits: 2⁵ = 32 addresses, a /27. A /24 split into /27s gives 2³ = 8 subnets, which covers the six required. A /28 (16 addresses, 14 hosts) is too small for 25 hosts; a /26 (64 addresses) would give only four subnets. Variable-length masks could shrink the smaller subnets further, but the largest one fixes the answer here.",
+      "handbook": "Computer Networks, IPv4 addressing (subnet design)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "software-013",
+      "area": "software",
+      "topic": "algorithm complexity",
+      "stem": "For the loops below, the number of times the inner statement executes, as a function of n, is of order:\n\nfor i = 1 to n:\n    j = 1\n    while j < n:\n        count += 1\n        j = 2 × j",
+      "options": [
+        "O(n log n)",
+        "O(n²)",
+        "O(n)",
+        "O(log n)"
+      ],
+      "answer": 0,
+      "explanation": "The inner while loop doubles j each pass, so it runs ⌈log₂ n⌉ times; the outer loop repeats that n times. The total is n log₂ n, which is O(n log n). O(n²) would need the inner loop to step j by 1. This doubling pattern is the signature of a logarithmic factor, as in binary search, heap operations and merge sort.",
+      "handbook": "Software Engineering, algorithm analysis (nested loops, logarithmic growth)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "software-014",
+      "area": "software",
+      "topic": "searching",
+      "stem": "A binary search over a sorted array of 1,000 elements needs, in the worst case, about how many comparisons?",
+      "options": [
+        "10",
+        "500",
+        "32",
+        "1,000"
+      ],
+      "answer": 0,
+      "explanation": "Each comparison halves the remaining range, so the worst case is ⌈log₂(n + 1)⌉ comparisons: 2¹⁰ = 1,024 > 1,000, so 10. A linear search would take up to 1,000. Doubling the array to 2,000 elements adds a single comparison, which is why sorted data plus binary search scales so well; 32 is the number of bits in a word, a distractor with no bearing on the array's size.",
+      "handbook": "Software Engineering, algorithms (binary search complexity)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "software-015",
+      "area": "software",
+      "topic": "recursion",
+      "stem": "A function is defined by f(0) = 0, f(1) = 1 and f(n) = f(n − 1) + 2f(n − 2) for n ≥ 2. The value of f(5) is:",
+      "options": [
+        "11",
+        "5",
+        "21",
+        "8"
+      ],
+      "answer": 0,
+      "explanation": "Build up from the base cases: f(2) = f(1) + 2f(0) = 1, f(3) = f(2) + 2f(1) = 3, f(4) = f(3) + 2f(2) = 5, f(5) = f(4) + 2f(3) = 5 + 6 = 11. Working upward (or memoizing) avoids the exponential blow-up of calling the recursive definition directly, which recomputes the small cases many times. The option 5 is f(4); 21 is f(6); 8 is the Fibonacci value, which this recurrence is not.",
+      "handbook": "Software Engineering, recursion (tracing a recurrence)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "software-016",
+      "area": "software",
+      "topic": "stacks",
+      "stem": "Evaluated with a stack, the postfix expression 3 4 + 2 × 7 − gives:",
+      "options": [
+        "7",
+        "−3",
+        "4",
+        "14"
+      ],
+      "answer": 0,
+      "explanation": "Scan left to right, pushing operands and applying each operator to the top two items: push 3, push 4; + → 7; push 2; × → 14; push 7; − → 14 − 7 = 7. The expression is (3 + 4) × 2 − 7. Order matters for subtraction: the second item popped is the left operand. Popping in the wrong order would give 7 − 14 = −7; the option 4 comes from applying the operations in infix order without the parentheses.",
+      "handbook": "Software Engineering, data structures (stack evaluation of postfix expressions)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "software-017",
+      "area": "software",
+      "topic": "code tracing",
+      "stem": "How many times does the statement count += 1 execute?\n\nfor i = 1 to 6:\n    for j = i to 6:\n        count += 1",
+      "options": [
+        "21",
+        "36",
+        "15",
+        "30"
+      ],
+      "answer": 0,
+      "explanation": "For i = 1 the inner loop runs 6 times (j = 1 to 6), for i = 2 it runs 5 times, and so on down to once for i = 6: 6 + 5 + 4 + 3 + 2 + 1 = 21. In general a triangular loop runs n(n + 1)/2 times, which is still O(n²). The option 36 is what two full loops of 1 to 6 would give; 15 leaves out the j = i case.",
+      "handbook": "Software Engineering, code tracing (nested loops, triangular counts)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "ethics-013",
+      "area": "ethics",
+      "topic": "professional judgment",
+      "stem": "While reviewing a colleague's sealed drawings for a substation, an engineer finds a grounding error that could endanger workers. The colleague is on leave for two weeks and the client is pressing for the review to be signed. The engineer should first:",
+      "options": [
+        "tell the client and the engineer's own supervisor about the error now, and withhold approval until it is corrected",
+        "sign the review with a note that the grounding should be checked later, since the drawings carry the colleague's seal",
+        "correct the drawings personally and sign the review, so the schedule holds",
+        "wait for the colleague to return, since questioning another engineer's sealed work is unprofessional"
+      ],
+      "answer": 0,
+      "explanation": "The engineer's first duty is to the safety of the public and of the workers, which outranks the schedule and professional courtesy. A known safety defect must be raised at once with those who can act on it, and approval withheld until it is fixed. Correcting another engineer's sealed drawings without their involvement is improper (and the corrections would need a seal of their own); signing with a caveat passes a known hazard downstream. Raising a colleague's error is not unprofessional when it is done factually and through proper channels; concealing it would be.",
+      "handbook": "Ethics and Professional Practice, safety, health and welfare of the public; peer review",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "ethics-014",
+      "area": "ethics",
+      "topic": "conflicts of interest",
+      "stem": "An engineer who specifies switchgear for a utility is offered a paid consulting role by a switchgear manufacturer whose products she regularly evaluates. The appropriate course is to:",
+      "options": [
+        "accept it, since the two roles involve different companies and her evaluations are technical",
+        "disclose the offer in writing to her employer and accept it only if the employer agrees and she is removed from decisions involving that manufacturer",
+        "accept it without disclosure as long as she continues to evaluate every product fairly",
+        "decline only if the consulting fee exceeds her salary from the utility"
+      ],
+      "answer": 1,
+      "explanation": "This is a conflict of interest: a financial relationship with a party whose products she judges. Codes of ethics require that such conflicts be disclosed to the employer or client in writing and that the engineer not participate in decisions where the conflict exists; disclosure and the employer's informed consent, together with recusal, are what make the arrangement acceptable. Good intentions are not a substitute, because the appearance of bias damages trust in the profession whether or not the evaluations are in fact fair. The size of the fee is irrelevant; even an unpaid advisory role would need disclosure.",
+      "handbook": "Ethics and Professional Practice, conflicts of interest and disclosure",
+      "difficulty": 2,
       "status": "draft"
     }
   ]

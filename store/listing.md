@@ -60,7 +60,7 @@ Original practice questions for all 17 exam areas, with worked explanations and 
 
 **Description** [4000]: same as the Play full description, with "Google Play account settings" replaced by "your App Store account settings".
 
-**What's New** (version 1.0): First release: 300 original questions across all 17 knowledge areas, practice by area, timed mock exams, worked explanations.
+**What's New** (version 1.0): First release: 400+ original questions across all 17 knowledge areas, 65 with diagrams, practice by area, timed mock exams, worked explanations, and a robot that levels up as you learn.
 
 ## Screenshots to produce (build week)
 

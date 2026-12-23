@@ -39,7 +39,7 @@ export function Figure({ figure }: { figure: FigureData }) {
       <Pressable
         onLayout={onLayout}
         accessibilityRole="imagebutton"
-        accessibilityLabel={`${figure.alt}. Opens larger.`}
+        accessibilityLabel={`${figure.alt.replace(/\.$/, '')}. Opens larger.`}
         onPress={() => setOpen(true)}
         style={({ pressed }) => [
           styles.box,

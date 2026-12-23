@@ -32,7 +32,7 @@ I'm an electrical engineering student and I've been building a practice app for 
 
 What it has:
 
-- 355 original practice questions across all 17 areas of the exam spec, each with a worked explanation and a pointer to the reference handbook topic
+- 405 original practice questions across all 17 areas of the exam spec, each with a worked explanation and a pointer to the reference handbook topic
 - 65 of them have real diagrams: circuits, op amps, logic, Bode plots, K-maps, timing diagrams
 - Timed mock exams that draw questions in the same proportions as the real exam, with the real pace (about 2.9 minutes per question)
 - Progress by area, and a little robot that upgrades as you answer (it's more fun than it sounds)
@@ -51,7 +51,7 @@ Not affiliated with NCEES. All questions are original: written for this app and 
 
 **Body:**
 
-I'm building a study app for the FE Electrical and Computer exam and the web beta is live. 355 original questions with worked explanations, 65 with proper circuit and system diagrams, and timed mock exams in the real exam's proportions. 30 questions free, no sign-up.
+I'm building a study app for the FE Electrical and Computer exam and the web beta is live. 405 original questions with worked explanations, 65 with proper circuit and system diagrams, and timed mock exams in the real exam's proportions. 30 questions free, no sign-up.
 
 https://t0as1.github.io/fe-electrical-prep/
 
@@ -65,7 +65,7 @@ Built by a student, not affiliated with NCEES.
 
 **Body:**
 
-Short version: I'm an ECE student, I built an FE Electrical and Computer practice app, and the beta is free on the web. 355 original questions with explanations, diagrams on the circuit and logic ones, timed mock exams, and a progress robot that levels up as you go.
+Short version: I'm an ECE student, I built an FE Electrical and Computer practice app, and the beta is free on the web. 405 original questions with explanations, diagrams on the circuit and logic ones, timed mock exams, and a progress robot that levels up as you go.
 
 https://t0as1.github.io/fe-electrical-prep/
 
@@ -73,13 +73,13 @@ Thirty questions are free with no account. If you try it, tell me what's confusi
 
 ## Discord (short)
 
-Hey all, I built a free FE Electrical practice app and the web beta is up: 355 original questions with worked explanations, diagrams, timed mock exams in exam proportions. 30 free, no sign-up: https://t0as1.github.io/fe-electrical-prep/ — if anything looks wrong hit "Report a problem" under the explanation or tell me here. Looking for honest feedback before the app store release.
+Hey all, I built a free FE Electrical practice app and the web beta is up: 405 original questions with worked explanations, diagrams, timed mock exams in exam proportions. 30 free, no sign-up: https://t0as1.github.io/fe-electrical-prep/ — if anything looks wrong hit "Report a problem" under the explanation or tell me here. Looking for honest feedback before the app store release.
 
 ## LinkedIn
 
 I've been building something on the side: a practice app for the FE Electrical and Computer exam.
 
-Today the web beta is live. 355 original questions across all 17 areas of the exam, each with a worked explanation; 65 with proper circuit, logic and control-system diagrams; and timed mock exams that match the real exam's proportions and pace.
+Today the web beta is live. 405 original questions across all 17 areas of the exam, each with a worked explanation; 65 with proper circuit, logic and control-system diagrams; and timed mock exams that match the real exam's proportions and pace.
 
 It's built with Expo and React Native, deploys as a static site, and every diagram is drawn in code from a small Python library I wrote so the bank can grow without an illustrator.
 
@@ -89,7 +89,7 @@ If you've taken the FE, or you're preparing for it, I'd value your feedback on t
 
 ## University groups (WhatsApp, Telegram)
 
-Built an app for the FE exam (the US engineering licensing exam, first step toward PE). Free web beta, 355 questions with explanations and diagrams, timed mock exams. Try it and roast it, I need bugs and wrong answers before I release it properly: https://t0as1.github.io/fe-electrical-prep/
+Built an app for the FE exam (the US engineering licensing exam, first step toward PE). Free web beta, 405 questions with explanations and diagrams, timed mock exams. Try it and roast it, I need bugs and wrong answers before I release it properly: https://t0as1.github.io/fe-electrical-prep/
 
 ## Replying to feedback
 
