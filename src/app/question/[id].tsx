@@ -1,7 +1,7 @@
 import { Stack, router, useLocalSearchParams } from 'expo-router';
 import Head from 'expo-router/head';
 import { useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Linking, Platform, StyleSheet, Text, View } from 'react-native';
 
 import type { Metadata } from 'expo-router/server';
 
@@ -13,10 +13,21 @@ import { Robot } from '@/game/Robot';
 import { levelForXp, stageForLevel } from '@/game/rules';
 import { useEntitlement } from '@/pro/entitlements';
 import { equippedCosmetics, recordAnswer, useProgress, type Gain } from '@/store/progress';
-import { spacing, usePalette } from '@/theme';
-import { Badge, Button, Card, Meta, Row, Screen } from '@/ui';
+import { display, spacing, usePalette } from '@/theme';
+import { Badge, Button, Card, Kbd, Meta, Row, Screen, TextLink } from '@/ui';
 import { Figure } from '@/ui/Figure';
 import { LETTERS, Options } from '@/ui/Options';
+import { RichText } from '@/ui/RichText';
+import { useKeys } from '@/ui/useKeys';
+
+/** A prefilled GitHub issue for a question someone thinks is wrong. */
+export function reportUrl(question: Question): string {
+  const title = encodeURIComponent(`Question ${question.id}: `);
+  const body = encodeURIComponent(
+    `Question: https://t0as1.github.io/fe-electrical-prep/question/${question.id}\n\nWhat looks wrong (the answer, the explanation, a figure, a typo)?\n\n`,
+  );
+  return `https://github.com/T0as1/fe-electrical-prep/issues/new?title=${title}&body=${body}&labels=question`;
+}
 
 /**
  * One question in practice. Pick an option and the explanation appears; the
@@ -40,7 +51,7 @@ export function generateMetadata(_request: undefined, params: Record<string, str
 }
 
 export default function QuestionScreen() {
-  const { id, picked: pickedParam } = useLocalSearchParams<{ id: string; picked?: string }>();
+  const { id, picked: pickedParam, mode } = useLocalSearchParams<{ id: string; picked?: string; mode?: string }>();
   const question = questionById(id);
   if (!question) {
     return (
@@ -51,10 +62,26 @@ export default function QuestionScreen() {
   }
   // Keyed on the question and the review pick, so moving to the next question starts with a clean slate.
   const reviewPick = pickedParam === undefined ? null : pickedParam === '' ? -1 : Number(pickedParam);
-  return <QuestionView key={`${question.id}:${pickedParam ?? ''}`} question={question} reviewPick={reviewPick} />;
+  return (
+    <QuestionView
+      key={`${question.id}:${pickedParam ?? ''}`}
+      question={question}
+      reviewPick={reviewPick}
+      wrongOnly={mode === 'wrong'}
+    />
+  );
 }
 
-function QuestionView({ question, reviewPick }: { question: Question; reviewPick: number | null }) {
+function QuestionView({
+  question,
+  reviewPick,
+  wrongOnly,
+}: {
+  question: Question;
+  reviewPick: number | null;
+  /** Opened from an area's "wrong" filter: Next moves to the next question answered wrong before. */
+  wrongOnly: boolean;
+}) {
   const palette = usePalette();
   const { pro } = useEntitlement();
   const progress = useProgress();
@@ -65,7 +92,9 @@ function QuestionView({ question, reviewPick }: { question: Question; reviewPick
   const siblings = questionsInArea(question.area);
   const position = siblings.findIndex((q) => q.id === question.id);
   const locked = !pro && !isFreeQuestion(question.id);
-  const next = siblings.slice(position + 1).find((q) => pro || isFreeQuestion(q.id));
+  const next = siblings
+    .slice(position + 1)
+    .find((q) => (pro || isFreeQuestion(q.id)) && (!wrongOnly || progress.answers[q.id]?.correct === false));
   const reviewing = reviewPick !== null;
   const answered = picked !== null;
   const previous = progress.answers[question.id];
@@ -82,8 +111,29 @@ function QuestionView({ question, reviewPick }: { question: Question; reviewPick
   const goNext = () => {
     if (!next) return;
     setPicked(null);
-    router.replace({ pathname: '/question/[id]', params: { id: next.id } });
+    router.replace({
+      pathname: '/question/[id]',
+      params: wrongOnly ? { id: next.id, mode: 'wrong' } : { id: next.id },
+    });
   };
+
+  // Web keyboard shortcuts: A to D (or 1 to 4) answer, Enter or the right arrow moves on.
+  const canPick = !locked && !answered;
+  const pickKey = (i: 0 | 1 | 2 | 3) => (canPick ? () => choose(i) : undefined);
+  const nextKey = answered && !reviewing && next ? goNext : undefined;
+  useKeys({
+    a: pickKey(0),
+    b: pickKey(1),
+    c: pickKey(2),
+    d: pickKey(3),
+    '1': pickKey(0),
+    '2': pickKey(1),
+    '3': pickKey(2),
+    '4': pickKey(3),
+    enter: nextKey,
+    arrowright: nextKey,
+    n: nextKey,
+  });
 
   if (locked) {
     return (
@@ -126,7 +176,7 @@ function QuestionView({ question, reviewPick }: { question: Question; reviewPick
             />
           )}
         </Row>
-        <Text style={[styles.stem, { color: palette.text }]}>{question.stem}</Text>
+        <RichText style={[styles.stem, { color: palette.text }]}>{question.stem}</RichText>
         {question.figure && <Figure figure={question.figure} />}
 
         <Options
@@ -173,15 +223,40 @@ function QuestionView({ question, reviewPick }: { question: Question; reviewPick
                     : `Not quite. The answer is ${LETTERS[question.answer]}.`}
               </Text>
             </Row>
-            <Text style={[styles.body, { color: palette.text }]}>{question.explanation}</Text>
+            <RichText style={[styles.body, { color: palette.text }]}>{question.explanation}</RichText>
             <Meta>Reference Handbook: {question.handbook}</Meta>
+            <Row style={styles.reportRow}>
+              <Meta style={styles.flex}>
+                Difficulty {'●'.repeat(question.difficulty)}
+                {'○'.repeat(3 - question.difficulty)}
+              </Meta>
+              <TextLink label="Report a problem" onPress={() => Linking.openURL(reportUrl(question))} />
+            </Row>
           </Card>
         )}
 
-        {answered && !reviewing && next && <Button title="Next question" onPress={goNext} />}
+        {answered && !reviewing && next && (
+          <Button title={wrongOnly ? 'Next wrong one' : 'Next question'} onPress={goNext} />
+        )}
+        {Platform.OS === 'web' && !reviewing && (
+          <Row style={styles.keys}>
+            <Meta>Keys:</Meta>
+            <Kbd>A</Kbd>
+            <Kbd>B</Kbd>
+            <Kbd>C</Kbd>
+            <Kbd>D</Kbd>
+            <Meta>answer ·</Meta>
+            <Kbd>Enter</Kbd>
+            <Meta>next</Meta>
+          </Row>
+        )}
         {answered && !reviewing && !next && (
           <View style={styles.doneBox}>
-            <Meta style={styles.done}>That was the last open question in this area.</Meta>
+            <Meta style={styles.done}>
+              {wrongOnly
+                ? 'That was the last one you had wrong here.'
+                : 'That was the last open question in this area.'}
+            </Meta>
             <Button title="Back to areas" kind="secondary" onPress={() => router.dismissTo('/')} />
           </View>
         )}
@@ -196,8 +271,10 @@ const styles = StyleSheet.create({
   topRow: { justifyContent: 'space-between', flexWrap: 'wrap' },
   topic: { textTransform: 'capitalize' },
   stem: { fontSize: 18, lineHeight: 27 },
-  verdict: { fontSize: 16, fontWeight: '700' },
+  verdict: { fontSize: 16, ...display('700') },
   body: { fontSize: 15, lineHeight: 23 },
+  reportRow: { justifyContent: 'space-between', marginTop: spacing.xs },
+  keys: { justifyContent: 'center', flexWrap: 'wrap', gap: 6 },
   doneBox: { gap: spacing.s },
   done: { textAlign: 'center' },
 });

@@ -89,3 +89,18 @@ export const monospace = Platform.select({
   android: 'monospace',
   default: 'ui-monospace, Menlo, monospace',
 });
+
+/**
+ * The display face for titles, headings and big numbers: Space Grotesk,
+ * self-hosted on the web (see +html.tsx). The native apps use the system
+ * font until the font is bundled with the expo-font plugin for the stores.
+ */
+export const displayFont = Platform.select({
+  web: "'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+  default: undefined,
+});
+
+/** Style for display text at a given weight; the family is only set where the font exists. */
+export function display(weight: '500' | '700' = '700'): { fontFamily?: string; fontWeight: '500' | '700' } {
+  return displayFont ? { fontFamily: displayFont, fontWeight: weight } : { fontWeight: weight };
+}

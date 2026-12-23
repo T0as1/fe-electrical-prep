@@ -2,13 +2,48 @@ import { router } from 'expo-router';
 import type { Metadata } from 'expo-router/server';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { FREE_TOTAL } from '@/data/areas';
-import { QUESTIONS, SHOWS_DRAFTS, countsByArea, type AreaCount } from '@/data/bank';
+import { AREA_BY_ID, FREE_TOTAL, type AreaId } from '@/data/areas';
+import {
+  QUESTIONS,
+  SHOWS_DRAFTS,
+  countsByArea,
+  isFreeQuestion,
+  questionById,
+  questionsInArea,
+  type AreaCount,
+} from '@/data/bank';
 import { GameCard } from '@/game/GameCard';
 import { useEntitlement } from '@/pro/entitlements';
-import { overallProgress, progressByArea, useProgress } from '@/store/progress';
-import { spacing, usePalette } from '@/theme';
+import { overallProgress, progressByArea, useProgress, type Progress } from '@/store/progress';
+import { display, spacing, usePalette } from '@/theme';
 import { Badge, Button, Heading, Meta, ProgressBar, Row, Screen, Title } from '@/ui';
+
+/** Where to pick up: the next open, unanswered question in the area practised most recently. */
+function continuePoint(
+  progress: Progress,
+  pro: boolean,
+): { areaId: AreaId; questionId: string; done: number; open: number } | null {
+  let latest: { id: string; at: string } | null = null;
+  for (const [id, a] of Object.entries(progress.answers)) {
+    if (!latest || a.at > latest.at) latest = { id, at: a.at };
+  }
+  const areaId = latest ? questionById(latest.id)?.area : undefined;
+  const order: AreaId[] = areaId ? [areaId] : [];
+  for (const a of countsByArea()) if (a.area.id !== areaId) order.push(a.area.id);
+  for (const candidate of order) {
+    const open = questionsInArea(candidate).filter((q) => pro || isFreeQuestion(q.id));
+    const next = open.find((q) => !progress.answers[q.id]);
+    if (next) {
+      return {
+        areaId: candidate,
+        questionId: next.id,
+        done: open.length - open.filter((q) => !progress.answers[q.id]).length,
+        open: open.length,
+      };
+    }
+  }
+  return null;
+}
 
 export function generateMetadata(): Metadata {
   return {
@@ -27,6 +62,7 @@ export default function HomeScreen() {
   const counts = countsByArea();
   const accuracy = overall.answered ? Math.round((overall.correct / overall.answered) * 100) : null;
   const lastExam = progress.exams[0];
+  const resume = continuePoint(progress, pro);
 
   return (
     <Screen>
@@ -46,8 +82,26 @@ export default function HomeScreen() {
 
       <GameCard progress={progress} />
 
+      {resume && (
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => router.push({ pathname: '/question/[id]', params: { id: resume.questionId } })}
+          style={({ pressed }) => [styles.resume, { backgroundColor: palette.accent, opacity: pressed ? 0.85 : 1 }]}
+        >
+          <View style={styles.flex}>
+            <Text style={[styles.resumeTitle, display('700'), { color: palette.onAccent }]}>
+              {overall.answered === 0 ? 'Start practising' : 'Continue'}
+            </Text>
+            <Text style={[styles.resumeMeta, { color: palette.onAccent }]}>
+              {AREA_BY_ID[resume.areaId].name} · {resume.done} of {resume.open} done
+            </Text>
+          </View>
+          <Text style={[styles.resumeArrow, { color: palette.onAccent }]}>→</Text>
+        </Pressable>
+      )}
+
       <Row style={styles.actions}>
-        <Button title="Mock exam" onPress={() => router.push('/exam')} style={styles.flex} />
+        <Button title="Mock exam" kind="secondary" onPress={() => router.push('/exam')} style={styles.flex} />
         {!pro && <Button title="Get Pro" kind="secondary" onPress={() => router.push('/pro')} style={styles.flex} />}
       </Row>
       <Meta>
@@ -133,6 +187,16 @@ function AreaRow({
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   hero: { gap: spacing.s },
+  resume: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.m,
+    padding: spacing.m,
+    borderRadius: 14,
+  },
+  resumeTitle: { fontSize: 18, lineHeight: 24 },
+  resumeMeta: { fontSize: 14, lineHeight: 20, opacity: 0.9 },
+  resumeArrow: { fontSize: 26, ...display('700') },
   between: { justifyContent: 'space-between' },
   actions: { marginTop: spacing.xs },
   sectionTitle: { marginTop: spacing.s },

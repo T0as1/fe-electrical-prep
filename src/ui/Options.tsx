@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Animated, Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { spacing, tint, usePalette } from '@/theme';
+import { display, spacing, tint, usePalette } from '@/theme';
+import { RichText } from './RichText';
 
 export const LETTERS = ['A', 'B', 'C', 'D'] as const;
 
@@ -74,8 +75,8 @@ export function Options({
                 { borderColor: border, backgroundColor: background, opacity: pressed && !disabled ? 0.7 : 1 },
               ]}
             >
-              <Text style={[styles.letter, { color: letterColor }]}>{LETTERS[index]}</Text>
-              <Text style={[styles.optionText, { color: palette.text }]}>{option}</Text>
+              <Text style={[styles.letter, display('700'), { color: letterColor }]}>{LETTERS[index]}</Text>
+              <RichText style={[styles.optionText, { color: palette.text }]}>{option}</RichText>
             </Pressable>
           </Animated.View>
         );
@@ -94,6 +95,6 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     borderWidth: 1.5,
   },
-  letter: { fontSize: 16, fontWeight: '800', width: 18, lineHeight: 22 },
+  letter: { fontSize: 17, width: 20, lineHeight: 22 },
   optionText: { flex: 1, fontSize: 16, lineHeight: 22 },
 });

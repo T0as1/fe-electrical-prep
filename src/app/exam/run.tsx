@@ -6,10 +6,12 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AREA_BY_ID } from '@/data/areas';
 import { questionById } from '@/data/bank';
 import { finishExam, goTo, pick, secondsLeft, toggleFlag, useExamSession, type ExamSession } from '@/exam/session';
-import { MAX_CONTENT_WIDTH, monospace, spacing, tint, usePalette } from '@/theme';
-import { Button, Meta } from '@/ui';
+import { MAX_CONTENT_WIDTH, display, monospace, spacing, tint, usePalette } from '@/theme';
+import { Button, Kbd, Meta } from '@/ui';
 import { Figure } from '@/ui/Figure';
 import { Options } from '@/ui/Options';
+import { RichText } from '@/ui/RichText';
+import { useKeys } from '@/ui/useKeys';
 
 export default function ExamRunScreen() {
   const palette = usePalette();
@@ -41,6 +43,26 @@ export default function ExamRunScreen() {
   useEffect(() => {
     if (session && left === 0) submit(session, true);
   }, [session, left]);
+
+  // Web keyboard shortcuts: A to D pick (again to clear), arrows move, F flags.
+  const current = session?.current ?? 0;
+  const count = session?.questionIds.length ?? 0;
+  const pickKey = (i: 0 | 1 | 2 | 3) =>
+    session && !showGrid ? () => pick(current, session.picks[current] === i ? null : i) : undefined;
+  useKeys({
+    a: pickKey(0),
+    b: pickKey(1),
+    c: pickKey(2),
+    d: pickKey(3),
+    '1': pickKey(0),
+    '2': pickKey(1),
+    '3': pickKey(2),
+    '4': pickKey(3),
+    arrowright: session && current < count - 1 ? () => goTo(current + 1) : undefined,
+    arrowleft: session && current > 0 ? () => goTo(current - 1) : undefined,
+    f: session && !showGrid ? () => toggleFlag(current) : undefined,
+    escape: showGrid ? () => setShowGrid(false) : undefined,
+  });
 
   if (!session) return null;
 
@@ -140,7 +162,7 @@ export default function ExamRunScreen() {
               </Text>
             </Pressable>
           </View>
-          <Text style={[styles.stem, { color: palette.text }]}>{question.stem}</Text>
+          <RichText style={[styles.stem, { color: palette.text }]}>{question.stem}</RichText>
           {question.figure && <Figure figure={question.figure} />}
           <Options
             options={question.options}
@@ -150,6 +172,20 @@ export default function ExamRunScreen() {
             onPick={(i) => pick(index, session.picks[index] === i ? null : i)}
           />
           <Meta>Tap your choice again to clear it.</Meta>
+          {Platform.OS === 'web' && (
+            <View style={styles.keys}>
+              <Meta>Keys:</Meta>
+              <Kbd>A</Kbd>
+              <Meta>to</Meta>
+              <Kbd>D</Kbd>
+              <Meta>answer ·</Meta>
+              <Kbd>←</Kbd>
+              <Kbd>→</Kbd>
+              <Meta>move ·</Meta>
+              <Kbd>F</Kbd>
+              <Meta>flag</Meta>
+            </View>
+          )}
         </ScrollView>
       )}
 
@@ -202,7 +238,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.m,
     paddingVertical: spacing.s,
   },
-  counter: { fontSize: 17, fontWeight: '700' },
+  counter: { fontSize: 17, ...display('700') },
   clock: { fontSize: 20, fontWeight: '700', letterSpacing: 1 },
   submit: { paddingVertical: 8, paddingHorizontal: 14, borderRadius: 10 },
   submitText: { fontWeight: '700' },
@@ -224,6 +260,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   stem: { fontSize: 18, lineHeight: 27 },
+  keys: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 6 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.s },
   cell: { width: 48, height: 44, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
   cellText: { fontSize: 15, fontWeight: '700' },

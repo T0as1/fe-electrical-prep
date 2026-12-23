@@ -2,7 +2,7 @@ import { Link, Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { Pressable, StyleSheet, Text } from 'react-native';
 
-import { usePalette } from '@/theme';
+import { displayFont, usePalette } from '@/theme';
 
 export default function RootLayout() {
   const palette = usePalette();
@@ -17,7 +17,7 @@ export default function RootLayout() {
         screenOptions={{
           headerStyle: { backgroundColor: palette.card },
           headerTintColor: palette.text,
-          headerTitleStyle: { fontWeight: '600' },
+          headerTitleStyle: { fontWeight: '700', fontFamily: displayFont },
           headerShadowVisible: false,
           contentStyle: { backgroundColor: palette.background },
           headerBackButtonDisplayMode: 'minimal',

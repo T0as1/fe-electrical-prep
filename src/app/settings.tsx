@@ -34,11 +34,14 @@ export default function SettingsScreen() {
     ]);
   };
 
+  /** By email once a support address exists; until then a prefilled GitHub issue. */
   const report = () => {
-    if (!email) return;
     const subject = encodeURIComponent('FE Electrical Exam Prep: a problem with a question');
     const body = encodeURIComponent('Question id (shown at the top of the question):\n\nWhat is wrong:\n');
-    void Linking.openURL(`mailto:${email}?subject=${subject}&body=${body}`);
+    const url = email
+      ? `mailto:${email}?subject=${subject}&body=${body}`
+      : `https://github.com/T0as1/fe-electrical-prep/issues/new?title=${encodeURIComponent('Question ')}&body=${body}&labels=question`;
+    void Linking.openURL(url);
   };
 
   return (
@@ -78,8 +81,12 @@ export default function SettingsScreen() {
 
       <Card>
         <Heading>Contact and legal</Heading>
-        <Button title="Report a problem with a question" kind="secondary" onPress={report} disabled={!email} />
-        {!email && <Meta>A contact address is on its way; until then, use the issue tracker on GitHub.</Meta>}
+        <Button title="Report a problem with a question" kind="secondary" onPress={report} />
+        <Meta>
+          {email
+            ? `Opens an email to ${email}.`
+            : 'Opens a prefilled issue on GitHub (a GitHub account is needed). Every question also has a "Report a problem" link under its explanation.'}
+        </Meta>
         <Button title="Privacy policy" kind="secondary" onPress={() => void Linking.openURL(PRIVACY_URL)} />
         <Button
           title="Source and issue tracker on GitHub"
