@@ -23,7 +23,7 @@ export default function SettingsScreen() {
   const version = Constants.expoConfig?.version ?? '0.1.0';
 
   const confirmReset = () => {
-    const message = `This clears ${answered} saved answers and ${progress.exams.length} exam results on this device. It does not touch a Pro key.`;
+    const message = `This clears ${answered} saved answers, ${progress.exams.length} exam results, your XP, streak and the robot's unlocks on this device. It does not touch a Pro key.`;
     if (Platform.OS === 'web') {
       if (window.confirm(message)) resetProgress();
       return;

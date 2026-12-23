@@ -1,4 +1,5 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { useState } from 'react';
+import { Animated, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { spacing, tint, usePalette } from '@/theme';
 
@@ -9,7 +10,8 @@ export const LETTERS = ['A', 'B', 'C', 'D'] as const;
  *
  * In practice (`reveal` true) the right answer turns green and a wrong pick
  * turns red as soon as one is chosen. In an exam (`reveal` false) the pick is
- * only highlighted, and can be changed until the exam is submitted.
+ * only highlighted, and can be changed until the exam is submitted. The
+ * picked option pops a little, so a tap feels like it landed.
  */
 export function Options({
   options,
@@ -27,6 +29,18 @@ export function Options({
   disabled?: boolean;
 }) {
   const palette = usePalette();
+  const scales = useState(() => [0, 1, 2, 3].map(() => new Animated.Value(1)))[0];
+
+  const press = (index: 0 | 1 | 2 | 3) => {
+    const scale = scales[index];
+    scale.setValue(1);
+    Animated.sequence([
+      Animated.timing(scale, { toValue: 0.97, duration: 70, useNativeDriver: true }),
+      Animated.spring(scale, { toValue: 1, friction: 4, tension: 120, useNativeDriver: true }),
+    ]).start();
+    onPick(index);
+  };
+
   return (
     <View style={styles.options}>
       {options.map((option, index) => {
@@ -49,20 +63,21 @@ export function Options({
           letterColor = palette.accent;
         }
         return (
-          <Pressable
-            key={LETTERS[index]}
-            accessibilityRole="radio"
-            accessibilityState={{ selected: isPicked, disabled }}
-            disabled={disabled}
-            onPress={() => onPick(index as 0 | 1 | 2 | 3)}
-            style={({ pressed }) => [
-              styles.option,
-              { borderColor: border, backgroundColor: background, opacity: pressed && !disabled ? 0.7 : 1 },
-            ]}
-          >
-            <Text style={[styles.letter, { color: letterColor }]}>{LETTERS[index]}</Text>
-            <Text style={[styles.optionText, { color: palette.text }]}>{option}</Text>
-          </Pressable>
+          <Animated.View key={LETTERS[index]} style={{ transform: [{ scale: scales[index] }] }}>
+            <Pressable
+              accessibilityRole="radio"
+              accessibilityState={{ selected: isPicked, disabled }}
+              disabled={disabled}
+              onPress={() => press(index as 0 | 1 | 2 | 3)}
+              style={({ pressed }) => [
+                styles.option,
+                { borderColor: border, backgroundColor: background, opacity: pressed && !disabled ? 0.7 : 1 },
+              ]}
+            >
+              <Text style={[styles.letter, { color: letterColor }]}>{LETTERS[index]}</Text>
+              <Text style={[styles.optionText, { color: palette.text }]}>{option}</Text>
+            </Pressable>
+          </Animated.View>
         );
       })}
     </View>

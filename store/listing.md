@@ -35,6 +35,9 @@ Pick an area, answer, and see the explanation immediately. Your progress by area
 MOCK EXAMS
 Timed exams of 20, 55 or 110 questions, drawn from the areas in exam proportions, with results by area at the end and a review of every question you missed.
 
+YOUR ROBOT
+Every answer earns XP. Level up and your robot gets built, part by part: arms, an antenna, legs, a jet pack. Keep a daily streak, master areas and pass mock exams to unlock paint, hats and extras for it. The game stays out of your way: it rewards practice, it never interrupts it.
+
 WORKS OFFLINE, NO ACCOUNT
 The whole bank is on your phone. No sign-up, no email, nothing to remember. Progress is saved on your device.
 

@@ -43,6 +43,10 @@ To look at it in a browser instead: `npx expo start --web`.
 
 Store purchases (RevenueCat) need a development build, not Expo Go; that comes with `npx eas-cli@latest build --platform android --profile development`.
 
+## The game layer
+
+Everything in `src/game/` is a pure function of the saved progress, so nothing can drift from the answers themselves. Answers earn XP (10, 15 when right, 25 for a first-try right answer; mock exams 2 a question plus 50 for a pass); levels need 100, 250, 450, 700… XP (`xpForLevel`); the robot gains a build stage at levels 1, 3, 6, 10 and 15; a day with 5+ answers counts toward the streak; an area shows up to five mastery stars from coverage and accuracy; achievements unlock cosmetics (paint, hats, faces, extras) for the robot, which is drawn from layered SVG parts in `Robot.tsx`. Numbers live in `rules.ts` and are the place to tune.
+
 ## Free, Pro and payments
 
 Free: the first few questions of every area (`free` in `src/data/areas.json`, 30 in all) and a 20-question mini exam drawn from them. Pro: the whole bank and exams of 55 and 110 questions.
@@ -62,6 +66,7 @@ src/app/                     screens (Expo Router: one file per screen)
   exam/index.tsx             pick an exam size; past exams
   exam/run.tsx               the timed exam
   exam/result/[id].tsx       score, results by area, review every question
+  robot.tsx                  the robot: level, upgrades, cosmetics, achievements
   pro.tsx                    plans, license key
   settings.tsx               about, reset, privacy, contact
 src/data/areas.json          the 17 exam areas, official ranges, bank targets, free counts
@@ -69,6 +74,7 @@ src/data/bank/questions.json the question bank
 src/data/types.ts            the question record, documented
 src/data/bank.ts             loads the bank (drafts in development and in the web beta)
 src/exam/                    exam generator (exam proportions, timing) and the in-progress session
+src/game/                    XP, levels, streaks, mastery, achievements, cosmetics (rules.ts); the robot (Robot.tsx)
 src/pro/                     free/Pro entitlements, Polar license keys, config.json
 src/store/                   progress saved on the device (AsyncStorage; localStorage on the web)
 src/ui/                      shared components: Screen, Card, Button, Options, ProgressBar

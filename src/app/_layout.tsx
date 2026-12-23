@@ -35,6 +35,7 @@ export default function RootLayout() {
         <Stack.Screen name="exam/index" options={{ title: 'Mock exam', ...inner }} />
         <Stack.Screen name="exam/run" options={{ title: 'Exam', headerShown: false, gestureEnabled: false }} />
         <Stack.Screen name="exam/result/[id]" options={{ title: 'Results', ...inner }} />
+        <Stack.Screen name="robot" options={{ title: 'Your robot', ...inner }} />
         <Stack.Screen name="pro" options={{ title: 'Pro', ...inner }} />
         <Stack.Screen name="settings" options={{ title: 'Settings', ...inner }} />
       </Stack>
@@ -42,7 +43,7 @@ export default function RootLayout() {
   );
 }
 
-function HeaderLink({ href, label }: { href: '/' | '/settings' | '/pro'; label: string }) {
+function HeaderLink({ href, label }: { href: '/' | '/settings' | '/pro' | '/robot'; label: string }) {
   const palette = usePalette();
   return (
     <Link href={href} asChild>

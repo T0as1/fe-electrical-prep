@@ -3,9 +3,12 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { AREA_BY_ID } from '@/data/areas';
 import { questionById } from '@/data/bank';
-import { useProgress, useProgressLoaded } from '@/store/progress';
+import { CountUp } from '@/game/Feedback';
+import { Robot } from '@/game/Robot';
+import { levelForXp, stageForLevel } from '@/game/rules';
+import { equippedCosmetics, examXp, useProgress, useProgressLoaded } from '@/store/progress';
 import { spacing, usePalette } from '@/theme';
-import { Button, Card, Heading, Meta, ProgressBar, Row, Screen, Title } from '@/ui';
+import { Button, Card, Heading, Meta, ProgressBar, Row, Screen } from '@/ui';
 import { LETTERS } from '@/ui/Options';
 
 export default function ExamResultScreen() {
@@ -34,16 +37,23 @@ export default function ExamResultScreen() {
       <Card>
         <Meta>{timedOut === '1' ? 'Time ran out, so the exam was submitted as it stood.' : 'Exam submitted.'}</Meta>
         <Row style={styles.scoreRow}>
-          <Title style={{ color: verdictColor }}>{pct}%</Title>
+          <CountUp to={pct} style={[styles.pct, { color: verdictColor }]} />
           <View style={styles.flex}>
             <Heading>
               {exam.correct} of {total} correct
             </Heading>
             <Meta>
               {blank ? `${blank} left blank · ` : ''}
-              {minutes} min of {Math.round(exam.allowedSeconds / 60)} used
+              {minutes} min of {Math.round(exam.allowedSeconds / 60)} used · +{exam.xp ?? examXp(exam)} XP
             </Meta>
           </View>
+          <Robot
+            stage={stageForLevel(levelForXp(progress.xp))}
+            cosmetics={equippedCosmetics(progress)}
+            size={64}
+            mood={pct >= 70 ? 'happy' : 'sad'}
+            animate={false}
+          />
         </Row>
         <Meta>
           {pct >= 70
@@ -120,6 +130,7 @@ export default function ExamResultScreen() {
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   scoreRow: { gap: spacing.m },
+  pct: { fontSize: 34, fontWeight: '800', letterSpacing: -0.5, minWidth: 86 },
   between: { justifyContent: 'space-between' },
   areaRow: { gap: spacing.xs, paddingVertical: spacing.xs },
   areaName: { fontSize: 14, fontWeight: '600', flex: 1 },

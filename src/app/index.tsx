@@ -4,10 +4,11 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { FREE_TOTAL } from '@/data/areas';
 import { QUESTIONS, SHOWS_DRAFTS, countsByArea, type AreaCount } from '@/data/bank';
+import { GameCard } from '@/game/GameCard';
 import { useEntitlement } from '@/pro/entitlements';
 import { overallProgress, progressByArea, useProgress } from '@/store/progress';
 import { spacing, usePalette } from '@/theme';
-import { Badge, Button, Card, Heading, Meta, ProgressBar, Row, Screen, Title } from '@/ui';
+import { Badge, Button, Heading, Meta, ProgressBar, Row, Screen, Title } from '@/ui';
 
 export function generateMetadata(): Metadata {
   return {
@@ -43,25 +44,17 @@ export default function HomeScreen() {
         )}
       </View>
 
-      <Card>
-        <Row style={styles.between}>
-          <Heading>Your progress</Heading>
-          <Meta>
-            {overall.answered} of {overall.total} answered
-          </Meta>
-        </Row>
-        <ProgressBar value={overall.total ? overall.answered / overall.total : 0} />
-        <Meta>
-          {accuracy === null
-            ? 'Answer a few questions and your accuracy shows up here.'
-            : `${accuracy}% correct so far.`}
-          {lastExam && ` Last mock exam: ${lastExam.correct} of ${lastExam.questionIds.length}.`}
-        </Meta>
-        <Row style={styles.actions}>
-          <Button title="Mock exam" onPress={() => router.push('/exam')} style={styles.flex} />
-          {!pro && <Button title="Get Pro" kind="secondary" onPress={() => router.push('/pro')} style={styles.flex} />}
-        </Row>
-      </Card>
+      <GameCard progress={progress} />
+
+      <Row style={styles.actions}>
+        <Button title="Mock exam" onPress={() => router.push('/exam')} style={styles.flex} />
+        {!pro && <Button title="Get Pro" kind="secondary" onPress={() => router.push('/pro')} style={styles.flex} />}
+      </Row>
+      <Meta>
+        {overall.answered} of {overall.total} questions answered
+        {accuracy === null ? '' : ` · ${accuracy}% correct`}
+        {lastExam ? ` · last mock exam ${lastExam.correct} of ${lastExam.questionIds.length}` : ''}
+      </Meta>
 
       <Heading style={styles.sectionTitle}>Practice by area</Heading>
       <View style={styles.list}>
@@ -72,6 +65,7 @@ export default function HomeScreen() {
             pro={pro}
             answered={byArea.get(item.area.id)?.answered ?? 0}
             correct={byArea.get(item.area.id)?.correct ?? 0}
+            stars={byArea.get(item.area.id)?.stars ?? 0}
           />
         ))}
       </View>
@@ -85,11 +79,13 @@ function AreaRow({
   pro,
   answered,
   correct,
+  stars,
 }: {
   item: AreaCount;
   pro: boolean;
   answered: number;
   correct: number;
+  stars: number;
 }) {
   const palette = usePalette();
   const { area, count, free } = item;
@@ -109,9 +105,15 @@ function AreaRow({
       ]}
     >
       <View style={styles.rowText}>
-        <Text style={[styles.rowTitle, { color: palette.text }]}>
-          {area.number}. {area.name}
-        </Text>
+        <Row style={styles.between}>
+          <Text style={[styles.rowTitle, { color: palette.text }]}>
+            {area.number}. {area.name}
+          </Text>
+          <Text style={[styles.stars, { color: stars ? palette.warn : palette.border }]}>
+            {'★'.repeat(stars)}
+            {'☆'.repeat(5 - stars)}
+          </Text>
+        </Row>
         <Meta>
           {area.range[0]} to {area.range[1]} on the exam · {count} questions
           {pro ? '' : ` · ${open} free`}
@@ -143,7 +145,8 @@ const styles = StyleSheet.create({
     borderWidth: StyleSheet.hairlineWidth,
   },
   rowText: { flex: 1, gap: spacing.xs },
-  rowTitle: { fontSize: 16, fontWeight: '600' },
+  rowTitle: { fontSize: 16, fontWeight: '600', flex: 1 },
+  stars: { fontSize: 13, letterSpacing: 1 },
   rowBar: { marginTop: spacing.xs, height: 5 },
   chevron: { fontSize: 22, marginLeft: spacing.s },
   footer: { textAlign: 'center', marginTop: spacing.m },

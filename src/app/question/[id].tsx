@@ -8,8 +8,11 @@ import type { Metadata } from 'expo-router/server';
 import { AREA_BY_ID } from '@/data/areas';
 import { QUESTIONS, isFreeQuestion, questionById, questionsInArea } from '@/data/bank';
 import type { Question } from '@/data/types';
+import { XpToast, buzz } from '@/game/Feedback';
+import { Robot } from '@/game/Robot';
+import { levelForXp, stageForLevel } from '@/game/rules';
 import { useEntitlement } from '@/pro/entitlements';
-import { recordAnswer, useProgress } from '@/store/progress';
+import { equippedCosmetics, recordAnswer, useProgress, type Gain } from '@/store/progress';
 import { spacing, usePalette } from '@/theme';
 import { Badge, Button, Card, Meta, Row, Screen } from '@/ui';
 import { LETTERS, Options } from '@/ui/Options';
@@ -55,6 +58,7 @@ function QuestionView({ question, reviewPick }: { question: Question; reviewPick
   const { pro } = useEntitlement();
   const progress = useProgress();
   const [picked, setPicked] = useState<number | null>(reviewPick);
+  const [gain, setGain] = useState<Gain | null>(null);
 
   const area = AREA_BY_ID[question.area];
   const siblings = questionsInArea(question.area);
@@ -67,8 +71,12 @@ function QuestionView({ question, reviewPick }: { question: Question; reviewPick
 
   const choose = (index: 0 | 1 | 2 | 3) => {
     setPicked(index);
-    recordAnswer(question.id, index);
+    const correct = index === question.answer;
+    buzz(correct ? 'correct' : 'wrong');
+    setGain(recordAnswer(question.id, index));
   };
+  const cosmetics = equippedCosmetics(progress);
+  const stage = stageForLevel(levelForXp(progress.xp));
 
   const goNext = () => {
     if (!next) return;
@@ -128,20 +136,41 @@ function QuestionView({ question, reviewPick }: { question: Question; reviewPick
           disabled={answered}
         />
 
+        {answered && gain && !reviewing && (
+          <XpToast
+            gain={gain}
+            correct={picked === question.answer}
+            robotName={progress.robotName}
+            cosmetics={cosmetics}
+          />
+        )}
+
         {answered && (
           <Card>
-            <Text
-              style={[
-                styles.verdict,
-                { color: picked === question.answer ? palette.correct : blankInExam ? palette.warn : palette.wrong },
-              ]}
-            >
-              {picked === question.answer
-                ? 'Correct.'
-                : blankInExam
-                  ? `Left blank in the exam. The answer is ${LETTERS[question.answer]}.`
-                  : `Not quite. The answer is ${LETTERS[question.answer]}.`}
-            </Text>
+            <Row>
+              {!reviewing && (
+                <Robot
+                  stage={stage}
+                  cosmetics={cosmetics}
+                  size={44}
+                  mood={picked === question.answer ? 'happy' : 'sad'}
+                  animate={false}
+                />
+              )}
+              <Text
+                style={[
+                  styles.verdict,
+                  styles.flex,
+                  { color: picked === question.answer ? palette.correct : blankInExam ? palette.warn : palette.wrong },
+                ]}
+              >
+                {picked === question.answer
+                  ? 'Correct.'
+                  : blankInExam
+                    ? `Left blank in the exam. The answer is ${LETTERS[question.answer]}.`
+                    : `Not quite. The answer is ${LETTERS[question.answer]}.`}
+              </Text>
+            </Row>
             <Text style={[styles.body, { color: palette.text }]}>{question.explanation}</Text>
             <Meta>Reference Handbook: {question.handbook}</Meta>
           </Card>
