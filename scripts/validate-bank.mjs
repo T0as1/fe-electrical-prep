@@ -1,0 +1,113 @@
+#!/usr/bin/env node
+/**
+ * Checks src/data/bank/questions.json against the rules in src/data/types.ts
+ * and prints how far each area is from its launch target.
+ *
+ *   npm run validate
+ *
+ * Exits with code 1 if any question breaks a rule, so it can gate a commit
+ * or a build.
+ */
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const areas = JSON.parse(readFileSync(join(root, 'src/data/areas.json'), 'utf8'));
+const bank = JSON.parse(readFileSync(join(root, 'src/data/bank/questions.json'), 'utf8'));
+
+const areaById = new Map(areas.map((a) => [a.id, a]));
+const errors = [];
+const fail = (q, message) => errors.push(`${q?.id ?? '(no id)'}: ${message}`);
+
+if (!Number.isInteger(bank.version) || bank.version < 1) {
+  errors.push('bank.version must be a positive integer');
+}
+if (!Array.isArray(bank.questions)) {
+  errors.push('bank.questions must be an array');
+  report();
+}
+
+const seen = new Set();
+const textFields = ['topic', 'stem', 'explanation', 'handbook'];
+
+for (const q of bank.questions) {
+  if (typeof q.id !== 'string' || !/^[a-z]+-\d{3}$/.test(q.id)) {
+    fail(q, 'id must look like area-001');
+  } else {
+    if (seen.has(q.id)) fail(q, 'duplicate id');
+    seen.add(q.id);
+    if (q.id.split('-')[0] !== q.area) fail(q, `id prefix must match area "${q.area}"`);
+  }
+
+  if (!areaById.has(q.area)) fail(q, `unknown area "${q.area}"`);
+
+  for (const field of textFields) {
+    if (typeof q[field] !== 'string' || q[field].trim().length === 0) {
+      fail(q, `${field} must be a non-empty string`);
+    }
+  }
+  if (typeof q.explanation === 'string' && q.explanation.trim().length < 40) {
+    fail(q, 'explanation is too short to be a worked solution');
+  }
+
+  if (!Array.isArray(q.options) || q.options.length !== 4) {
+    fail(q, 'options must have exactly four entries');
+  } else {
+    if (q.options.some((o) => typeof o !== 'string' || o.trim().length === 0)) {
+      fail(q, 'every option must be a non-empty string');
+    }
+    if (new Set(q.options.map((o) => String(o).trim())).size !== 4) {
+      fail(q, 'options must be distinct');
+    }
+  }
+
+  if (![0, 1, 2, 3].includes(q.answer)) fail(q, 'answer must be 0, 1, 2 or 3');
+  if (![1, 2, 3].includes(q.difficulty)) fail(q, 'difficulty must be 1, 2 or 3');
+
+  if (!['draft', 'approved'].includes(q.status)) {
+    fail(q, 'status must be draft or approved');
+  } else if (q.status === 'approved' && (!q.reviewedBy || !q.reviewedOn)) {
+    fail(q, 'approved questions need reviewedBy and reviewedOn');
+  }
+
+  // The app name, keywords and content never use the exam board's name.
+  const allText = [...textFields.map((f) => q[f]), ...(Array.isArray(q.options) ? q.options : [])]
+    .filter((t) => typeof t === 'string')
+    .join(' ');
+  if (/ncees/i.test(allText)) fail(q, 'question text must not mention NCEES');
+}
+
+report();
+
+function report() {
+  const counts = new Map(areas.map((a) => [a.id, { total: 0, approved: 0 }]));
+  for (const q of bank.questions ?? []) {
+    const c = counts.get(q.area);
+    if (!c) continue;
+    c.total += 1;
+    if (q.status === 'approved') c.approved += 1;
+  }
+
+  console.log(`Bank v${bank.version}: ${bank.questions?.length ?? 0} questions\n`);
+  console.log('area                                          written  approved  launch');
+  let launch = 0;
+  for (const a of areas) {
+    const c = counts.get(a.id);
+    launch += a.launch;
+    console.log(
+      `${String(a.number).padStart(2)}. ${a.name.padEnd(42)} ${String(c.total).padStart(7)} ${String(c.approved).padStart(9)} ${String(a.launch).padStart(7)}`,
+    );
+  }
+  const total = bank.questions?.length ?? 0;
+  const approved = (bank.questions ?? []).filter((q) => q.status === 'approved').length;
+  console.log(`${''.padEnd(46)} ${String(total).padStart(7)} ${String(approved).padStart(9)} ${String(launch).padStart(7)}\n`);
+
+  if (errors.length > 0) {
+    console.error(`${errors.length} problem${errors.length === 1 ? '' : 's'}:`);
+    for (const e of errors) console.error(`  - ${e}`);
+    process.exit(1);
+  }
+  console.log('All questions pass the checks.');
+  process.exit(0);
+}

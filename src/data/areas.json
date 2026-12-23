@@ -1,0 +1,189 @@
+[
+  {
+    "id": "math",
+    "number": 1,
+    "name": "Mathematics",
+    "range": [
+      11,
+      17
+    ],
+    "launch": 33,
+    "month3": 66
+  },
+  {
+    "id": "prob",
+    "number": 2,
+    "name": "Probability and Statistics",
+    "range": [
+      4,
+      6
+    ],
+    "launch": 12,
+    "month3": 24
+  },
+  {
+    "id": "ethics",
+    "number": 3,
+    "name": "Ethics and Professional Practice",
+    "range": [
+      4,
+      6
+    ],
+    "launch": 12,
+    "month3": 24
+  },
+  {
+    "id": "econ",
+    "number": 4,
+    "name": "Engineering Economics",
+    "range": [
+      5,
+      8
+    ],
+    "launch": 15,
+    "month3": 30
+  },
+  {
+    "id": "materials",
+    "number": 5,
+    "name": "Properties of Electrical Materials",
+    "range": [
+      4,
+      6
+    ],
+    "launch": 12,
+    "month3": 24
+  },
+  {
+    "id": "circuits",
+    "number": 6,
+    "name": "Circuit Analysis (DC and AC Steady State)",
+    "range": [
+      11,
+      17
+    ],
+    "launch": 33,
+    "month3": 66
+  },
+  {
+    "id": "linear",
+    "number": 7,
+    "name": "Linear Systems",
+    "range": [
+      5,
+      8
+    ],
+    "launch": 15,
+    "month3": 30
+  },
+  {
+    "id": "signal",
+    "number": 8,
+    "name": "Signal Processing",
+    "range": [
+      5,
+      8
+    ],
+    "launch": 15,
+    "month3": 30
+  },
+  {
+    "id": "electronics",
+    "number": 9,
+    "name": "Electronics",
+    "range": [
+      7,
+      11
+    ],
+    "launch": 21,
+    "month3": 42
+  },
+  {
+    "id": "power",
+    "number": 10,
+    "name": "Power Systems",
+    "range": [
+      8,
+      12
+    ],
+    "launch": 24,
+    "month3": 48
+  },
+  {
+    "id": "em",
+    "number": 11,
+    "name": "Electromagnetics",
+    "range": [
+      4,
+      6
+    ],
+    "launch": 12,
+    "month3": 24
+  },
+  {
+    "id": "controls",
+    "number": 12,
+    "name": "Control Systems",
+    "range": [
+      6,
+      9
+    ],
+    "launch": 18,
+    "month3": 36
+  },
+  {
+    "id": "comms",
+    "number": 13,
+    "name": "Communications",
+    "range": [
+      5,
+      8
+    ],
+    "launch": 15,
+    "month3": 30
+  },
+  {
+    "id": "networks",
+    "number": 14,
+    "name": "Computer Networks",
+    "range": [
+      4,
+      6
+    ],
+    "launch": 12,
+    "month3": 24
+  },
+  {
+    "id": "digital",
+    "number": 15,
+    "name": "Digital Systems",
+    "range": [
+      8,
+      12
+    ],
+    "launch": 24,
+    "month3": 48
+  },
+  {
+    "id": "computer",
+    "number": 16,
+    "name": "Computer Systems",
+    "range": [
+      5,
+      8
+    ],
+    "launch": 15,
+    "month3": 30
+  },
+  {
+    "id": "software",
+    "number": 17,
+    "name": "Software Engineering",
+    "range": [
+      4,
+      6
+    ],
+    "launch": 12,
+    "month3": 24
+  }
+]

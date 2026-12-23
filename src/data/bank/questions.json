@@ -1,0 +1,260 @@
+{
+  "version": 1,
+  "questions": [
+    {
+      "id": "math-001",
+      "area": "math",
+      "topic": "complex numbers",
+      "stem": "The quotient (3 + j4) / (1 − j2) is most nearly:",
+      "options": ["−1 + j2", "1 − j2", "2.2 + j0.4", "−1 − j2"],
+      "answer": 0,
+      "explanation": "Multiply numerator and denominator by the conjugate of the denominator, (1 + j2). Numerator: (3 + j4)(1 + j2) = 3 + j6 + j4 + j²8 = 3 − 8 + j10 = −5 + j10. Denominator: 1² + 2² = 5. The quotient is −1 + j2.",
+      "handbook": "Mathematics, complex numbers (conjugates and division)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math-002",
+      "area": "math",
+      "topic": "differential calculus",
+      "stem": "The maximum value of f(x) = 6x − x² is most nearly:",
+      "options": ["6", "9", "12", "18"],
+      "answer": 1,
+      "explanation": "Set the derivative to zero: f′(x) = 6 − 2x = 0 gives x = 3. The second derivative f″(x) = −2 is negative, so x = 3 is a maximum. f(3) = 18 − 9 = 9.",
+      "handbook": "Mathematics, differential calculus (critical points, second-derivative test)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "prob-001",
+      "area": "prob",
+      "topic": "probability without replacement",
+      "stem": "A box holds 10 resistors, 3 of them defective. Two resistors are drawn at random without replacement. The probability that both are defective is most nearly:",
+      "options": ["0.067", "0.090", "0.100", "0.300"],
+      "answer": 0,
+      "explanation": "The first draw is defective with probability 3/10. Given that, 2 defective resistors remain among 9, so the second is defective with probability 2/9. P = (3/10)(2/9) = 6/90 = 0.067. The option 0.090 is the with-replacement answer, 0.3².",
+      "handbook": "Probability and Statistics, conditional probability and the multiplication rule",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "ethics-001",
+      "area": "ethics",
+      "topic": "codes of ethics",
+      "stem": "During a peer review, an engineer finds a safety flaw in a colleague's design that the client has already approved. The most appropriate first action is to:",
+      "options": [
+        "say nothing, because the client has approved the design",
+        "notify the colleague and the employer, document the concern, and see that the flaw is corrected before the design is built",
+        "correct the drawings quietly without telling anyone, to spare the colleague",
+        "report the colleague to the licensing board before raising the issue internally"
+      ],
+      "answer": 1,
+      "explanation": "Engineering codes of ethics place the safety of the public above loyalty to a client or a colleague. The duty is to raise the flaw with the people who can correct it, in writing, and to see that it is corrected before construction. Going straight to the licensing board is the escalation if the employer refuses to act, not the first step; quietly changing drawings hides the problem and the record.",
+      "handbook": "Ethics and Professional Practice, codes of ethics (public welfare, duty to employer and client)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "econ-001",
+      "area": "econ",
+      "topic": "time value of money",
+      "stem": "The present worth of $1,000 received at the end of each year for 5 years, at 10% interest compounded annually, is most nearly:",
+      "options": ["$3,791", "$4,329", "$5,000", "$6,105"],
+      "answer": 0,
+      "explanation": "P = A (P/A, 10%, 5) = 1,000 × [1 − 1.1⁻⁵] / 0.10 = 1,000 × 3.7908 = $3,791. The option $6,105 is the future worth of the same series (F/A = 6.105), $5,000 ignores interest, and $4,329 uses 5% interest.",
+      "handbook": "Engineering Economics, uniform series present worth factor and the interest tables",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "materials-001",
+      "area": "materials",
+      "topic": "resistance and temperature",
+      "stem": "A copper winding measures 10.0 Ω at 20 °C. With a temperature coefficient of resistance of 0.00393 per °C, its resistance at 70 °C is most nearly:",
+      "options": ["10.2 Ω", "12.0 Ω", "12.8 Ω", "13.9 Ω"],
+      "answer": 1,
+      "explanation": "R = R₀ [1 + α (T − T₀)] = 10.0 × [1 + 0.00393 × (70 − 20)] = 10.0 × 1.1965 = 11.97 Ω, most nearly 12.0 Ω.",
+      "handbook": "Properties of Electrical Materials, resistivity and its temperature coefficient",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "circuits-001",
+      "area": "circuits",
+      "topic": "Thevenin equivalent",
+      "stem": "A 12 V source feeds a 4 Ω resistor in series with a 6 Ω resistor. The output terminals are across the 6 Ω resistor. The Thevenin equivalent seen at the terminals is most nearly:",
+      "options": [
+        "7.2 V in series with 2.4 Ω",
+        "12 V in series with 10 Ω",
+        "7.2 V in series with 10 Ω",
+        "4.8 V in series with 2.4 Ω"
+      ],
+      "answer": 0,
+      "explanation": "The open-circuit voltage is the divider voltage across the 6 Ω resistor: 12 × 6 / (4 + 6) = 7.2 V. With the source replaced by a short, the terminals see 4 Ω in parallel with 6 Ω: (4 × 6) / (4 + 6) = 2.4 Ω.",
+      "handbook": "Circuit Analysis, Thevenin and Norton equivalents",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "circuits-002",
+      "area": "circuits",
+      "topic": "AC steady state, impedance",
+      "stem": "A series circuit of R = 30 Ω and L = 0.1 H is driven by a 100 V rms source at ω = 400 rad/s. The rms current is most nearly:",
+      "options": [
+        "1.43 A",
+        "2.00 A, lagging the voltage by 53°",
+        "2.50 A",
+        "3.33 A"
+      ],
+      "answer": 1,
+      "explanation": "X_L = ωL = 400 × 0.1 = 40 Ω. Z = 30 + j40 = 50 ∠53.1° Ω. I = V / |Z| = 100 / 50 = 2.00 A, lagging the voltage by 53.1° because the circuit is inductive. The option 3.33 A divides by R alone, 2.50 A by X_L alone, and 1.43 A adds R and X_L arithmetically instead of as a phasor.",
+      "handbook": "Circuit Analysis, AC circuits (phasors, impedance of R and L)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "software-001",
+      "area": "software",
+      "topic": "algorithm complexity",
+      "stem": "The worst-case time complexity of binary search on a sorted array of n elements is:",
+      "options": ["O(1)", "O(log n)", "O(n)", "O(n log n)"],
+      "answer": 1,
+      "explanation": "Each comparison halves the range still to be searched, so at most ⌈log₂ n⌉ + 1 comparisons are needed. Linear search is O(n); sorting the array first would be O(n log n).",
+      "handbook": "Software Engineering, algorithms and complexity (big-O notation)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "linear-001",
+      "area": "linear",
+      "topic": "first-order frequency response",
+      "stem": "A first-order RC low-pass filter has R = 10 kΩ and C = 0.1 µF. Its cutoff (−3 dB) frequency is most nearly:",
+      "options": ["15.9 Hz", "159 Hz", "628 Hz", "1,000 Hz"],
+      "answer": 1,
+      "explanation": "The time constant is τ = RC = 10⁴ × 10⁻⁷ = 1 ms. The cutoff frequency is f_c = 1 / (2πτ) = 1 / (2π × 0.001) = 159 Hz. The option 1,000 Hz is 1/τ without the 2π.",
+      "handbook": "Linear Systems, frequency response of first-order systems",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "signal-001",
+      "area": "signal",
+      "topic": "sampling and aliasing",
+      "stem": "A 7 kHz sine wave is sampled at 10 kHz and then reconstructed with an ideal low-pass filter. The reconstructed signal appears at a frequency of most nearly:",
+      "options": ["2 kHz", "3 kHz", "7 kHz", "17 kHz"],
+      "answer": 1,
+      "explanation": "Sampling below twice the signal frequency folds the signal to an alias at |f − f_s| = |7 − 10| = 3 kHz, which lies inside the reconstruction band of 0 to 5 kHz. Avoiding the alias needs f_s > 14 kHz.",
+      "handbook": "Signal Processing, sampling theorem and aliasing",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "electronics-001",
+      "area": "electronics",
+      "topic": "operational amplifiers",
+      "stem": "An inverting amplifier uses an ideal op-amp with input resistor R_in = 10 kΩ and feedback resistor R_f = 47 kΩ. With 0.50 V at the input, the output is most nearly:",
+      "options": ["−0.106 V", "−2.35 V", "+2.35 V", "−2.85 V"],
+      "answer": 1,
+      "explanation": "The inverting gain is −R_f / R_in = −47 / 10 = −4.7, so V_out = −4.7 × 0.50 = −2.35 V. The option −2.85 V uses the non-inverting gain magnitude (1 + 4.7); −0.106 V inverts the resistor ratio.",
+      "handbook": "Electronics, operational amplifier configurations (inverting amplifier)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "electronics-002",
+      "area": "electronics",
+      "topic": "zener voltage regulation",
+      "stem": "A 5.1 V zener diode regulates a 12 V supply through a 330 Ω series resistor and feeds a 1 kΩ load. With the zener in regulation, the zener current is most nearly:",
+      "options": ["5.1 mA", "15.8 mA", "20.9 mA", "36.4 mA"],
+      "answer": 1,
+      "explanation": "Series-resistor current: (12 − 5.1) / 330 = 20.9 mA. Load current: 5.1 / 1,000 = 5.1 mA. The zener carries the difference: 20.9 − 5.1 = 15.8 mA. The option 20.9 mA forgets the load; 36.4 mA treats the supply as if the zener were absent.",
+      "handbook": "Electronics, diode circuits (zener regulator)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "power-001",
+      "area": "power",
+      "topic": "three-phase power",
+      "stem": "A balanced three-phase load draws 30 kW at 0.8 power factor lagging from a 480 V (line-to-line) supply. The line current is most nearly:",
+      "options": ["36.1 A", "45.1 A", "62.5 A", "78.1 A"],
+      "answer": 1,
+      "explanation": "I_L = P / (√3 × V_L × pf) = 30,000 / (1.732 × 480 × 0.8) = 45.1 A. The option 36.1 A drops the power factor; 78.1 A treats the load as single-phase at 480 V.",
+      "handbook": "Power Systems, three-phase power relations",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "power-002",
+      "area": "power",
+      "topic": "ideal transformer",
+      "stem": "An ideal 2,400 V / 240 V single-phase transformer supplies 24 A to a load on the 240 V side. The primary current is most nearly:",
+      "options": ["0.24 A", "2.4 A", "24 A", "240 A"],
+      "answer": 1,
+      "explanation": "The turns ratio is a = 2,400 / 240 = 10, and current scales inversely: I_primary = I_secondary / a = 24 / 10 = 2.4 A. Power is conserved: 240 V × 24 A = 2,400 V × 2.4 A = 5.76 kVA.",
+      "handbook": "Power Systems, ideal transformer relations",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "em-001",
+      "area": "em",
+      "topic": "capacitance",
+      "stem": "A parallel-plate capacitor has plates of area 0.010 m² separated by 1.0 mm of a dielectric with relative permittivity 4. Its capacitance is most nearly:",
+      "options": ["35.4 pF", "88.5 pF", "354 pF", "1,416 pF"],
+      "answer": 2,
+      "explanation": "C = ε_r ε₀ A / d = 4 × 8.854 × 10⁻¹² × 0.010 / 0.001 = 3.54 × 10⁻¹⁰ F = 354 pF. The option 88.5 pF forgets ε_r; 35.4 pF uses a 1 cm gap.",
+      "handbook": "Electromagnetics, electrostatics (parallel-plate capacitance)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "controls-001",
+      "area": "controls",
+      "topic": "second-order closed-loop response",
+      "stem": "A unity-feedback system has the forward transfer function G(s) = K / [s(s + 4)]. The gain K that gives a closed-loop damping ratio of 0.5 is most nearly:",
+      "options": ["2", "4", "8", "16"],
+      "answer": 3,
+      "explanation": "The closed-loop characteristic equation is s² + 4s + K = 0. Matching s² + 2ζω_n s + ω_n²: 2ζω_n = 4 and ω_n² = K. With ζ = 0.5, ω_n = 4 rad/s, so K = 16.",
+      "handbook": "Control Systems, second-order system parameters (damping ratio, natural frequency)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "comms-001",
+      "area": "comms",
+      "topic": "amplitude modulation",
+      "stem": "A 10 V peak carrier is amplitude-modulated by a single 6 V peak tone. The modulation index is most nearly:",
+      "options": ["0.36", "0.60", "1.60", "1.67"],
+      "answer": 1,
+      "explanation": "m = A_m / A_c = 6 / 10 = 0.60. The total transmitted power is then P_c (1 + m² / 2) = 1.18 P_c. The option 1.67 inverts the ratio; 0.36 squares it.",
+      "handbook": "Communications, amplitude modulation (modulation index, sideband power)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "networks-001",
+      "area": "networks",
+      "topic": "IPv4 subnetting",
+      "stem": "The network address of the host 192.168.10.77 with a /26 subnet mask is:",
+      "options": ["192.168.10.0", "192.168.10.64", "192.168.10.77", "192.168.10.96"],
+      "answer": 1,
+      "explanation": "A /26 mask leaves 6 host bits, so subnets in the last octet step by 64: .0, .64, .128, .192. Host .77 falls in the block starting at .64. Its broadcast address is .127 and the usable host range is .65 to .126.",
+      "handbook": "Computer Networks, IPv4 addressing and subnet masks",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "digital-001",
+      "area": "digital",
+      "topic": "number representation",
+      "stem": "The 8-bit two's-complement representation of −37 is:",
+      "options": ["0x25", "0xA5", "0xDA", "0xDB"],
+      "answer": 3,
+      "explanation": "37 in binary is 0010 0101 (0x25). Invert every bit: 1101 1010 (0xDA, the ones' complement). Add 1: 1101 1011 = 0xDB. The option 0xA5 is sign-magnitude, with only the sign bit set.",
+      "handbook": "Digital Systems, number systems (two's complement)",
+      "difficulty": 1,
+      "status": "draft"
+    }
+  ]
+}
