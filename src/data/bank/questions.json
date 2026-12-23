@@ -2618,6 +2618,635 @@
       "handbook": "Communications, wireless (antenna gain in dBi)",
       "difficulty": 1,
       "status": "draft"
+    },
+    {
+      "id": "networks-002",
+      "area": "networks",
+      "topic": "transmission delay",
+      "stem": "A 1,500-byte Ethernet frame is sent over a 100 Mbit/s link. The time to put the whole frame onto the link (the transmission delay) is most nearly:",
+      "options": [
+        "0.12 µs",
+        "12 µs",
+        "15 µs",
+        "120 µs"
+      ],
+      "answer": 3,
+      "explanation": "Transmission delay = frame size/link rate = (1,500 × 8 bits)/(100 × 10⁶ bit/s) = 120 µs. It depends on the link rate, not on the distance. The option 15 µs forgets to convert bytes to bits; 0.12 µs misplaces the decimal by a thousand.",
+      "handbook": "Computer Networks, throughput and latency (transmission delay)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "networks-003",
+      "area": "networks",
+      "topic": "propagation delay",
+      "stem": "A signal travels 2,000 km through optical fiber in which light propagates at 2 × 10⁸ m/s. The propagation delay is most nearly:",
+      "options": [
+        "1 ms",
+        "6.67 ms",
+        "10 ms",
+        "100 ms"
+      ],
+      "answer": 2,
+      "explanation": "Propagation delay = distance/propagation speed = (2 × 10⁶ m)/(2 × 10⁸ m/s) = 10 ms. It depends on the distance and the medium, not on the bit rate. The option 6.67 ms uses the speed of light in vacuum; fiber is about one third slower.",
+      "handbook": "Computer Networks, throughput and latency (propagation delay)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "networks-004",
+      "area": "networks",
+      "topic": "bandwidth-delay product",
+      "stem": "A link has a bandwidth of 10 Mbit/s and a round-trip time of 100 ms. The amount of data a sender must have in flight to keep the link full (the bandwidth-delay product) is most nearly:",
+      "options": [
+        "12.5 kB",
+        "62.5 kB",
+        "125 kB",
+        "1,000 kB"
+      ],
+      "answer": 2,
+      "explanation": "Bandwidth-delay product = 10 × 10⁶ bit/s × 0.100 s = 1 Mbit = 125 kB. A TCP window smaller than this leaves the link idle while the sender waits for acknowledgments. The option 1,000 kB forgets to divide bits by 8; 62.5 kB uses the one-way delay.",
+      "handbook": "Computer Networks, throughput and latency (bandwidth-delay product)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "networks-005",
+      "area": "networks",
+      "topic": "transport protocols",
+      "stem": "Which transport-layer protocol provides reliable, in-order delivery with flow and congestion control?",
+      "options": [
+        "UDP",
+        "TCP",
+        "IP",
+        "ICMP"
+      ],
+      "answer": 1,
+      "explanation": "TCP numbers every byte, acknowledges received data, retransmits what is lost, delivers bytes in order, and throttles the sender with window-based flow and congestion control. UDP sends datagrams with no such guarantees, which suits real-time traffic that would rather drop a packet than wait. IP is the network-layer protocol beneath both; ICMP carries control messages such as ping and destination unreachable.",
+      "handbook": "Computer Networks, protocols (TCP versus UDP)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "networks-006",
+      "area": "networks",
+      "topic": "OSI layers",
+      "stem": "A router forwards packets between networks based on their destination IP addresses. In the OSI model it operates at the:",
+      "options": [
+        "physical layer (layer 1)",
+        "data link layer (layer 2)",
+        "network layer (layer 3)",
+        "transport layer (layer 4)"
+      ],
+      "answer": 2,
+      "explanation": "IP addressing and routing between networks belong to the network layer, layer 3. A switch forwards frames by MAC address within one network, at the data link layer (layer 2); a hub repeats bits at the physical layer; TCP and UDP ports belong to the transport layer.",
+      "handbook": "Computer Networks, OSI model (devices and layers)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "networks-007",
+      "area": "networks",
+      "topic": "DNS",
+      "stem": "The Domain Name System (DNS) is used to:",
+      "options": [
+        "translate host names such as example.com into IP addresses",
+        "assign IP addresses to hosts when they join a network",
+        "translate IP addresses into MAC addresses",
+        "encrypt traffic between a browser and a web server"
+      ],
+      "answer": 0,
+      "explanation": "DNS is a distributed directory that resolves human-readable names to IP addresses (and the reverse). Automatic address assignment is DHCP's job, IP-to-MAC resolution on a LAN is ARP's, and browser-to-server encryption is TLS.",
+      "handbook": "Computer Networks, protocols (DNS, DHCP, ARP, TLS)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "networks-008",
+      "area": "networks",
+      "topic": "ARP",
+      "stem": "A host on an Ethernet LAN knows the IP address of another host on the same LAN but needs its MAC address to build a frame. The protocol it uses is:",
+      "options": [
+        "DNS",
+        "DHCP",
+        "ARP",
+        "ICMP"
+      ],
+      "answer": 2,
+      "explanation": "The Address Resolution Protocol broadcasts a request (who has this IP address?) on the LAN; the host that owns the address replies with its MAC address, which the sender caches. DNS resolves names, DHCP hands out IP configurations, and ICMP reports errors and carries diagnostics such as ping.",
+      "handbook": "Computer Networks, protocols (ARP on a LAN)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "networks-009",
+      "area": "networks",
+      "topic": "parity",
+      "stem": "The 7-bit data word 1011001 is to be sent with an even-parity bit appended. The parity bit is:",
+      "options": [
+        "0",
+        "1",
+        "either, since parity does not depend on the data",
+        "undefined, because the word has an odd number of bits"
+      ],
+      "answer": 0,
+      "explanation": "Even parity makes the total number of 1s even. The word has 4 ones already, which is even, so the parity bit is 0 and the 8-bit codeword is 10110010. A single flipped bit would make the count odd and be detected; two flipped bits would slip through, which is parity's limit.",
+      "handbook": "Computer Networks, error detection (parity)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "networks-010",
+      "area": "networks",
+      "topic": "Hamming distance",
+      "stem": "A block code has a minimum Hamming distance of 3 between codewords. It can:",
+      "options": [
+        "detect up to 2 bit errors, or correct 1",
+        "detect up to 3 bit errors, or correct 2",
+        "detect 1 bit error only",
+        "correct up to 3 bit errors"
+      ],
+      "answer": 0,
+      "explanation": "With minimum distance d, a code detects up to d − 1 errors (a received word cannot reach another codeword) and corrects up to ⌊(d − 1)/2⌋ errors (the received word is still closest to the original). For d = 3 that is 2 detected or 1 corrected. The classic Hamming(7,4) code has exactly this property.",
+      "handbook": "Computer Networks, error detection and correction (Hamming distance)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "networks-011",
+      "area": "networks",
+      "topic": "public-key cryptography",
+      "stem": "In public-key encryption, a message sent to a recipient is encrypted with:",
+      "options": [
+        "the recipient's public key and decrypted with the recipient's private key",
+        "the sender's private key and decrypted with the sender's public key",
+        "a shared secret key known to both parties",
+        "the recipient's private key and decrypted with the recipient's public key"
+      ],
+      "answer": 0,
+      "explanation": "Anyone may encrypt with the recipient's public key, but only the holder of the matching private key can decrypt, so confidentiality needs no shared secret. Encrypting with the sender's private key is a digital signature, which anyone can verify with the sender's public key. A shared secret key is symmetric encryption, such as AES, which is faster and is what TLS uses for the bulk data after a public-key handshake.",
+      "handbook": "Computer Networks, network security (symmetric versus public-key encryption)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "networks-012",
+      "area": "networks",
+      "topic": "network topologies",
+      "stem": "Six nodes are connected in a full mesh, with a dedicated point-to-point link between every pair. The number of links is:",
+      "options": [
+        "6",
+        "15",
+        "30",
+        "36"
+      ],
+      "answer": 1,
+      "explanation": "Each of the n nodes connects to n − 1 others and each link is counted from both ends: n(n − 1)/2 = 6 × 5/2 = 15. A full mesh is the most fault-tolerant topology and the most expensive; a star needs only n − 1 = 5 links and a ring n = 6. The option 30 counts each link twice; 36 is n².",
+      "handbook": "Computer Networks, topologies (mesh, star, ring)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "software-002",
+      "area": "software",
+      "topic": "algorithm complexity",
+      "stem": "A routine contains two nested loops, each running from 1 to n, with a constant amount of work in the inner body. Its time complexity is:",
+      "options": [
+        "O(n)",
+        "O(n log n)",
+        "O(n²)",
+        "O(2ⁿ)"
+      ],
+      "answer": 2,
+      "explanation": "The inner body executes n × n = n² times, so the running time grows as O(n²). A single loop would be O(n); a loop whose index doubles each pass gives the log n factor seen in binary search and merge sort.",
+      "handbook": "Software Engineering, algorithms (big-O of nested loops)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "software-003",
+      "area": "software",
+      "topic": "sorting algorithms",
+      "stem": "The worst-case time complexity of quicksort on n elements is:",
+      "options": [
+        "O(n)",
+        "O(n log n)",
+        "O(n²)",
+        "O(n³)"
+      ],
+      "answer": 2,
+      "explanation": "Quicksort averages O(n log n), but if every pivot is the smallest or largest remaining element (as with an already-sorted input and a naive pivot choice) each partition removes one element and the work sums to O(n²). Merge sort and heap sort guarantee O(n log n) in the worst case; randomized pivots make quicksort's bad case very unlikely.",
+      "handbook": "Software Engineering, algorithms (sorting complexity)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "software-004",
+      "area": "software",
+      "topic": "stacks",
+      "stem": "The values 1, 2 and 3 are pushed onto an empty stack in that order. Two pops are performed, then 4 is pushed, then one pop. The last value popped is:",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 3,
+      "explanation": "A stack is last in, first out. After pushing 1, 2, 3 the stack reads (bottom to top) 1, 2, 3. The two pops remove 3 then 2, leaving 1. Pushing 4 gives 1, 4, and the final pop removes 4. A queue, first in, first out, would have returned 1 first.",
+      "handbook": "Software Engineering, data structures (stack operations)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "software-005",
+      "area": "software",
+      "topic": "binary search trees",
+      "stem": "Which traversal of a binary search tree visits the keys in ascending sorted order?",
+      "options": [
+        "pre-order (node, left, right)",
+        "in-order (left, node, right)",
+        "post-order (left, right, node)",
+        "level-order (breadth first)"
+      ],
+      "answer": 1,
+      "explanation": "In a binary search tree every key in a node's left subtree is smaller and every key in its right subtree is larger, so visiting left subtree, node, right subtree, recursively, produces the keys in ascending order. Pre-order is used to copy a tree, post-order to delete one, and level-order to print it by depth.",
+      "handbook": "Software Engineering, data structures (tree traversal)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "software-006",
+      "area": "software",
+      "topic": "linked lists versus arrays",
+      "stem": "Compared with an array, a singly linked list offers which advantage?",
+      "options": [
+        "insertion at the front in constant time, without shifting elements",
+        "constant-time access to the k-th element",
+        "less memory per element",
+        "faster binary search"
+      ],
+      "answer": 0,
+      "explanation": "Inserting at the head of a linked list only re-points one reference, O(1), whereas an array must shift every element, O(n). The price is that reaching the k-th element means walking k links, O(k), so random access and binary search are slow, and each node carries an extra pointer.",
+      "handbook": "Software Engineering, data structures (linked list trade-offs)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "software-007",
+      "area": "software",
+      "topic": "software design",
+      "stem": "A well-structured software design aims for modules with:",
+      "options": [
+        "low coupling and high cohesion",
+        "high coupling and high cohesion",
+        "low coupling and low cohesion",
+        "high coupling and low cohesion"
+      ],
+      "answer": 0,
+      "explanation": "Cohesion measures how closely a module's parts belong together; coupling measures how much modules depend on each other's internals. Low coupling and high cohesion give modules that can be understood, tested and replaced on their own, which is the goal of modular design and information hiding.",
+      "handbook": "Software Engineering, software design methods (coupling and cohesion)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "software-008",
+      "area": "software",
+      "topic": "software testing",
+      "stem": "A function accepts an integer between 1 and 100 inclusive. Boundary-value testing would most usefully include the inputs:",
+      "options": [
+        "0, 1, 100 and 101",
+        "1, 50 and 100",
+        "−100, 0 and 200",
+        "2, 3, 98 and 99"
+      ],
+      "answer": 0,
+      "explanation": "Defects cluster at the edges of valid ranges, typically off-by-one errors in comparisons, so boundary-value analysis tests each boundary and its immediate neighbors on both sides: the smallest valid value and the one below it, the largest valid value and the one above it. This is black-box testing, which uses the specification rather than the code; white-box testing chooses inputs to cover the code's branches.",
+      "handbook": "Software Engineering, software testing (boundary-value analysis)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "software-009",
+      "area": "software",
+      "topic": "code tracing",
+      "stem": "How many times does the body of this loop execute?\nfor (i = 0; i < 10; i += 3) { … }",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "10"
+      ],
+      "answer": 1,
+      "explanation": "i takes the values 0, 3, 6 and 9, each of which satisfies i < 10; the next value, 12, does not. Four executions. The option 3 forgets that the loop starts at 0; 10 assumes a step of 1.",
+      "handbook": "Software Engineering, software implementation (loop tracing)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "software-010",
+      "area": "software",
+      "topic": "integer arithmetic",
+      "stem": "In a language where / on two integers performs integer division and % gives the remainder, the expression (17 / 5) * 5 evaluates to:",
+      "options": [
+        "15",
+        "16",
+        "17",
+        "18"
+      ],
+      "answer": 0,
+      "explanation": "Integer division truncates: 17 / 5 = 3, and 3 × 5 = 15. The lost part is the remainder 17 % 5 = 2, so (a / b) * b + a % b = 15 + 2 = 17 recovers the original value, an identity worth remembering. The option 17 assumes real-number division.",
+      "handbook": "Software Engineering, software implementation (integer division and modulo)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "software-011",
+      "area": "software",
+      "topic": "bitwise operations",
+      "stem": "The expression 5 << 2 (a left shift by two bit positions) evaluates to:",
+      "options": [
+        "7",
+        "10",
+        "20",
+        "25"
+      ],
+      "answer": 2,
+      "explanation": "5 is 0101 in binary; shifting left by two gives 10100, which is 20. A left shift by k multiplies by 2ᵏ, and a right shift by k divides by 2ᵏ (truncating), as long as no bits are lost. The option 10 shifts by one; 25 is 5².",
+      "handbook": "Software Engineering, software implementation (shift operators)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "software-012",
+      "area": "software",
+      "topic": "recursion",
+      "stem": "A function is defined recursively as f(0) = 0, f(1) = 1 and f(n) = f(n − 1) + f(n − 2) for n ≥ 2. The value of f(6) is:",
+      "options": [
+        "5",
+        "8",
+        "13",
+        "21"
+      ],
+      "answer": 1,
+      "explanation": "Build up from the base cases: f(2) = 1, f(3) = 2, f(4) = 3, f(5) = 5, f(6) = 8, the Fibonacci sequence. The naive recursive implementation recomputes the same values many times, giving exponential running time; memoization or a loop brings it to O(n). The options 13 and 21 are f(7) and f(8).",
+      "handbook": "Software Engineering, algorithms (recursion)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "computer-001",
+      "area": "computer",
+      "topic": "CPU performance equation",
+      "stem": "A program executes 2 × 10⁹ instructions with an average CPI of 1.5 on a processor clocked at 3 GHz. The CPU time is most nearly:",
+      "options": [
+        "0.667 s",
+        "1 s",
+        "1.5 s",
+        "2 s"
+      ],
+      "answer": 1,
+      "explanation": "CPU time = instruction count × CPI/clock rate = (2 × 10⁹ × 1.5)/(3 × 10⁹) = 1 s: 3 × 10⁹ clock cycles at 3 × 10⁹ cycles per second. The option 0.667 s forgets the CPI; 2 s doubles the cycle count; 1.5 s mistakes the CPI for a time.",
+      "handbook": "Computer Systems, performance (CPU time equation)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "computer-002",
+      "area": "computer",
+      "topic": "MIPS rating",
+      "stem": "A processor runs at 3 GHz with an average CPI of 1.5. Its instruction throughput is most nearly:",
+      "options": [
+        "2 MIPS",
+        "2,000 MIPS",
+        "3,000 MIPS",
+        "4,500 MIPS"
+      ],
+      "answer": 1,
+      "explanation": "MIPS = clock rate/(CPI × 10⁶) = 3 × 10⁹/(1.5 × 10⁶) = 2,000 million instructions per second. MIPS figures compare the same program on different machines only; they say nothing about how much work each instruction does. The option 3,000 assumes one instruction per cycle; 4,500 multiplies by the CPI instead of dividing.",
+      "handbook": "Computer Systems, performance (MIPS)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "computer-003",
+      "area": "computer",
+      "topic": "Amdahl's law",
+      "stem": "A part of a program that accounts for 40% of its execution time is made 4 times faster. The overall speedup is most nearly:",
+      "options": [
+        "1.43",
+        "1.67",
+        "2.5",
+        "4"
+      ],
+      "answer": 0,
+      "explanation": "Amdahl's law: speedup = 1/[(1 − f) + f/k] = 1/(0.60 + 0.40/4) = 1/0.70 = 1.43. The 60% that was not improved limits the gain: even an infinite improvement of the 40% could not beat 1/0.60 = 1.67. The option 1.67 is that limit, not the speedup for k = 4; 4 ignores the unimproved part; 2.5 is 1/0.40.",
+      "handbook": "Computer Systems, performance (Amdahl's law)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "computer-004",
+      "area": "computer",
+      "topic": "average memory access time",
+      "stem": "A cache has a hit time of 1 ns and a hit rate of 95%. A miss costs an additional 100 ns to fetch from main memory. The average memory access time is most nearly:",
+      "options": [
+        "5 ns",
+        "5.95 ns",
+        "6 ns",
+        "96 ns"
+      ],
+      "answer": 2,
+      "explanation": "AMAT = hit time + miss rate × miss penalty = 1 + 0.05 × 100 = 6 ns. The 5% of accesses that miss cost more in total (5 ns on average) than the 95% that hit (1 ns), which is why miss rate dominates cache design. The option 5 ns forgets the hit time; 5.95 ns weights the hit time by the hit rate as well, which double-counts, since the hit time is paid on every access.",
+      "handbook": "Computer Systems, memory hierarchy (AMAT)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "computer-005",
+      "area": "computer",
+      "topic": "address bits",
+      "stem": "A byte-addressable memory holds 64 KB (65,536 bytes). The minimum number of address bits needed to select any byte is:",
+      "options": [
+        "14",
+        "15",
+        "16",
+        "32"
+      ],
+      "answer": 2,
+      "explanation": "65,536 = 2¹⁶, so 16 address bits give exactly one address per byte. In general n bits address 2ⁿ locations: 2¹⁴ = 16 KB, 2¹⁵ = 32 KB. If the memory were word-addressable with 16-bit words, 32 K words would need only 15 bits.",
+      "handbook": "Computer Systems, memory (address width)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "computer-006",
+      "area": "computer",
+      "topic": "cache address fields",
+      "stem": "A direct-mapped cache holds 64 KB of data in 64-byte blocks, in a system with 32-bit byte addresses. The number of tag bits in each address is:",
+      "options": [
+        "6",
+        "10",
+        "16",
+        "26"
+      ],
+      "answer": 2,
+      "explanation": "The block offset needs log₂ 64 = 6 bits. The cache has 64 KB/64 B = 1,024 lines, so the index needs log₂ 1,024 = 10 bits. The tag is what remains: 32 − 10 − 6 = 16 bits, stored with each line to confirm which block it holds. A 2-way set-associative cache of the same size would halve the sets, taking one bit from the index and adding it to the tag.",
+      "handbook": "Computer Systems, memory hierarchy (direct-mapped cache fields)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "computer-007",
+      "area": "computer",
+      "topic": "virtual memory",
+      "stem": "A system uses 32-bit virtual addresses and 4 KB pages. The number of bits in the virtual page number, and the size of the page offset, are:",
+      "options": [
+        "20-bit page number, 12-bit offset",
+        "12-bit page number, 20-bit offset",
+        "22-bit page number, 10-bit offset",
+        "16-bit page number, 16-bit offset"
+      ],
+      "answer": 0,
+      "explanation": "A 4 KB page holds 2¹² bytes, so 12 address bits select the byte within the page and the remaining 32 − 12 = 20 bits name the page, giving 2²⁰ = 1,048,576 pages per address space. The page table translates the 20-bit virtual page number to a physical frame number; the offset passes through unchanged.",
+      "handbook": "Computer Systems, memory hierarchy (paging, address translation)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "computer-008",
+      "area": "computer",
+      "topic": "page faults",
+      "stem": "A page fault occurs when a program:",
+      "options": [
+        "references a virtual page that is not currently in physical memory",
+        "references an address outside its address space",
+        "divides by zero",
+        "finds the data it needs in the cache"
+      ],
+      "answer": 0,
+      "explanation": "The memory management unit raises a page fault when the page table entry for the referenced page is marked not present; the operating system then loads the page from disk, updates the page table, and restarts the instruction. An access outside the address space is a protection fault (a segmentation fault); divide by zero is an arithmetic exception; a cache hit is the opposite of a fault.",
+      "handbook": "Computer Systems, memory hierarchy (virtual memory, page faults)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "computer-009",
+      "area": "computer",
+      "topic": "direct memory access",
+      "stem": "The main purpose of direct memory access (DMA) is to:",
+      "options": [
+        "transfer blocks of data between an I/O device and memory without the CPU moving each word",
+        "let the CPU access memory faster than the cache",
+        "give the CPU direct control of every byte transferred to a device",
+        "replace interrupts with polling"
+      ],
+      "answer": 0,
+      "explanation": "A DMA controller takes over the bus and moves a block between a device and memory on its own, interrupting the CPU only when the whole transfer is done, so the CPU is free during long transfers such as disk and network I/O. Without DMA, programmed I/O makes the CPU copy every word itself; interrupts tell the CPU when a device needs attention, and polling has the CPU ask repeatedly.",
+      "handbook": "Computer Systems, I/O (DMA, interrupts, polling)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "computer-010",
+      "area": "computer",
+      "topic": "interrupts versus polling",
+      "stem": "Compared with polling, interrupt-driven I/O has the advantage that:",
+      "options": [
+        "the CPU does other work until a device signals that it needs service",
+        "no context switching is ever needed",
+        "device response time is always slower",
+        "it needs no hardware support in the processor"
+      ],
+      "answer": 0,
+      "explanation": "With polling the CPU repeatedly checks a status register, wasting cycles while the device is busy. With interrupts the device asserts a signal when it is ready; the CPU saves its state, runs the handler, and resumes, so the time in between is useful. The cost is the hardware and the context-switch overhead of each interrupt, which is why very fast, predictable devices are sometimes polled.",
+      "handbook": "Computer Systems, I/O (interrupts)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "computer-011",
+      "area": "computer",
+      "topic": "IEEE 754 representation",
+      "stem": "The 32-bit pattern 0x40400000, interpreted as an IEEE 754 single-precision number, has the value:",
+      "options": [
+        "1.5",
+        "2.0",
+        "3.0",
+        "6.0"
+      ],
+      "answer": 2,
+      "explanation": "0x40400000 = 0100 0000 0100 0000 ... in binary. Sign bit 0 (positive); exponent field 1000 0000 = 128, so the exponent is 128 − 127 = 1; fraction field 100 0000 ... so the significand is 1.1₂ = 1.5. Value = +1.5 × 2¹ = 3.0. 1.5 forgets the exponent; 6.0 would need an exponent field of 129 (0x40C00000).",
+      "handbook": "Computer Systems, data representation (IEEE 754 single precision)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "computer-012",
+      "area": "computer",
+      "topic": "byte order",
+      "stem": "The 32-bit value 0x12345678 is stored at address 1000 on a little-endian machine. The byte at address 1000 is:",
+      "options": [
+        "0x12",
+        "0x34",
+        "0x56",
+        "0x78"
+      ],
+      "answer": 3,
+      "explanation": "Little-endian stores the least significant byte at the lowest address, so memory reads 78 56 34 12 from address 1000 upward. A big-endian machine stores 12 34 56 78. Network protocols use big-endian (network byte order), which is why hosts convert with functions such as htonl.",
+      "handbook": "Computer Systems, data representation (endianness)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "computer-013",
+      "area": "computer",
+      "topic": "ASCII",
+      "stem": "In ASCII, the letter A is 65 (0x41). The code for the letter C is:",
+      "options": [
+        "0x43",
+        "0x63",
+        "0x42",
+        "0x03"
+      ],
+      "answer": 0,
+      "explanation": "Uppercase letters are consecutive from 0x41, so C = 0x41 + 2 = 0x43 = 67. Lowercase letters start at 0x61, exactly 0x20 higher, so case conversion is a matter of setting or clearing bit 5: c = 0x63. The option 0x03 is a control character (end of text).",
+      "handbook": "Computer Systems, data representation (ASCII)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "computer-014",
+      "area": "computer",
+      "topic": "pipelining",
+      "stem": "An ideal 5-stage pipeline with no stalls executes 100 instructions. The number of clock cycles needed is:",
+      "options": [
+        "100",
+        "104",
+        "105",
+        "500"
+      ],
+      "answer": 1,
+      "explanation": "The first instruction takes 5 cycles to pass through all stages; after that one instruction completes every cycle, so the total is k + (n − 1) = 5 + 99 = 104 cycles. Without pipelining the same work would take 5 × 100 = 500 cycles, a speedup approaching 5 for long instruction streams. The option 105 adds k instead of k − 1.",
+      "handbook": "Computer Systems, architecture (pipeline timing)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "computer-015",
+      "area": "computer",
+      "topic": "memory bandwidth",
+      "stem": "A memory bus is 64 bits wide and transfers one word every cycle at 200 MHz. Its peak bandwidth is most nearly:",
+      "options": [
+        "0.2 GB/s",
+        "1.6 GB/s",
+        "3.2 GB/s",
+        "12.8 GB/s"
+      ],
+      "answer": 1,
+      "explanation": "64 bits is 8 bytes per transfer, so the peak bandwidth is 8 bytes × 200 × 10⁶ transfers/s = 1.6 GB/s. A double-data-rate bus transferring on both clock edges would double it. The option 12.8 GB/s multiplies by bits instead of bytes; 0.2 GB/s counts one byte per transfer; 3.2 GB/s would be the double-data-rate figure.",
+      "handbook": "Computer Systems, architecture (bus bandwidth)",
+      "difficulty": 1,
+      "status": "draft"
     }
   ]
 }
