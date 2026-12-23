@@ -3,8 +3,7 @@ import type { Metadata } from 'expo-router/server';
 import { useState } from 'react';
 import { Linking, Platform, StyleSheet, Text, TextInput, View } from 'react-native';
 
-import { FREE_TOTAL } from '@/data/areas';
-import { QUESTIONS } from '@/data/bank';
+import { FREE_TOTAL, QUESTIONS } from '@/data/bank';
 import { PRO_CONFIG, activateLicenseKey, isSaleConfigured, removeLicenseKey, useEntitlement } from '@/pro/entitlements';
 import { spacing, usePalette } from '@/theme';
 import { Badge, Button, Card, Heading, Meta, Row, Screen, Title } from '@/ui';

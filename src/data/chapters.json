@@ -3,33 +3,74 @@
     {
       "id": "algebra",
       "title": "Algebra, logarithms and series",
-      "topics": ["logarithms", "quadratic equations", "exponential decay", "geometric series", "set operations", "combinations"]
+      "topics": [
+        "logarithms",
+        "quadratic equations",
+        "exponential decay",
+        "geometric series",
+        "set operations",
+        "combinations"
+      ]
     },
     {
       "id": "trig-geometry",
       "title": "Trigonometry and analytic geometry",
-      "topics": ["trigonometric identities", "law of cosines", "analytic geometry", "circles", "distance to a plane"]
+      "topics": [
+        "trigonometric identities",
+        "law of cosines",
+        "analytic geometry",
+        "circles",
+        "distance to a plane"
+      ]
     },
     {
       "id": "complex",
       "title": "Complex numbers",
-      "topics": ["complex numbers", "complex arithmetic", "polar form", "powers of complex numbers", "roots of complex numbers"]
+      "topics": [
+        "complex numbers",
+        "complex arithmetic",
+        "polar form",
+        "powers of complex numbers",
+        "roots of complex numbers"
+      ]
     },
-    { "id": "vectors", "title": "Vectors", "topics": ["vectors", "dot product", "cross product"] },
+    {
+      "id": "vectors",
+      "title": "Vectors",
+      "topics": [
+        "vectors",
+        "dot product",
+        "cross product"
+      ]
+    },
     {
       "id": "differential",
       "title": "Differential calculus",
-      "topics": ["limits", "differentiation", "maxima and minima", "optimization"]
+      "topics": [
+        "limits",
+        "differentiation",
+        "maxima and minima",
+        "optimization"
+      ]
     },
     {
       "id": "integral",
       "title": "Integral calculus",
-      "topics": ["definite integrals", "integration by substitution", "integration by parts", "area between curves"]
+      "topics": [
+        "definite integrals",
+        "integration by substitution",
+        "integration by parts",
+        "area between curves"
+      ]
     },
     {
       "id": "vector-calculus",
       "title": "Multivariable and vector calculus",
-      "topics": ["directional derivative", "gradient", "divergence"]
+      "topics": [
+        "directional derivative",
+        "gradient",
+        "divergence"
+      ]
     },
     {
       "id": "ode",
@@ -47,57 +88,124 @@
     {
       "id": "linear-algebra",
       "title": "Linear algebra",
-      "topics": ["systems of linear equations", "determinants", "eigenvalues"]
+      "topics": [
+        "systems of linear equations",
+        "determinants",
+        "eigenvalues"
+      ]
     }
   ],
   "prob": [
     {
       "id": "basics",
       "title": "Probability basics",
-      "topics": ["probability without replacement", "independent events", "Bayes' theorem"]
+      "topics": [
+        "probability without replacement",
+        "independent events",
+        "Bayes' theorem"
+      ]
     },
-    { "id": "descriptive", "title": "Descriptive statistics", "topics": ["sample statistics", "standard deviation"] },
+    {
+      "id": "descriptive",
+      "title": "Descriptive statistics",
+      "topics": [
+        "sample statistics",
+        "standard deviation"
+      ]
+    },
     {
       "id": "random-variables",
       "title": "Random variables and expected value",
-      "topics": ["expected value", "expected value and variance"]
+      "topics": [
+        "expected value",
+        "expected value and variance"
+      ]
     },
-    { "id": "discrete", "title": "Discrete distributions", "topics": ["binomial distribution", "Poisson distribution"] },
+    {
+      "id": "discrete",
+      "title": "Discrete distributions",
+      "topics": [
+        "binomial distribution",
+        "Poisson distribution"
+      ]
+    },
     {
       "id": "continuous",
       "title": "Continuous distributions",
-      "topics": ["uniform distribution", "exponential distribution", "normal distribution"]
+      "topics": [
+        "uniform distribution",
+        "exponential distribution",
+        "normal distribution"
+      ]
     },
-    { "id": "estimation", "title": "Estimation", "topics": ["confidence intervals"] }
+    {
+      "id": "estimation",
+      "title": "Estimation",
+      "topics": [
+        "confidence intervals"
+      ]
+    }
   ],
   "ethics": [
     {
       "id": "codes",
       "title": "Codes of ethics and the public welfare",
-      "topics": ["codes of ethics", "obligations of the engineer", "public safety and whistleblowing", "professional judgment"]
+      "topics": [
+        "codes of ethics",
+        "obligations of the engineer",
+        "public safety and whistleblowing",
+        "professional judgment"
+      ]
     },
     {
       "id": "conduct",
       "title": "Professional conduct",
-      "topics": ["competence", "conflicts of interest", "confidentiality", "gifts and inducements"]
+      "topics": [
+        "competence",
+        "conflicts of interest",
+        "confidentiality",
+        "gifts and inducements"
+      ]
     },
-    { "id": "licensure", "title": "Licensure and practice", "topics": ["licensure", "sealing documents", "expert testimony"] },
+    {
+      "id": "licensure",
+      "title": "Licensure and practice",
+      "topics": [
+        "licensure",
+        "sealing documents",
+        "expert testimony"
+      ]
+    },
     {
       "id": "contracts",
       "title": "Contracts and intellectual property",
-      "topics": ["contracts", "intellectual property"]
+      "topics": [
+        "contracts",
+        "intellectual property"
+      ]
     }
   ],
   "econ": [
     {
       "id": "time-value",
       "title": "Time value of money",
-      "topics": ["time value of money", "future worth", "present worth", "effective interest rate", "inflation"]
+      "topics": [
+        "time value of money",
+        "future worth",
+        "present worth",
+        "effective interest rate",
+        "inflation"
+      ]
     },
     {
       "id": "series",
       "title": "Uniform series and gradients",
-      "topics": ["uniform series", "capital recovery", "arithmetic gradient", "capitalized cost"]
+      "topics": [
+        "uniform series",
+        "capital recovery",
+        "arithmetic gradient",
+        "capitalized cost"
+      ]
     },
     {
       "id": "alternatives",
@@ -113,37 +221,68 @@
     {
       "id": "breakeven",
       "title": "Breakeven, payback and depreciation",
-      "topics": ["breakeven analysis", "payback period", "depreciation"]
+      "topics": [
+        "breakeven analysis",
+        "payback period",
+        "depreciation"
+      ]
     }
   ],
   "materials": [
     {
       "id": "conductors",
       "title": "Conductors",
-      "topics": ["resistivity", "conductivity", "resistance and temperature", "conduction in metals"]
+      "topics": [
+        "resistivity",
+        "conductivity",
+        "resistance and temperature",
+        "conduction in metals"
+      ]
     },
     {
       "id": "semiconductors",
       "title": "Semiconductors and superconductors",
-      "topics": ["semiconductors and temperature", "superconductivity"]
+      "topics": [
+        "semiconductors and temperature",
+        "superconductivity"
+      ]
     },
     {
       "id": "dielectrics",
       "title": "Dielectrics and insulators",
-      "topics": ["permittivity", "dielectric strength", "dielectrics", "piezoelectricity"]
+      "topics": [
+        "permittivity",
+        "dielectric strength",
+        "dielectrics",
+        "piezoelectricity"
+      ]
     },
-    { "id": "magnetic", "title": "Magnetic materials", "topics": ["magnetic materials", "hysteresis"] },
+    {
+      "id": "magnetic",
+      "title": "Magnetic materials",
+      "topics": [
+        "magnetic materials",
+        "hysteresis"
+      ]
+    },
     {
       "id": "thermal-chemical",
       "title": "Thermal and chemical properties",
-      "topics": ["thermal expansion", "galvanic corrosion"]
+      "topics": [
+        "thermal expansion",
+        "galvanic corrosion"
+      ]
     }
   ],
   "circuits": [
     {
       "id": "laws",
       "title": "Ohm's and Kirchhoff's laws",
-      "topics": ["Kirchhoff's voltage law", "Kirchhoff's current law"]
+      "topics": [
+        "Ohm's law and power",
+        "Kirchhoff's current law",
+        "Kirchhoff's voltage law"
+      ]
     },
     {
       "id": "series-parallel",
@@ -161,7 +300,12 @@
     {
       "id": "node-mesh",
       "title": "Node and mesh analysis",
-      "topics": ["node-voltage analysis", "mesh-current analysis", "mesh analysis", "superposition"]
+      "topics": [
+        "node-voltage analysis",
+        "mesh-current analysis",
+        "mesh analysis",
+        "superposition"
+      ]
     },
     {
       "id": "thevenin",
@@ -177,7 +321,13 @@
     {
       "id": "energy-storage",
       "title": "Capacitors, inductors and transients",
-      "topics": ["capacitors in series", "capacitor networks", "RC time constant", "RC transient", "RL transient"]
+      "topics": [
+        "capacitors in series",
+        "capacitor networks",
+        "RC time constant",
+        "RC transient",
+        "RL transient"
+      ]
     },
     {
       "id": "phasors",
@@ -207,30 +357,58 @@
     {
       "id": "ac-power",
       "title": "AC power and power factor",
-      "topics": ["AC power", "complex power", "power factor correction"]
+      "topics": [
+        "AC power",
+        "complex power",
+        "power factor correction"
+      ]
     },
-    { "id": "resonance", "title": "Resonance", "topics": ["resonance", "bandwidth and quality factor"] }
+    {
+      "id": "resonance",
+      "title": "Resonance",
+      "topics": [
+        "resonance",
+        "bandwidth and quality factor"
+      ]
+    }
   ],
   "linear": [
     {
       "id": "first-order",
       "title": "First-order circuits and transients",
-      "topics": ["RC step response", "RL transient", "first-order frequency response", "first-order low-pass filter"]
+      "topics": [
+        "RC step response",
+        "RL transient",
+        "first-order frequency response",
+        "first-order low-pass filter"
+      ]
     },
     {
       "id": "laplace",
       "title": "Laplace transforms",
-      "topics": ["inverse Laplace transform", "final value theorem", "initial value theorem"]
+      "topics": [
+        "inverse Laplace transform",
+        "final value theorem",
+        "initial value theorem"
+      ]
     },
     {
       "id": "transfer-functions",
       "title": "Transfer functions",
-      "topics": ["transfer functions", "transfer functions of RL circuits", "step response and transfer functions"]
+      "topics": [
+        "transfer functions",
+        "transfer functions of RL circuits",
+        "step response and transfer functions"
+      ]
     },
     {
       "id": "frequency-response",
       "title": "Frequency response and Bode plots",
-      "topics": ["frequency response", "Bode plots", "parallel resonance"]
+      "topics": [
+        "frequency response",
+        "Bode plots",
+        "parallel resonance"
+      ]
     },
     {
       "id": "second-order",
@@ -248,12 +426,22 @@
     {
       "id": "continuous",
       "title": "Continuous-time signals and convolution",
-      "topics": ["continuous-time convolution", "convolution with an impulse", "Fourier transform of a pulse"]
+      "topics": [
+        "continuous-time convolution",
+        "convolution with an impulse",
+        "Fourier transform of a pulse"
+      ]
     },
     {
       "id": "sampling",
       "title": "Sampling and quantization",
-      "topics": ["Nyquist rate", "sampling and aliasing", "aliasing", "discrete-time sinusoids", "analog-to-digital conversion"]
+      "topics": [
+        "Nyquist rate",
+        "sampling and aliasing",
+        "aliasing",
+        "discrete-time sinusoids",
+        "analog-to-digital conversion"
+      ]
     },
     {
       "id": "discrete",
@@ -266,28 +454,57 @@
         "stability of discrete systems"
       ]
     },
-    { "id": "filters", "title": "Filters", "topics": ["FIR filters", "IIR filters", "Butterworth filters", "bandpass filters"] }
+    {
+      "id": "filters",
+      "title": "Filters",
+      "topics": [
+        "FIR filters",
+        "IIR filters",
+        "Butterworth filters",
+        "bandpass filters"
+      ]
+    }
   ],
   "electronics": [
     {
       "id": "diodes",
       "title": "Semiconductors and diodes",
-      "topics": ["semiconductor doping", "diode equation", "diode clipper", "zener voltage regulation"]
+      "topics": [
+        "semiconductor doping",
+        "diode equation",
+        "diode clipper",
+        "zener voltage regulation"
+      ]
     },
     {
       "id": "power-supplies",
       "title": "Rectifiers and power supplies",
-      "topics": ["half-wave rectifier", "bridge rectifier", "rectifier ripple", "buck converter", "boost converter"]
+      "topics": [
+        "half-wave rectifier",
+        "bridge rectifier",
+        "rectifier ripple",
+        "buck converter",
+        "boost converter"
+      ]
     },
     {
       "id": "bjt",
       "title": "Bipolar transistors",
-      "topics": ["BJT operating regions", "BJT bias point", "small-signal model", "common-emitter amplifier"]
+      "topics": [
+        "BJT operating regions",
+        "BJT bias point",
+        "small-signal model",
+        "common-emitter amplifier"
+      ]
     },
     {
       "id": "mosfet",
       "title": "MOSFETs",
-      "topics": ["MOSFET operating regions", "MOSFET bias point", "MOSFET small-signal gain"]
+      "topics": [
+        "MOSFET operating regions",
+        "MOSFET bias point",
+        "MOSFET small-signal gain"
+      ]
     },
     {
       "id": "op-amps",
@@ -317,12 +534,21 @@
     {
       "id": "single-phase",
       "title": "Single-phase power",
-      "topics": ["single-phase complex power", "power triangle", "power factor correction"]
+      "topics": [
+        "single-phase complex power",
+        "power triangle",
+        "power factor correction"
+      ]
     },
     {
       "id": "three-phase",
       "title": "Three-phase circuits",
-      "topics": ["three-phase power", "wye-connected load", "delta-connected load", "balanced three-phase circuits"]
+      "topics": [
+        "three-phase power",
+        "wye-connected load",
+        "delta-connected load",
+        "balanced three-phase circuits"
+      ]
     },
     {
       "id": "transformers",
@@ -339,7 +565,11 @@
     {
       "id": "per-unit",
       "title": "The per-unit system and faults",
-      "topics": ["per-unit impedance", "change of base", "per-unit fault analysis"]
+      "topics": [
+        "per-unit impedance",
+        "change of base",
+        "per-unit fault analysis"
+      ]
     },
     {
       "id": "transmission",
@@ -355,36 +585,78 @@
     {
       "id": "machines",
       "title": "Motors and generators",
-      "topics": ["generator frequency", "induction motor slip", "slip", "motor input current", "DC motor back emf"]
+      "topics": [
+        "generator frequency",
+        "induction motor slip",
+        "slip",
+        "motor input current",
+        "DC motor back emf"
+      ]
     },
-    { "id": "protection", "title": "Protection", "topics": ["protective coordination", "differential protection"] }
+    {
+      "id": "protection",
+      "title": "Protection",
+      "topics": [
+        "protective coordination",
+        "differential protection"
+      ]
+    }
   ],
   "em": [
     {
       "id": "electrostatics",
       "title": "Electrostatics",
-      "topics": ["electric field of point charges", "electric potential and work", "Gauss's law"]
+      "topics": [
+        "electric field of point charges",
+        "electric potential and work",
+        "Gauss's law"
+      ]
     },
     {
       "id": "capacitance",
       "title": "Capacitance and dielectrics",
-      "topics": ["capacitance and energy", "capacitor with layered dielectrics", "coaxial capacitance"]
+      "topics": [
+        "capacitance and energy",
+        "capacitor with layered dielectrics",
+        "coaxial capacitance"
+      ]
     },
     {
       "id": "magnetostatics",
       "title": "Magnetostatics",
-      "topics": ["Ampère's law", "force between conductors", "solenoid inductance", "magnetic circuits"]
+      "topics": [
+        "Ampère's law",
+        "force between conductors",
+        "solenoid inductance",
+        "magnetic circuits"
+      ]
     },
     {
       "id": "electrodynamics",
       "title": "Faraday's law and Maxwell's equations",
-      "topics": ["Faraday's law", "Maxwell's equations"]
+      "topics": [
+        "Faraday's law",
+        "Maxwell's equations"
+      ]
     },
-    { "id": "waves", "title": "Plane waves", "topics": ["plane waves", "wavelength in a dielectric", "skin depth"] },
+    {
+      "id": "waves",
+      "title": "Plane waves",
+      "topics": [
+        "plane waves",
+        "wavelength in a dielectric",
+        "skin depth"
+      ]
+    },
     {
       "id": "transmission-lines",
       "title": "Transmission lines",
-      "topics": ["transmission line parameters", "reflection and VSWR", "quarter-wave transformer", "transmission line stubs"]
+      "topics": [
+        "transmission line parameters",
+        "reflection and VSWR",
+        "quarter-wave transformer",
+        "transmission line stubs"
+      ]
     }
   ],
   "controls": [
@@ -411,62 +683,121 @@
     {
       "id": "steady-state",
       "title": "Steady-state error and controllers",
-      "topics": ["steady-state error", "system type and ramp error", "proportional control", "proportional and integral action"]
+      "topics": [
+        "steady-state error",
+        "system type and ramp error",
+        "proportional control",
+        "proportional and integral action"
+      ]
     },
     {
       "id": "stability",
       "title": "Stability: Routh-Hurwitz and root locus",
-      "topics": ["Routh-Hurwitz criterion", "root locus asymptotes", "root locus breakaway"]
+      "topics": [
+        "Routh-Hurwitz criterion",
+        "root locus asymptotes",
+        "root locus breakaway"
+      ]
     },
     {
       "id": "frequency",
       "title": "Frequency response and stability margins",
-      "topics": ["sinusoidal steady state", "Bode plots", "gain margin", "phase margin", "time delay in the loop"]
+      "topics": [
+        "sinusoidal steady state",
+        "Bode plots",
+        "gain margin",
+        "phase margin",
+        "time delay in the loop"
+      ]
     }
   ],
   "comms": [
     {
       "id": "am",
       "title": "Amplitude modulation",
-      "topics": ["amplitude modulation", "AM spectrum", "AM bandwidth", "AM power"]
+      "topics": [
+        "amplitude modulation",
+        "AM spectrum",
+        "AM bandwidth",
+        "AM power"
+      ]
     },
-    { "id": "fm", "title": "Frequency modulation", "topics": ["Carson's rule", "frequency modulation"] },
+    {
+      "id": "fm",
+      "title": "Frequency modulation",
+      "topics": [
+        "Carson's rule",
+        "frequency modulation"
+      ]
+    },
     {
       "id": "digital",
       "title": "Digital modulation and channel capacity",
-      "topics": ["digital modulation", "symbol rate and bit rate", "Nyquist capacity", "Shannon capacity"]
+      "topics": [
+        "digital modulation",
+        "symbol rate and bit rate",
+        "Nyquist capacity",
+        "Shannon capacity"
+      ]
     },
     {
       "id": "pcm",
       "title": "Pulse-code modulation and multiplexing",
-      "topics": ["pulse-code modulation", "quantization noise", "time-division multiplexing", "frequency-division multiplexing"]
+      "topics": [
+        "pulse-code modulation",
+        "quantization noise",
+        "time-division multiplexing",
+        "frequency-division multiplexing"
+      ]
     },
     {
       "id": "links",
       "title": "Antennas and link budgets",
-      "topics": ["antenna gain", "free-space path loss", "link budget"]
+      "topics": [
+        "antenna gain",
+        "free-space path loss",
+        "link budget"
+      ]
     }
   ],
   "networks": [
     {
       "id": "layers",
       "title": "Layers, protocols and topologies",
-      "topics": ["OSI layers", "network topologies", "transport protocols", "flow control"]
+      "topics": [
+        "OSI layers",
+        "network topologies",
+        "transport protocols",
+        "flow control"
+      ]
     },
     {
       "id": "addressing",
       "title": "IP addressing and subnetting",
-      "topics": ["IPv4 subnetting", "address resolution", "name resolution"]
+      "topics": [
+        "IPv4 subnetting",
+        "address resolution",
+        "name resolution"
+      ]
     },
     {
       "id": "delay",
       "title": "Delay and throughput",
-      "topics": ["propagation delay", "delay analysis", "bandwidth-delay product"]
+      "topics": [
+        "propagation delay",
+        "delay analysis",
+        "bandwidth-delay product"
+      ]
     },
     {
       "id": "errors-security",
       "title": "Error control and security",
-      "topics": ["parity", "Hamming distance", "error correction", "public-key cryptography"]
+      "topics": [
+        "parity",
+        "Hamming distance",
+        "error correction",
+        "public-key cryptography"
+      ]
     }
   ],
   "digital": [
@@ -485,27 +816,52 @@
     {
       "id": "boolean",
       "title": "Boolean algebra",
-      "topics": ["Boolean algebra", "De Morgan's theorems", "Boolean simplification", "NAND as a universal gate"]
+      "topics": [
+        "Boolean algebra",
+        "De Morgan's theorems",
+        "Boolean simplification",
+        "NAND as a universal gate"
+      ]
     },
     {
       "id": "k-maps",
       "title": "Karnaugh maps and minimization",
-      "topics": ["Karnaugh maps", "minimal sum of products", "static hazards"]
+      "topics": [
+        "Karnaugh maps",
+        "minimal sum of products",
+        "static hazards"
+      ]
     },
     {
       "id": "combinational",
       "title": "Combinational building blocks",
-      "topics": ["reading a logic diagram", "adders", "multiplexers", "programmable logic devices"]
+      "topics": [
+        "reading a logic diagram",
+        "adders",
+        "multiplexers",
+        "programmable logic devices"
+      ]
     },
     {
       "id": "flip-flops",
       "title": "Latches, flip-flops and timing",
-      "topics": ["SR latch", "JK flip-flops", "flip-flop timing", "maximum clock frequency"]
+      "topics": [
+        "SR latch",
+        "JK flip-flops",
+        "flip-flop timing",
+        "maximum clock frequency"
+      ]
     },
     {
       "id": "counters-fsm",
       "title": "Counters and state machines",
-      "topics": ["ripple counters", "counter design", "Johnson counter", "Mealy and Moore machines", "state assignment"]
+      "topics": [
+        "ripple counters",
+        "counter design",
+        "Johnson counter",
+        "Mealy and Moore machines",
+        "state assignment"
+      ]
     }
   ],
   "computer": [
@@ -523,12 +879,24 @@
     {
       "id": "performance",
       "title": "Processor performance",
-      "topics": ["CPU performance equation", "CPU performance", "MIPS rating", "Amdahl's law", "pipelining"]
+      "topics": [
+        "CPU performance equation",
+        "CPU performance",
+        "MIPS rating",
+        "Amdahl's law",
+        "pipelining"
+      ]
     },
     {
       "id": "memory",
       "title": "Memory hierarchy and caches",
-      "topics": ["address bits", "memory bandwidth", "cache organization", "cache address fields", "average memory access time"]
+      "topics": [
+        "address bits",
+        "memory bandwidth",
+        "cache organization",
+        "cache address fields",
+        "average memory access time"
+      ]
     },
     {
       "id": "vm-io",
@@ -546,14 +914,38 @@
     {
       "id": "fundamentals",
       "title": "Programming fundamentals",
-      "topics": ["operator precedence", "bitwise operations", "code tracing", "recursion"]
+      "topics": [
+        "operator precedence",
+        "bitwise operations",
+        "code tracing",
+        "recursion"
+      ]
     },
-    { "id": "data-structures", "title": "Data structures", "topics": ["stacks", "data structures", "binary search trees"] },
+    {
+      "id": "data-structures",
+      "title": "Data structures",
+      "topics": [
+        "stacks",
+        "data structures",
+        "binary search trees"
+      ]
+    },
     {
       "id": "algorithms",
       "title": "Algorithms and complexity",
-      "topics": ["algorithm complexity", "searching", "sorting algorithms"]
+      "topics": [
+        "algorithm complexity",
+        "searching",
+        "sorting algorithms"
+      ]
     },
-    { "id": "design-testing", "title": "Software design and testing", "topics": ["software design", "software testing"] }
+    {
+      "id": "design-testing",
+      "title": "Software design and testing",
+      "topics": [
+        "software design",
+        "software testing"
+      ]
+    }
   ]
 }

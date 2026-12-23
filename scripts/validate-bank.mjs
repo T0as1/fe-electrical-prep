@@ -8,7 +8,7 @@
  * Exits with code 1 if any question breaks a rule, so it can gate a commit
  * or a build.
  */
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -30,11 +30,63 @@ if (!Array.isArray(bank.questions)) {
   if (!topicsUsed.has(key)) errors.push(`chapter ${key.split(':')[0]}/${chapterId}: topic "${key.split(':')[1]}" has no question`);
 }
 
+// Courses: every lesson belongs to a chapter of its area and every step is well-formed.
+const coursesDir = join(root, 'src/data/courses');
+if (existsSync(coursesDir)) {
+  for (const file of readdirSync(coursesDir).filter((f) => f.endsWith('.json'))) {
+    const course = JSON.parse(readFileSync(join(coursesDir, file), 'utf8'));
+    const where = `courses/${file}`;
+    if (!areaById.has(course.area)) errors.push(`${where}: unknown area "${course.area}"`);
+    const chapterIds = new Set((chapters[course.area] ?? []).map((c) => c.id));
+    for (const [chapterId, lesson] of Object.entries(course.lessons ?? {})) {
+      const at = `${where} ${chapterId}`;
+      if (!chapterIds.has(chapterId)) errors.push(`${at}: no such chapter in src/data/chapters.json`);
+      if (lesson.area !== course.area || lesson.chapter !== chapterId) errors.push(`${at}: lesson area/chapter do not match its key`);
+      if (typeof lesson.goal !== 'string' || lesson.goal.length < 10) errors.push(`${at}: needs a goal line`);
+      if (!Number.isInteger(lesson.minutes) || lesson.minutes < 1) errors.push(`${at}: minutes must be a positive integer`);
+      if (!Array.isArray(lesson.steps) || lesson.steps.length < 3) errors.push(`${at}: a lesson needs at least three steps`);
+      let checks = 0;
+      for (const [i, step] of (lesson.steps ?? []).entries()) {
+        const sat = `${at} step ${i + 1}`;
+        switch (step.kind) {
+          case 'idea':
+            if (typeof step.text !== 'string' || step.text.length < 20) errors.push(`${sat}: idea needs text`);
+            break;
+          case 'example':
+            if (typeof step.problem !== 'string' || !Array.isArray(step.lines) || step.lines.length === 0 || typeof step.answer !== 'string')
+              errors.push(`${sat}: example needs a problem, lines and an answer`);
+            break;
+          case 'check':
+            checks += 1;
+            if (!Array.isArray(step.options) || step.options.length < 2 || step.options.length > 4) errors.push(`${sat}: check needs 2 to 4 options`);
+            else if (new Set(step.options).size !== step.options.length) errors.push(`${sat}: check has duplicate options`);
+            if (!Number.isInteger(step.answer) || step.answer < 0 || step.answer >= (step.options?.length ?? 0)) errors.push(`${sat}: check answer out of range`);
+            if (typeof step.explanation !== 'string' || step.explanation.length < 10) errors.push(`${sat}: check needs an explanation`);
+            break;
+          case 'recap':
+            if (!Array.isArray(step.items) || step.items.length === 0) errors.push(`${sat}: recap needs items`);
+            break;
+          default:
+            errors.push(`${sat}: unknown step kind "${step.kind}"`);
+        }
+        if (step.figure && (typeof step.figure.svg !== 'string' || typeof step.figure.alt !== 'string' || !step.figure.alt))
+          errors.push(`${sat}: figure needs svg and alt`);
+        for (const text of [step.text, step.problem, step.explanation, step.prompt, ...(step.lines ?? []), ...(step.items ?? [])]) {
+          if (typeof text === 'string' && /[^ ]  [^ ]|--| [,.;:]/.test(text)) errors.push(`${sat}: typography (double space, -- or space before punctuation)`);
+        }
+      }
+      if (checks === 0) errors.push(`${at}: a lesson needs at least one check`);
+      if (lesson.steps?.[lesson.steps.length - 1]?.kind !== 'recap') errors.push(`${at}: the last step should be a recap`);
+    }
+  }
+}
+
 report();
 }
 
-const freeTotal = areas.reduce((n, a) => n + (a.free ?? 0), 0);
-if (freeTotal !== 30) errors.push(`free questions across areas must total 30, got ${freeTotal}`);
+for (const a of areas) {
+  if (!Number.isInteger(a.free) || a.free < 1) errors.push(`area ${a.id}: free must be a positive integer`);
+}
 
 // Chapters: every area has an ordered list, every topic sits in exactly one chapter.
 const chapterOfTopic = new Map();

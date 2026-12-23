@@ -31,6 +31,8 @@ export default function RootLayout() {
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="area/[id]" options={{ title: 'Area', ...inner('/learn', 'Learn') }} />
         <Stack.Screen name="question/[id]" options={{ title: 'Question', ...inner('/learn', 'Learn') }} />
+        <Stack.Screen name="lesson/[area]/[chapter]" options={{ title: 'Lesson', ...inner('/learn', 'Learn') }} />
+        <Stack.Screen name="quiz/[area]/[chapter]" options={{ title: 'Quiz', ...inner('/learn', 'Learn') }} />
         <Stack.Screen name="exam/run" options={{ title: 'Exam', headerShown: false, gestureEnabled: false }} />
         <Stack.Screen name="exam/result/[id]" options={{ title: 'Results', ...inner('/exam', 'Exams') }} />
         <Stack.Screen name="pro" options={{ title: 'Pro', ...inner('/', 'Home') }} />

@@ -23,7 +23,8 @@ const pages = [];
       if (name !== '_expo' && name !== 'assets' && !name.startsWith('(')) walk(full);
     } else if (name.endsWith('.html')) {
       const rel = relative(dist, full).split('\\').join('/');
-      if (!skip.has(rel)) pages.push(rel);
+      // Quiz pages are reached from their course, not from search.
+      if (!skip.has(rel) && !rel.startsWith('quiz/')) pages.push(rel);
     }
   }
 })(dist);

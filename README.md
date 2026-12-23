@@ -53,6 +53,10 @@ In practice: A to D (or 1 to 4) answer, Enter, → or N moves on. In an exam: A 
 
 Stems, options and explanations use a light notation that `src/ui/RichText.tsx` renders as real sub- and superscripts: `V_DS`, `R_{eq}`, `x^2`, `e^(−t/τ)`. The same rule draws labels in the figures (`tools/bank/fig.py`), so a symbol reads the same in the text and in the diagram. Unicode sub- and superscripts (`10⁻⁶`, `I₁`) are fine too.
 
+## Courses and lessons
+
+An area becomes a course once its chapters have lessons. A lesson (`src/data/courses/<area>.json`, written by `tools/course/<area>.py` with figures from `fig.py`) is a chain of small steps the student taps through, never a page of text: an `idea` (a few sentences and a picture), an `example` revealed one line at a time, a `check` (two to four options, instant feedback, an optional hint) and a closing `recap`. The lesson screen (`src/app/lesson/[area]/[chapter].tsx`) records the furthest step reached, so the beta shows where people stop. Each chapter of a course runs Lesson → Practice (the chapter's questions, easy to hard, `mode=chapter`) → Quiz (`src/app/quiz/[area]/[chapter].tsx`: five questions, at most one wrong passes a short quiz, a fail points back to the lesson). Lessons earn 30 XP and a first quiz pass 40 (`XP` in `src/game/rules.ts`); passes are kept in `progress.courses`. In a course area the whole of chapter 1 is free (`COURSE_AREAS` in `src/data/course-areas.ts`). The checker validates every lesson file.
+
 ## Chapters
 
 Every area is a short course. `src/data/chapters.json` lists its chapters in teaching order, each as a list of question topics (the `topic` field), and `src/data/bank.ts` orders the area by chapter, then by difficulty inside the chapter, then by the order the chapter lists its topics. Everything that walks an area follows that order: the area screen (numbered sections with progress), Next on the question screen (which announces the next chapter), the Continue row, and the free sample, which is the start of chapter 1 of every area. The validator refuses a question whose topic is not in a chapter of its area, so a new topic has to be placed before it can ship.
@@ -89,7 +93,9 @@ src/app/                     screens (Expo Router: one file per screen)
   (tabs)/learn.tsx           Learn: the 17 areas in four sections, each a course of chapters
   (tabs)/exam.tsx            pick an exam size; past exams
   (tabs)/robot.tsx           the robot: level, upgrades, cosmetics, achievements
-  area/[id].tsx              one area: numbered chapters, each easy to hard (pre-rendered per area on the web)
+  area/[id].tsx              one area: numbered chapters, each easy to hard; a course syllabus when lessons exist (pre-rendered per area)
+  lesson/[area]/[chapter].tsx a lesson, one step at a time
+  quiz/[area]/[chapter].tsx  the chapter quiz
   question/[id].tsx          one question: answer, explanation, next (pre-rendered per question)
   exam/run.tsx               the timed exam
   exam/result/[id].tsx       score, results by area, review every question
@@ -98,6 +104,8 @@ src/app/                     screens (Expo Router: one file per screen)
 src/home/TodayCard.tsx       the Today card (Daily 10, review due, continue, pace, weak spots)
 src/data/areas.json          the 17 exam areas, official ranges, bank targets, free counts, Learn sections
 src/data/chapters.json       every area's chapters in teaching order, as lists of question topics
+src/data/courses/            the lessons of each course, one JSON file per area (written by tools/course)
+src/data/courses.ts          course and lesson lookups; src/data/lessons.ts documents the step kinds
 src/data/chapters.ts         chapter lookups; src/data/bank.ts orders each area by chapter, then easy to hard
 src/data/bank/questions.json the question bank
 src/data/types.ts            the question record, documented
@@ -114,6 +122,7 @@ store/                       store listing text and the beta launch posts
 scripts/validate-bank.mjs    the bank checker behind npm run validate
 scripts/sitemap.mjs          sitemap.xml and 404.html for the web build
 tools/bank/                  the Python generators that wrote the bank (arithmetic computed in code); fig.py draws the figures; rewrite_*.py rewrote the weakest originals in place; balance_answers.py spreads the answer letters
+tools/course/<area>.py       writes the lessons of a course, figures drawn with fig.py
 tools/brand/make_icons.py    draws every icon and the share card from the robot
 .github/workflows/web.yml    builds and deploys the web app to GitHub Pages
 eas.json                     Expo build profiles for the store apps

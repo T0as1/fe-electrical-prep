@@ -64,7 +64,7 @@ export default function QuestionScreen() {
   }
   // Keyed on the question and the review pick, so moving to the next question starts with a clean slate.
   const reviewPick = pickedParam === undefined ? null : pickedParam === '' ? -1 : Number(pickedParam);
-  const flow: Flow = mode === 'wrong' ? 'wrong' : mode === 'queue' ? 'queue' : 'area';
+  const flow: Flow = mode === 'wrong' ? 'wrong' : mode === 'queue' ? 'queue' : mode === 'chapter' ? 'chapter' : 'area';
   return (
     <QuestionView key={`${question.id}:${pickedParam ?? ''}`} question={question} reviewPick={reviewPick} flow={flow} />
   );
@@ -75,7 +75,10 @@ export default function QuestionScreen() {
  * the area answered wrong before, or through a session queue (today's mix or
  * spaced review).
  */
-type Flow = 'area' | 'wrong' | 'queue';
+type Flow = 'area' | 'wrong' | 'queue' | 'chapter';
+
+/** Questions in a chapter quiz (kept in step with the quiz screen). */
+const QUIZ_SIZE = 5;
 
 /** Exam pace, for comparison: 5 h 20 min for 110 questions. */
 const EXAM_SECONDS_PER_QUESTION = Math.round((5 * 3600 + 20 * 60) / 110);
@@ -118,11 +121,13 @@ function QuestionView({ question, reviewPick, flow }: { question: Question; revi
         : undefined
       : siblings
           .slice(position + 1)
+          .filter((q) => flow !== 'chapter' || chapterOf(q)?.chapter.id === place?.chapter.id)
           .find((q) => open(q) && (flow !== 'wrong' || progress.answers[q.id]?.correct === false));
   const reviewing = reviewPick !== null;
   const answered = picked !== null;
   const previous = progress.answers[question.id];
   const nextPlace = next && flow === 'area' ? chapterOf(next) : undefined;
+  const chapterPractice = flow === 'chapter' && place ? place : null;
   const startsNewChapter = !!nextPlace && !!place && nextPlace.chapter.id !== place.chapter.id;
 
   const choose = (index: 0 | 1 | 2 | 3) => {
@@ -190,7 +195,7 @@ function QuestionView({ question, reviewPick, flow }: { question: Question; revi
     inQueue && queue
       ? `${queue.title} · ${inQueue.index + 1} of ${inQueue.total}`
       : place
-        ? `Chapter ${place.chapter.number} · ${place.index + 1} of ${place.total}`
+        ? `Chapter ${place.chapter.number}${flow === 'chapter' ? ' practice' : ''} · ${place.index + 1} of ${place.total}`
         : `Question ${position + 1} of ${siblings.length}`;
   const blankInExam = reviewing && picked === -1;
   const sessionScore = inQueue && queue ? queueScore(queue, progress.answers) : null;
@@ -316,7 +321,27 @@ function QuestionView({ question, reviewPick, flow }: { question: Question; revi
             <Button title="Back home" onPress={finishQueue} />
           </Card>
         )}
-        {answered && !reviewing && !next && flow !== 'queue' && (
+        {answered && !reviewing && !next && chapterPractice && (
+          <Card style={{ borderColor: palette.accent }}>
+            <Heading>Chapter {chapterPractice.chapter.number} practice done</Heading>
+            <Meta>Ready to tick the chapter off? The quiz is {QUIZ_SIZE} questions, and at most one wrong passes it.</Meta>
+            <Button
+              title="Take the chapter quiz"
+              onPress={() =>
+                router.replace({
+                  pathname: '/quiz/[area]/[chapter]',
+                  params: { area: question.area, chapter: chapterPractice.chapter.id },
+                })
+              }
+            />
+            <Button
+              title="Back to the course"
+              kind="secondary"
+              onPress={() => router.dismissTo({ pathname: '/area/[id]', params: { id: question.area } })}
+            />
+          </Card>
+        )}
+        {answered && !reviewing && !next && flow !== 'queue' && !chapterPractice && (
           <View style={styles.doneBox}>
             <Meta style={styles.done}>
               {flow === 'wrong'

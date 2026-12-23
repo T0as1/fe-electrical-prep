@@ -1,0 +1,155 @@
+{
+  "area": "circuits",
+  "lessons": {
+    "laws": {
+      "area": "circuits",
+      "chapter": "laws",
+      "goal": "Use Ohm's law and Kirchhoff's two laws to find any current or voltage in a single loop.",
+      "minutes": 6,
+      "steps": [
+        {
+          "kind": "idea",
+          "text": "A circuit is a closed path. The source pushes charge around it, the resistor resists, and the result is a current. Ohm's law says how much: the current is the voltage divided by the resistance, I = V/R. Push harder and more flows; resist more and less flows.",
+          "title": "What a circuit does",
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 160\" width=\"280\" height=\"160\"><defs><marker id=\"arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#1F2933\"/></marker><marker id=\"arrow-accent\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#1F6FEB\"/></marker></defs><line x1=\"60\" y1=\"120\" x2=\"60\" y2=\"92\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"60\" cy=\"80\" r=\"12\" stroke=\"#1F2933\" stroke-width=\"2\" fill=\"none\"/><line x1=\"60\" y1=\"68\" x2=\"60\" y2=\"40\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"60\" y=\"78.5\" text-anchor=\"middle\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1F2933\">+</text><text x=\"60\" y=\"89.5\" text-anchor=\"middle\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1F2933\">−</text><text x=\"38\" y=\"84\" text-anchor=\"end\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"13\" font-weight=\"normal\" fill=\"#1F2933\">9 V</text><line x1=\"60\" y1=\"40\" x2=\"220\" y2=\"40\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"220\" y1=\"40\" x2=\"220\" y2=\"62\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M 220 62 L 220 65 L 214 68 L 226 74 L 214 80 L 226 86 L 214 92 L 220 95 L 220 98\" stroke=\"#1F2933\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><line x1=\"220\" y1=\"98\" x2=\"220\" y2=\"120\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"204\" y=\"84\" text-anchor=\"end\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"13\" font-weight=\"normal\" fill=\"#1F2933\">3 Ω</text><line x1=\"220\" y1=\"120\" x2=\"60\" y2=\"120\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"130\" y1=\"28\" x2=\"150\" y2=\"28\" stroke=\"#1F6FEB\" stroke-width=\"2\" marker-end=\"url(#arrow-accent)\"/><text x=\"140\" y=\"20\" text-anchor=\"middle\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#1F6FEB\">I</text></svg>",
+            "width": 280,
+            "height": 160,
+            "alt": "A 9 V source in a loop with a single 3 Ω resistor; the current I flows clockwise."
+          }
+        },
+        {
+          "kind": "check",
+          "prompt": "In the loop above, the 9 V source drives the 3 Ω resistor. The current I is:",
+          "options": [
+            "3 A",
+            "27 A",
+            "0.333 A",
+            "12 A"
+          ],
+          "answer": 0,
+          "explanation": "I = V/R = 9/3 = 3 A. Multiplying gives 27 A, which has the wrong units; the division is the whole law.",
+          "hint": "I = V/R: divide the volts by the ohms."
+        },
+        {
+          "kind": "idea",
+          "text": "The same law rearranges to whatever you are missing: V = IR, I = V/R, R = V/I. Power is the rate at which the resistor turns electrical energy into heat: P = VI, and with Ohm's law that is also P = I²R or P = V²/R. Pick the form that uses the two things you know.",
+          "title": "Ohm's law three ways, plus power"
+        },
+        {
+          "kind": "check",
+          "prompt": "A 100 Ω resistor carries 0.2 A. The voltage across it and the power it dissipates are:",
+          "options": [
+            "20 V and 4 W",
+            "500 V and 4 W",
+            "20 V and 2,000 W",
+            "20 V and 100 W"
+          ],
+          "answer": 0,
+          "explanation": "V = IR = 0.2 × 100 = 20 V, and P = I²R = 0.2² × 100 = 4 W (or VI = 20 × 0.2, the same). Dividing R by I gives 500, which is not a voltage, and 100 W is the resistance mislabelled as a power.",
+          "hint": "V = IR first, then P = I²R."
+        },
+        {
+          "kind": "idea",
+          "text": "Charge is never created or lost at a junction, so whatever current flows into a node must flow out of it. That is Kirchhoff's current law, KCL: sum of currents in = sum of currents out. Think of water pipes meeting at a joint: what arrives has to leave.",
+          "title": "Kirchhoff's current law",
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 150\" width=\"300\" height=\"150\"><defs><marker id=\"arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#1F2933\"/></marker><marker id=\"arrow-accent\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#1F6FEB\"/></marker></defs><line x1=\"30\" y1=\"100\" x2=\"150\" y2=\"100\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"150\" y1=\"100\" x2=\"270\" y2=\"100\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"150\" y1=\"100\" x2=\"150\" y2=\"25\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"150\" cy=\"100\" r=\"3.2\" fill=\"#1F2933\"/><line x1=\"80\" y1=\"88\" x2=\"100\" y2=\"88\" stroke=\"#1F6FEB\" stroke-width=\"2\" marker-end=\"url(#arrow-accent)\"/><text x=\"90\" y=\"80\" text-anchor=\"middle\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#1F6FEB\">5 A</text><line x1=\"150\" y1=\"78\" x2=\"150\" y2=\"48\" stroke=\"#1F6FEB\" stroke-width=\"2\" marker-end=\"url(#arrow-accent)\"/><text x=\"162\" y=\"64\" text-anchor=\"start\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#1F6FEB\">2 A</text><line x1=\"200\" y1=\"88\" x2=\"220\" y2=\"88\" stroke=\"#1F6FEB\" stroke-width=\"2\" marker-end=\"url(#arrow-accent)\"/><text x=\"210\" y=\"80\" text-anchor=\"middle\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#1F6FEB\">I = ?</text></svg>",
+            "width": 300,
+            "height": 150,
+            "alt": "A node with 5 A flowing in from the left, 2 A leaving upward and an unknown current I leaving to the right."
+          }
+        },
+        {
+          "kind": "check",
+          "prompt": "At the node above, 5 A arrives and 2 A leaves upward. The current I leaving to the right is:",
+          "options": [
+            "3 A",
+            "7 A",
+            "5 A",
+            "2 A"
+          ],
+          "answer": 0,
+          "explanation": "In = out: 5 = 2 + I, so I = 3 A. Adding the two gives 7 A, which would mean current appeared from nowhere.",
+          "hint": "What comes in must go out: 5 = 2 + I."
+        },
+        {
+          "kind": "idea",
+          "text": "Go once around any closed loop and you come back to the voltage you started from, so the rises must equal the drops. That is Kirchhoff's voltage law, KVL. A source is a rise when you pass it from − to +; a resistor is a drop when you pass it in the direction of the current, and the drop is IR. So in the loop shown, 12 V = V₁ + V₂.",
+          "title": "Kirchhoff's voltage law",
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 170\" width=\"300\" height=\"170\"><defs><marker id=\"arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#1F2933\"/></marker><marker id=\"arrow-accent\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#1F6FEB\"/></marker></defs><line x1=\"60\" y1=\"130\" x2=\"60\" y2=\"97\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"60\" cy=\"85\" r=\"12\" stroke=\"#1F2933\" stroke-width=\"2\" fill=\"none\"/><line x1=\"60\" y1=\"73\" x2=\"60\" y2=\"40\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"60\" y=\"83.5\" text-anchor=\"middle\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1F2933\">+</text><text x=\"60\" y=\"94.5\" text-anchor=\"middle\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1F2933\">−</text><text x=\"38\" y=\"89\" text-anchor=\"end\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"13\" font-weight=\"normal\" fill=\"#1F2933\">12 V</text><line x1=\"60\" y1=\"40\" x2=\"97\" y2=\"40\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M 97 40 L 100 40 L 103 46 L 109 34 L 115 46 L 121 34 L 127 46 L 130 40 L 133 40\" stroke=\"#1F2933\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><line x1=\"133\" y1=\"40\" x2=\"170\" y2=\"40\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"115\" y=\"28\" text-anchor=\"middle\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"13\" font-weight=\"normal\" fill=\"#1F2933\">2 Ω</text><line x1=\"170\" y1=\"40\" x2=\"240\" y2=\"40\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"240\" y1=\"40\" x2=\"240\" y2=\"67\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M 240 67 L 240 70 L 234 73 L 246 79 L 234 85 L 246 91 L 234 97 L 240 100 L 240 103\" stroke=\"#1F2933\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><line x1=\"240\" y1=\"103\" x2=\"240\" y2=\"130\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"224\" y=\"89\" text-anchor=\"end\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"13\" font-weight=\"normal\" fill=\"#1F2933\">4 Ω</text><line x1=\"240\" y1=\"130\" x2=\"60\" y2=\"130\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"197.5\" y1=\"26\" x2=\"217.5\" y2=\"26\" stroke=\"#1F6FEB\" stroke-width=\"2\" marker-end=\"url(#arrow-accent)\"/><text x=\"207.5\" y=\"18\" text-anchor=\"middle\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#1F6FEB\">I</text><text x=\"88\" y=\"60\" text-anchor=\"middle\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1F2933\">+</text><text x=\"142\" y=\"60\" text-anchor=\"middle\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1F2933\">−</text><text x=\"115\" y=\"60\" text-anchor=\"middle\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#1F6FEB\">V₁</text><text x=\"258\" y=\"67\" text-anchor=\"middle\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1F2933\">+</text><text x=\"258\" y=\"111\" text-anchor=\"middle\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1F2933\">−</text><text x=\"258\" y=\"89\" text-anchor=\"middle\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#1F6FEB\">V₂</text></svg>",
+            "width": 300,
+            "height": 170,
+            "alt": "A 12 V source with 2 Ω and 4 Ω resistors in a single loop; the current I flows clockwise, with + and − marks showing the voltage across each resistor."
+          }
+        },
+        {
+          "kind": "example",
+          "title": "Walk the loop",
+          "problem": "Find the current I and the voltages V₁ and V₂ in the loop above (12 V source, 2 Ω and 4 Ω in series).",
+          "lines": [
+            "One loop, one current: the same I flows through both resistors, so they add up to 2 + 4 = 6 Ω.",
+            "Ohm's law on the whole loop: I = 12/6 = 2 A.",
+            "Each drop is IR: V₁ = 2 × 2 = 4 V and V₂ = 2 × 4 = 8 V.",
+            "KVL check: 4 + 8 = 12 V, the rise. The bigger resistor takes the bigger share of the voltage."
+          ],
+          "answer": "I = 2 A, V₁ = 4 V, V₂ = 8 V"
+        },
+        {
+          "kind": "check",
+          "prompt": "Now replace the 4 Ω with 6 Ω (the 2 Ω and the 12 V stay). The voltage across the 6 Ω is:",
+          "options": [
+            "9 V",
+            "12 V",
+            "3 V",
+            "6 V"
+          ],
+          "answer": 0,
+          "explanation": "I = 12/(2 + 6) = 1.5 A, so V = 1.5 × 6 = 9 V; the 2 Ω takes the other 3 V. The option 12 V puts the whole source across one resistor; 3 V is the other resistor's share; 6 V is the resistance read as a voltage.",
+          "hint": "New total resistance, new current, then IR for the 6 Ω."
+        },
+        {
+          "kind": "idea",
+          "text": "Two sources in one loop either help or fight each other. Walk the loop: a source you pass from − to + is a rise, from + to − a drop. Helping sources add; opposing sources subtract, and the net voltage drives the current through the total resistance. In the loop shown the 6 V source's + terminal faces the resistor, so it pushes against the 24 V source.",
+          "title": "Two sources in a loop",
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 170\" width=\"300\" height=\"170\"><defs><marker id=\"arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#1F2933\"/></marker><marker id=\"arrow-accent\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#1F6FEB\"/></marker></defs><line x1=\"60\" y1=\"130\" x2=\"60\" y2=\"97\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"60\" cy=\"85\" r=\"12\" stroke=\"#1F2933\" stroke-width=\"2\" fill=\"none\"/><line x1=\"60\" y1=\"73\" x2=\"60\" y2=\"40\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"60\" y=\"83.5\" text-anchor=\"middle\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1F2933\">+</text><text x=\"60\" y=\"94.5\" text-anchor=\"middle\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1F2933\">−</text><text x=\"38\" y=\"89\" text-anchor=\"end\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"13\" font-weight=\"normal\" fill=\"#1F2933\">24 V</text><line x1=\"60\" y1=\"40\" x2=\"240\" y2=\"40\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"240\" y1=\"40\" x2=\"240\" y2=\"67\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M 240 67 L 240 70 L 234 73 L 246 79 L 234 85 L 246 91 L 234 97 L 240 100 L 240 103\" stroke=\"#1F2933\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><line x1=\"240\" y1=\"103\" x2=\"240\" y2=\"130\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"224\" y=\"89\" text-anchor=\"end\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"13\" font-weight=\"normal\" fill=\"#1F2933\">12 Ω</text><line x1=\"240\" y1=\"130\" x2=\"207\" y2=\"130\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"195\" cy=\"130\" r=\"12\" stroke=\"#1F2933\" stroke-width=\"2\" fill=\"none\"/><line x1=\"183\" y1=\"130\" x2=\"150\" y2=\"130\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"200.5\" y=\"134\" text-anchor=\"middle\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1F2933\">+</text><text x=\"189.5\" y=\"134\" text-anchor=\"middle\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1F2933\">−</text><text x=\"195\" y=\"112\" text-anchor=\"middle\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"13\" font-weight=\"normal\" fill=\"#1F2933\">6 V</text><line x1=\"150\" y1=\"130\" x2=\"60\" y2=\"130\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"140\" y1=\"28\" x2=\"160\" y2=\"28\" stroke=\"#1F6FEB\" stroke-width=\"2\" marker-end=\"url(#arrow-accent)\"/><text x=\"150\" y=\"20\" text-anchor=\"middle\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#1F6FEB\">I</text></svg>",
+            "width": 300,
+            "height": 170,
+            "alt": "A loop with a 24 V source on the left, a 12 Ω resistor on the right and a 6 V source in the bottom branch whose + terminal faces the resistor, so it opposes the 24 V source."
+          }
+        },
+        {
+          "kind": "check",
+          "prompt": "In the loop above, the 6 V source opposes the 24 V source, and the resistor is 12 Ω. The current is:",
+          "options": [
+            "1.5 A",
+            "2.5 A",
+            "2 A",
+            "0.5 A"
+          ],
+          "answer": 0,
+          "explanation": "Net voltage 24 − 6 = 18 V, so I = 18/12 = 1.5 A. Adding the sources gives 2.5 A; ignoring the 6 V gives 2 A. Both are classic exam traps.",
+          "hint": "Opposing sources subtract: 24 − 6 first."
+        },
+        {
+          "kind": "idea",
+          "text": "Three slips cost most marks here. Putting the whole source voltage across one resistor (the voltage is shared: each gets IR). Adding sources that oppose (walk the loop and watch the + and − signs). And mixing up a voltage with a power: 9 V across a resistor is not 9 W; power needs I as well.",
+          "title": "Where people slip"
+        },
+        {
+          "kind": "recap",
+          "title": "Keep these",
+          "items": [
+            "Ohm's law: V = IR, I = V/R, R = V/I.",
+            "Power: P = VI = I²R = V²/R.",
+            "KCL: at any node, current in = current out.",
+            "KVL: around any loop, rises = drops; a resistor drops IR in the direction of the current.",
+            "Sources in a loop: helping sources add, opposing sources subtract."
+          ]
+        }
+      ]
+    }
+  }
+}

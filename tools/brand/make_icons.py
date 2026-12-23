@@ -129,7 +129,7 @@ def og_svg() -> str:
     text = (
         f'<text x="80" y="250" font-family="Space Grotesk" font-weight="700" font-size="74" fill="#FFFFFF" letter-spacing="-2">FE Electrical</text>'
         f'<text x="80" y="330" font-family="Space Grotesk" font-weight="700" font-size="74" fill="#FFFFFF" letter-spacing="-2">Exam Prep</text>'
-        f'<text x="82" y="392" font-family="{SANS}" font-size="27" fill="#B9C6DA">405 original practice questions, each with a worked</text>'
+        f'<text x="82" y="392" font-family="{SANS}" font-size="27" fill="#B9C6DA">400+ original practice questions, each with a worked</text>'
         f'<text x="82" y="430" font-family="{SANS}" font-size="27" fill="#B9C6DA">explanation, and timed mock exams in the real exam\'s</text>'
         f'<text x="82" y="468" font-family="{SANS}" font-size="27" fill="#B9C6DA">proportions. 30 questions are free, no account needed.</text>'
         f'<rect x="80" y="510" width="196" height="44" rx="22" fill="{BLUE}"/>'

@@ -68,4 +68,3 @@ export const AREA_BY_ID: Readonly<Record<AreaId, Area>> = Object.fromEntries(ARE
 
 export const LAUNCH_TOTAL = AREAS.reduce((n, a) => n + a.launch, 0);
 export const MONTH3_TOTAL = AREAS.reduce((n, a) => n + a.month3, 0);
-export const FREE_TOTAL = AREAS.reduce((n, a) => n + a.free, 0);

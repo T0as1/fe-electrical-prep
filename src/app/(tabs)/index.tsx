@@ -2,8 +2,7 @@ import { router } from 'expo-router';
 import type { Metadata } from 'expo-router/server';
 import { StyleSheet, View } from 'react-native';
 
-import { FREE_TOTAL } from '@/data/areas';
-import { QUESTIONS, SHOWS_DRAFTS } from '@/data/bank';
+import { FREE_TOTAL, QUESTIONS, SHOWS_DRAFTS } from '@/data/bank';
 import { CHAPTER_TOTAL } from '@/data/chapters';
 import { GameCard } from '@/game/GameCard';
 import { TodayCard } from '@/home/TodayCard';
@@ -16,7 +15,7 @@ export function generateMetadata(): Metadata {
   return {
     title: 'FE Electrical Exam Prep: practice questions and mock exams',
     description:
-      'Original practice questions and timed mock exams for the FE Electrical and Computer exam, with worked explanations. 30 questions free, no account needed.',
+      'Original practice questions and timed mock exams for the FE Electrical and Computer exam, with worked explanations. The first chapter of every course and 30 practice questions free, no account needed.',
   };
 }
 

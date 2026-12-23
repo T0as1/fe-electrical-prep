@@ -59,9 +59,23 @@ export type ExamResult = {
   xp?: number;
 };
 
+/** Where a student got to in a lesson: the furthest step reached (for finding where people stop) and whether it was finished. */
+export type LessonRecord = { step: number; total: number; done?: boolean; doneAt?: string };
+
+/** A chapter quiz's history: the best score and whether the chapter has been passed. */
+export type QuizRecord = { best: number; of: number; attempts: number; passedAt?: string };
+
+export type CourseProgress = {
+  /** By chapter id. */
+  quizzes: Record<string, QuizRecord>;
+};
+
 export type Progress = {
   answers: Record<string, Answer>;
   exams: ExamResult[];
+  /** By "area/chapter". */
+  lessons: Record<string, LessonRecord>;
+  courses: Partial<Record<AreaId, CourseProgress>>;
   /** Total XP ever earned. */
   xp: number;
   /** Questions answered per local day, YYYY-MM-DD, for streaks. */
@@ -77,6 +91,8 @@ export const DEFAULT_ROBOT_NAME = 'Volt';
 const EMPTY: Progress = {
   answers: {},
   exams: [],
+  lessons: {},
+  courses: {},
   xp: 0,
   days: {},
   equipped: { ...DEFAULT_EQUIPPED },
@@ -95,6 +111,8 @@ export function normalizeProgress(raw: unknown): Progress {
   return {
     answers,
     exams,
+    lessons: r.lessons && typeof r.lessons === 'object' ? r.lessons : {},
+    courses: r.courses && typeof r.courses === 'object' ? r.courses : {},
     // Progress saved before the game layer existed gets XP for what it already holds.
     xp: typeof r.xp === 'number' ? r.xp : backfillXp(answers, exams),
     days: r.days && typeof r.days === 'object' ? r.days : backfillDays(answers, exams),
@@ -176,6 +194,60 @@ export function recordAnswer(questionId: string, picked: 0 | 1 | 2 | 3, secs?: n
   };
   store.set((p) => bump({ ...p, answers: { ...p.answers, [questionId]: answer } }, gained, 1));
   return gainBetween(before.xp, before.xp + gained, firstTry);
+}
+
+export function lessonKey(area: AreaId, chapter: string): string {
+  return `${area}/${chapter}`;
+}
+
+/** Remember the furthest step reached in a lesson, so the beta shows where people stop. */
+export function recordLessonStep(area: AreaId, chapter: string, step: number, total: number): void {
+  const key = lessonKey(area, chapter);
+  store.set((p) => {
+    const prev = p.lessons[key];
+    if (prev && prev.step >= step && prev.total === total) return p;
+    return { ...p, lessons: { ...p.lessons, [key]: { ...prev, step: Math.max(step, prev?.step ?? 0), total } } };
+  });
+}
+
+/** Finishing a lesson earns XP the first time only; the record keeps the date. */
+export function completeLesson(area: AreaId, chapter: string, total: number): Gain | null {
+  const key = lessonKey(area, chapter);
+  const before = store.get();
+  const already = before.lessons[key]?.done === true;
+  const gained = already ? 0 : XP.lesson;
+  store.set((p) => {
+    const prev = p.lessons[key];
+    const record: LessonRecord = { step: total, total, done: true, doneAt: prev?.doneAt ?? new Date().toISOString() };
+    return bump({ ...p, lessons: { ...p.lessons, [key]: record } }, gained, 0);
+  });
+  return already ? null : gainBetween(before.xp, before.xp + gained, false);
+}
+
+/** How many right answers pass a quiz: at most one wrong on a short quiz, 70% on a longer one. */
+export function quizPassMark(of: number): number {
+  return of <= 6 ? Math.max(1, of - 1) : Math.ceil(0.7 * of);
+}
+
+/** Record a chapter quiz. The questions themselves were recorded one by one as answers; this keeps the score and awards the pass bonus once. */
+export function recordQuiz(area: AreaId, chapter: string, correct: number, of: number): { passed: boolean; gain: Gain | null } {
+  const passed = correct >= quizPassMark(of);
+  const before = store.get();
+  const prev = before.courses[area]?.quizzes[chapter];
+  const firstPass = passed && !prev?.passedAt;
+  const gained = firstPass ? XP.quizPass : 0;
+  store.set((p) => {
+    const course = p.courses[area] ?? { quizzes: {} };
+    const old = course.quizzes[chapter];
+    const record: QuizRecord = {
+      best: Math.max(correct, old?.best ?? 0),
+      of,
+      attempts: (old?.attempts ?? 0) + 1,
+      ...(old?.passedAt || passed ? { passedAt: old?.passedAt ?? new Date().toISOString() } : {}),
+    };
+    return bump({ ...p, courses: { ...p.courses, [area]: { ...course, quizzes: { ...course.quizzes, [chapter]: record } } } }, gained, 0);
+  });
+  return { passed, gain: firstPass ? gainBetween(before.xp, before.xp + gained, false) : null };
 }
 
 function shiftDays(key: string, delta: number): string {

@@ -19,6 +19,10 @@ export const XP = {
   examPerQuestion: 2,
   /** A mock exam scored at 70% or better. */
   examPass: 50,
+  /** Finishing a lesson for the first time. */
+  lesson: 30,
+  /** Passing a chapter quiz for the first time. */
+  quizPass: 40,
 } as const;
 
 /** Total XP needed to reach a level: 0, 100, 250, 450, 700, 1,000… (each step 50 more than the last). */

@@ -1,6 +1,7 @@
 import { AREAS, AREA_BY_ID, type Area, type AreaId } from './areas';
 import bankJson from './bank/questions.json';
 import { CHAPTERS_BY_AREA, chapterForTopic, topicOrder, type Chapter } from './chapters';
+import { COURSE_AREAS } from './course-areas';
 import type { Bank, Question } from './types';
 
 const bank = bankJson as Bank;
@@ -51,10 +52,20 @@ export const QUESTIONS: readonly Question[] = AREAS.flatMap((a) => byArea[a.id])
 
 const byId = new Map(QUESTIONS.map((q) => [q.id, q]));
 
-/** Ids of the questions that are open without Pro: the first `free` of each area in study order, so the free sample is the start of chapter 1. */
+/**
+ * Ids of the questions that are open without Pro. In an area that is a course,
+ * the whole of chapter 1 is free (lesson, practice and quiz), so the free
+ * taste is a complete chapter; elsewhere it is the first `free` questions in
+ * study order, which is the start of chapter 1.
+ */
 const freeIds = new Set<string>();
 for (const area of AREAS) {
-  for (const q of byArea[area.id].slice(0, area.free)) freeIds.add(q.id);
+  const list = byArea[area.id];
+  const firstChapter = CHAPTERS_BY_AREA[area.id][0];
+  const sample = COURSE_AREAS.has(area.id)
+    ? list.filter((q) => chapterForTopic(area.id, q.topic)?.id === firstChapter.id)
+    : list.slice(0, area.free);
+  for (const q of sample) freeIds.add(q.id);
 }
 
 export function questionsInArea(area: AreaId): readonly Question[] {
@@ -71,13 +82,16 @@ export function isFreeQuestion(id: string): boolean {
 
 export const FREE_QUESTIONS: readonly Question[] = QUESTIONS.filter((q) => freeIds.has(q.id));
 
+/** How many questions are open without Pro. */
+export const FREE_TOTAL = FREE_QUESTIONS.length;
+
 export type AreaCount = { area: Area; count: number; free: number; chapters: number };
 
 export function countsByArea(): AreaCount[] {
   return AREAS.map((area) => ({
     area,
     count: byArea[area.id].length,
-    free: Math.min(area.free, byArea[area.id].length),
+    free: byArea[area.id].filter((q) => freeIds.has(q.id)).length,
     chapters: chaptersInArea(area.id).length,
   }));
 }
