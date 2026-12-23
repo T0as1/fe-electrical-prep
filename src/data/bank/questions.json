@@ -21,18 +21,18 @@
     {
       "id": "math-002",
       "area": "math",
-      "topic": "differential calculus",
-      "stem": "The maximum value of f(x) = 6x − x² is most nearly:",
+      "topic": "optimization",
+      "stem": "A rectangular yard is fenced on three sides, the fourth side being an existing wall. With 60 m of fence available, the largest area that can be enclosed is most nearly:",
       "options": [
-        "6",
-        "9",
-        "12",
-        "18"
+        "225 m²",
+        "400 m²",
+        "450 m²",
+        "900 m²"
       ],
-      "answer": 1,
-      "explanation": "Set the derivative to zero: f′(x) = 6 − 2x = 0 gives x = 3. The second derivative f″(x) = −2 is negative, so x = 3 is a maximum. f(3) = 18 − 9 = 9.",
-      "handbook": "Mathematics, differential calculus (critical points, second-derivative test)",
-      "difficulty": 1,
+      "answer": 2,
+      "explanation": "Let the two sides perpendicular to the wall be x each; the side parallel to it is then 60 − 2x, and the area is A = x(60 − 2x) = 60x − 2x². Setting dA/dx = 60 − 4x = 0 gives x = 15 m, a maximum since d²A/dx² = −4 < 0. The parallel side is 60 − 30 = 30 m and A = 15 × 30 = 450 m². The option 225 m² makes the yard square with 15 m sides, which uses only 45 m of fence; 400 m² is a square of side 20 m, which would need 80 m of fence on four sides; 900 m² is a 30 m square, three sides of which take 90 m.",
+      "handbook": "Mathematics, differential calculus (optimization with a constraint)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
@@ -163,18 +163,18 @@
     {
       "id": "linear-001",
       "area": "linear",
-      "topic": "first-order frequency response",
-      "stem": "A first-order RC low-pass filter has R = 10 kΩ and C = 0.1 µF. Its cutoff (−3 dB) frequency is most nearly:",
+      "topic": "first-order low-pass filter",
+      "stem": "A first-order RC low-pass filter has R = 10 kΩ and C = 0.1 µF. A 1.0 V peak sinusoid at twice the cutoff frequency is applied. The output amplitude and its phase relative to the input are most nearly:",
       "options": [
-        "15.9 Hz",
-        "159 Hz",
-        "628 Hz",
-        "1,000 Hz"
+        "0.447 V, lagging by 63.4°",
+        "0.707 V, lagging by 45°",
+        "0.5 V, lagging by 63.4°",
+        "0.447 V, leading by 63.4°"
       ],
-      "answer": 1,
-      "explanation": "The time constant is τ = RC = 10⁴ × 10⁻⁷ = 1 ms. The cutoff frequency is f_c = 1 / (2πτ) = 1 / (2π × 0.001) = 159 Hz. The option 1,000 Hz is 1/τ without the 2π.",
-      "handbook": "Linear Systems, frequency response of first-order systems",
-      "difficulty": 1,
+      "answer": 0,
+      "explanation": "The cutoff is f_c = 1/(2πRC) = 1/(2π × 10⁴ × 10⁻⁷) = 159 Hz. For a first-order low-pass, |H| = 1/√(1 + (f/f_c)²) and ∠H = −arctan(f/f_c). At f = 2f_c: |H| = 1/√5 = 0.447, so the output is 0.447 V peak, and the phase is −arctan 2 = −63.4°: the output lags. The option 0.707 V, 45° is the response at the cutoff itself; 0.5 V would be the straight-line asymptote, which overstates the roll-off this close to the corner.",
+      "handbook": "Linear Systems, frequency response (first-order low-pass magnitude and phase)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
@@ -363,51 +363,69 @@
       "id": "circuits-003",
       "area": "circuits",
       "topic": "Kirchhoff's voltage law",
-      "stem": "A single loop contains a 24 V source and three resistors of 2 Ω, 4 Ω and 6 Ω in series. The voltage across the 4 Ω resistor is most nearly:",
+      "stem": "In the loop shown, the 6 V source opposes the 24 V source. The power dissipated in the 6 Ω resistor is most nearly:",
+      "figure": {
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 170\" width=\"340\" height=\"170\"><line x1=\"60\" y1=\"140\" x2=\"60\" y2=\"102\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"60\" cy=\"90\" r=\"12\" stroke=\"#1F2933\" stroke-width=\"2\" fill=\"none\"/><line x1=\"60\" y1=\"78\" x2=\"60\" y2=\"40\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"60\" y=\"88.5\" text-anchor=\"middle\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1F2933\">+</text><text x=\"60\" y=\"99.5\" text-anchor=\"middle\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1F2933\">−</text><text x=\"38\" y=\"94\" text-anchor=\"end\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"13\" font-weight=\"normal\" fill=\"#1F2933\">24 V</text><line x1=\"60\" y1=\"40\" x2=\"92\" y2=\"40\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M 92 40 L 95 40 L 98 46 L 104 34 L 110 46 L 116 34 L 122 46 L 125 40 L 128 40\" stroke=\"#1F2933\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><line x1=\"128\" y1=\"40\" x2=\"160\" y2=\"40\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"110\" y=\"28\" text-anchor=\"middle\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"13\" font-weight=\"normal\" fill=\"#1F2933\">2 Ω</text><line x1=\"160\" y1=\"40\" x2=\"192\" y2=\"40\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M 192 40 L 195 40 L 198 46 L 204 34 L 210 46 L 216 34 L 222 46 L 225 40 L 228 40\" stroke=\"#1F2933\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><line x1=\"228\" y1=\"40\" x2=\"260\" y2=\"40\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"210\" y=\"28\" text-anchor=\"middle\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"13\" font-weight=\"normal\" fill=\"#1F2933\">4 Ω</text><line x1=\"260\" y1=\"40\" x2=\"260\" y2=\"72\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M 260 72 L 260 75 L 254 78 L 266 84 L 254 90 L 266 96 L 254 102 L 260 105 L 260 108\" stroke=\"#1F2933\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><line x1=\"260\" y1=\"108\" x2=\"260\" y2=\"140\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"276\" y=\"94\" text-anchor=\"start\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"13\" font-weight=\"normal\" fill=\"#1F2933\">6 Ω</text><line x1=\"160\" y1=\"140\" x2=\"122\" y2=\"140\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"110\" cy=\"140\" r=\"12\" stroke=\"#1F2933\" stroke-width=\"2\" fill=\"none\"/><line x1=\"98\" y1=\"140\" x2=\"60\" y2=\"140\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"115.5\" y=\"144\" text-anchor=\"middle\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1F2933\">+</text><text x=\"104.5\" y=\"144\" text-anchor=\"middle\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1F2933\">−</text><text x=\"110\" y=\"122\" text-anchor=\"middle\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"13\" font-weight=\"normal\" fill=\"#1F2933\">6 V</text><line x1=\"260\" y1=\"140\" x2=\"160\" y2=\"140\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>",
+        "width": 340,
+        "height": 170,
+        "alt": "A single loop: a 24 V source, 2 Ω and 4 Ω resistors along the top, a 6 Ω resistor on the right, and a 6 V source in the bottom branch with its + terminal toward the 6 Ω resistor, opposing the 24 V source."
+      },
       "options": [
-        "4 V",
-        "8 V",
-        "12 V",
-        "16 V"
+        "9 W",
+        "13.5 W",
+        "24 W",
+        "37.5 W"
       ],
       "answer": 1,
-      "explanation": "KVL around the loop: 24 = I(2 + 4 + 6), so I = 24/12 = 2 A, the same in every element of a series loop. The 4 Ω resistor drops V = IR = 2 × 4 = 8 V. The three drops, 4 V, 8 V and 12 V, add back to 24 V. The option 16 V uses only the 2 Ω and 4 Ω in the divider and forgets the 6 Ω, a common slip.",
-      "handbook": "Circuit Analysis, Kirchhoff's laws and the voltage divider",
-      "difficulty": 1,
+      "explanation": "Go round the loop: the sources push against each other, so the net EMF is 24 − 6 = 18 V across a total of 2 + 4 + 6 = 12 Ω, and the current is I = 18/12 = 1.5 A. The power in the 6 Ω resistor is P = I²R = 1.5² × 6 = 13.5 W. The option 24 W ignores the 6 V source; 37.5 W adds the sources instead of subtracting them; the option 9 W is the resistor's voltage, 9 V, mislabelled as a power.",
+      "handbook": "Circuit Analysis, Kirchhoff's voltage law (single loop, power)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
       "id": "circuits-004",
       "area": "circuits",
       "topic": "Kirchhoff's voltage law",
-      "stem": "A loop contains a 12 V source, a 5 V source connected so that it opposes the 12 V source, and resistors of 3 Ω and 4 Ω. The loop current is most nearly:",
+      "stem": "In the circuit shown, the 5 V source opposes the 12 V source. The power delivered by the 12 V source is most nearly:",
+      "figure": {
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 170\" width=\"340\" height=\"170\"><line x1=\"60\" y1=\"140\" x2=\"60\" y2=\"102\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"60\" cy=\"90\" r=\"12\" stroke=\"#1F2933\" stroke-width=\"2\" fill=\"none\"/><line x1=\"60\" y1=\"78\" x2=\"60\" y2=\"40\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"60\" y=\"88.5\" text-anchor=\"middle\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1F2933\">+</text><text x=\"60\" y=\"99.5\" text-anchor=\"middle\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1F2933\">−</text><text x=\"38\" y=\"94\" text-anchor=\"end\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"13\" font-weight=\"normal\" fill=\"#1F2933\">12 V</text><line x1=\"60\" y1=\"40\" x2=\"92\" y2=\"40\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M 92 40 L 95 40 L 98 46 L 104 34 L 110 46 L 116 34 L 122 46 L 125 40 L 128 40\" stroke=\"#1F2933\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><line x1=\"128\" y1=\"40\" x2=\"160\" y2=\"40\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"110\" y=\"28\" text-anchor=\"middle\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"13\" font-weight=\"normal\" fill=\"#1F2933\">3 Ω</text><line x1=\"160\" y1=\"40\" x2=\"260\" y2=\"40\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"260\" y1=\"40\" x2=\"260\" y2=\"78\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"260\" cy=\"90\" r=\"12\" stroke=\"#1F2933\" stroke-width=\"2\" fill=\"none\"/><line x1=\"260\" y1=\"102\" x2=\"260\" y2=\"140\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"260\" y=\"88.5\" text-anchor=\"middle\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1F2933\">+</text><text x=\"260\" y=\"99.5\" text-anchor=\"middle\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1F2933\">−</text><text x=\"282\" y=\"94\" text-anchor=\"start\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"13\" font-weight=\"normal\" fill=\"#1F2933\">5 V</text><line x1=\"260\" y1=\"140\" x2=\"178\" y2=\"140\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M 178 140 L 175 140 L 172 134 L 166 146 L 160 134 L 154 146 L 148 134 L 145 140 L 142 140\" stroke=\"#1F2933\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><line x1=\"142\" y1=\"140\" x2=\"60\" y2=\"140\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"160\" y=\"128\" text-anchor=\"middle\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"13\" font-weight=\"normal\" fill=\"#1F2933\">4 Ω</text></svg>",
+        "width": 340,
+        "height": 170,
+        "alt": "A loop with a 12 V source on the left, a 3 Ω resistor on top, a 5 V source on the right with its + terminal at the top (opposing the 12 V source), and a 4 Ω resistor along the bottom."
+      },
       "options": [
-        "1 A",
-        "1.71 A",
-        "2.43 A",
-        "3.43 A"
+        "7 W",
+        "12 W",
+        "20.6 W",
+        "29.1 W"
       ],
-      "answer": 0,
-      "explanation": "Going around the loop, the two sources oppose, so the net driving voltage is 12 − 5 = 7 V across a total resistance of 3 + 4 = 7 Ω: I = 7/7 = 1 A. The option 2.43 A adds the sources instead of subtracting them; 1.71 A ignores the 5 V source.",
-      "handbook": "Circuit Analysis, Kirchhoff's voltage law",
-      "difficulty": 1,
+      "answer": 1,
+      "explanation": "The net EMF round the loop is 12 − 5 = 7 V across 3 + 4 = 7 Ω, so I = 1 A, leaving the 12 V source at its + terminal. The source delivers P = VI = 12 × 1 = 12 W. Of that, I²R = 7 W heats the resistors and the remaining 5 W is absorbed by the 5 V source, which is being charged. The option 20.6 W ignores the 5 V source; 29.1 W adds the sources.",
+      "handbook": "Circuit Analysis, Kirchhoff's voltage law (opposing sources, power balance)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
       "id": "circuits-005",
       "area": "circuits",
       "topic": "Kirchhoff's current law",
-      "stem": "At a node, 4 A enters through one branch and 7 A enters through a second. A third branch carries 3 A away from the node. The current in the fourth branch is:",
+      "stem": "At the node shown, 4 A and 7 A enter from the sources and 3 A leaves through the top branch; the rest flows down through the 4 Ω resistor to ground. The node voltage is most nearly:",
+      "figure": {
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 160\" width=\"340\" height=\"160\"><defs><marker id=\"arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#1F2933\"/></marker><marker id=\"arrow-accent\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#1F6FEB\"/></marker></defs><circle cx=\"170\" cy=\"60\" r=\"3.2\" fill=\"#1F2933\"/><line x1=\"40\" y1=\"60\" x2=\"83\" y2=\"60\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"95\" cy=\"60\" r=\"12\" stroke=\"#1F2933\" stroke-width=\"2\" fill=\"none\"/><line x1=\"107\" y1=\"60\" x2=\"150\" y2=\"60\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"89\" y1=\"60\" x2=\"100\" y2=\"60\" stroke=\"#1F2933\" stroke-width=\"2\" marker-end=\"url(#arrow)\"/><text x=\"95\" y=\"46\" text-anchor=\"middle\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"13\" font-weight=\"normal\" fill=\"#1F2933\">4 A</text><line x1=\"150\" y1=\"60\" x2=\"170\" y2=\"60\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"300\" y1=\"60\" x2=\"257\" y2=\"60\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"245\" cy=\"60\" r=\"12\" stroke=\"#1F2933\" stroke-width=\"2\" fill=\"none\"/><line x1=\"233\" y1=\"60\" x2=\"190\" y2=\"60\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"251\" y1=\"60\" x2=\"240\" y2=\"60\" stroke=\"#1F2933\" stroke-width=\"2\" marker-end=\"url(#arrow)\"/><text x=\"245\" y=\"46\" text-anchor=\"middle\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"13\" font-weight=\"normal\" fill=\"#1F2933\">7 A</text><line x1=\"190\" y1=\"60\" x2=\"170\" y2=\"60\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"170\" y1=\"60\" x2=\"170\" y2=\"82\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M 170 82 L 170 85 L 164 88 L 176 94 L 164 100 L 176 106 L 164 112 L 170 115 L 170 118\" stroke=\"#1F2933\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><line x1=\"170\" y1=\"118\" x2=\"170\" y2=\"140\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"186\" y=\"104\" text-anchor=\"start\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"13\" font-weight=\"normal\" fill=\"#1F2933\">4 Ω</text><line x1=\"170\" y1=\"140\" x2=\"170\" y2=\"148\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"160\" y1=\"148\" x2=\"180\" y2=\"148\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"164\" y1=\"153\" x2=\"176\" y2=\"153\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"168\" y1=\"158\" x2=\"172\" y2=\"158\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"152\" y1=\"85\" x2=\"152\" y2=\"105\" stroke=\"#1F6FEB\" stroke-width=\"2\" marker-end=\"url(#arrow-accent)\"/><text x=\"140\" y=\"99\" text-anchor=\"middle\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#1F6FEB\">I₄</text><line x1=\"170\" y1=\"60\" x2=\"170\" y2=\"20\" stroke=\"#1F2933\" stroke-width=\"2\" marker-end=\"url(#arrow)\"/><text x=\"182\" y=\"30\" text-anchor=\"start\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"12\" font-weight=\"normal\" fill=\"#1F2933\">3 A</text></svg>",
+        "width": 340,
+        "height": 160,
+        "alt": "A node fed by a 4 A source from the left and a 7 A source from the right, with 3 A leaving upward and a 4 Ω resistor from the node to ground."
+      },
       "options": [
-        "3 A toward the node",
-        "8 A toward the node",
-        "14 A away from the node",
-        "8 A away from the node"
+        "8 V",
+        "16 V",
+        "32 V",
+        "56 V"
       ],
-      "answer": 3,
-      "explanation": "KCL: the currents entering a node equal the currents leaving it. Entering: 4 + 7 = 11 A. Leaving so far: 3 A. The fourth branch must carry the remaining 11 − 3 = 8 A away from the node. The option 14 A adds all three currents as if they all entered.",
-      "handbook": "Circuit Analysis, Kirchhoff's current law",
-      "difficulty": 1,
+      "answer": 2,
+      "explanation": "Kirchhoff's current law: what enters must leave. 4 + 7 = 11 A enters; 3 A leaves at the top, so the resistor carries I₄ = 11 − 3 = 8 A downward. Ohm's law then gives the node voltage V = I₄R = 8 × 4 = 32 V above ground. The option 56 V counts the 3 A as entering; 16 V forgets the 4 A source; the option 8 V is the resistor's current, 8 A, mislabelled as a voltage.",
+      "handbook": "Circuit Analysis, Kirchhoff's current law (node with a resistor to ground)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
@@ -437,51 +455,69 @@
       "id": "circuits-007",
       "area": "circuits",
       "topic": "series and parallel resistance",
-      "stem": "A 10 Ω resistor is in series with the parallel combination of 20 Ω and 30 Ω. The equivalent resistance is most nearly:",
+      "stem": "For the circuit shown, the current I₃₀ in the 30 Ω resistor is most nearly:",
+      "figure": {
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 170\" width=\"360\" height=\"170\"><defs><marker id=\"arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#1F2933\"/></marker><marker id=\"arrow-accent\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#1F6FEB\"/></marker></defs><line x1=\"60\" y1=\"140\" x2=\"60\" y2=\"102\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"60\" cy=\"90\" r=\"12\" stroke=\"#1F2933\" stroke-width=\"2\" fill=\"none\"/><line x1=\"60\" y1=\"78\" x2=\"60\" y2=\"40\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"60\" y=\"88.5\" text-anchor=\"middle\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1F2933\">+</text><text x=\"60\" y=\"99.5\" text-anchor=\"middle\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1F2933\">−</text><text x=\"38\" y=\"94\" text-anchor=\"end\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"13\" font-weight=\"normal\" fill=\"#1F2933\">44 V</text><line x1=\"60\" y1=\"40\" x2=\"92\" y2=\"40\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M 92 40 L 95 40 L 98 46 L 104 34 L 110 46 L 116 34 L 122 46 L 125 40 L 128 40\" stroke=\"#1F2933\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><line x1=\"128\" y1=\"40\" x2=\"160\" y2=\"40\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"110\" y=\"28\" text-anchor=\"middle\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"13\" font-weight=\"normal\" fill=\"#1F2933\">10 Ω</text><line x1=\"160\" y1=\"40\" x2=\"300\" y2=\"40\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"220\" y1=\"40\" x2=\"220\" y2=\"72\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M 220 72 L 220 75 L 214 78 L 226 84 L 214 90 L 226 96 L 214 102 L 220 105 L 220 108\" stroke=\"#1F2933\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><line x1=\"220\" y1=\"108\" x2=\"220\" y2=\"140\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"204\" y=\"94\" text-anchor=\"end\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"13\" font-weight=\"normal\" fill=\"#1F2933\">20 Ω</text><line x1=\"300\" y1=\"40\" x2=\"300\" y2=\"72\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M 300 72 L 300 75 L 294 78 L 306 84 L 294 90 L 306 96 L 294 102 L 300 105 L 300 108\" stroke=\"#1F2933\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><line x1=\"300\" y1=\"108\" x2=\"300\" y2=\"140\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"316\" y=\"94\" text-anchor=\"start\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"13\" font-weight=\"normal\" fill=\"#1F2933\">30 Ω</text><line x1=\"60\" y1=\"140\" x2=\"300\" y2=\"140\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"282\" y1=\"65\" x2=\"282\" y2=\"85\" stroke=\"#1F6FEB\" stroke-width=\"2\" marker-end=\"url(#arrow-accent)\"/><text x=\"270\" y=\"79\" text-anchor=\"middle\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#1F6FEB\">I₃₀</text></svg>",
+        "width": 360,
+        "height": 170,
+        "alt": "A 44 V source in series with 10 Ω, feeding 20 Ω and 30 Ω in parallel; the current in the 30 Ω resistor is marked I₃₀."
+      },
       "options": [
-        "12 Ω",
-        "22 Ω",
-        "35 Ω",
-        "60 Ω"
+        "0.8 A",
+        "1.2 A",
+        "1.47 A",
+        "2 A"
       ],
-      "answer": 1,
-      "explanation": "Parallel first: 20 ∥ 30 = (20 × 30)/(20 + 30) = 12 Ω. Then the series 10 Ω adds: 10 + 12 = 22 Ω. The option 60 Ω adds all three in series; 35 Ω averages the parallel pair instead of combining it.",
-      "handbook": "Circuit Analysis, series and parallel equivalent circuits",
-      "difficulty": 1,
+      "answer": 0,
+      "explanation": "Combine first: 20 ∥ 30 = (20 × 30)/(20 + 30) = 12 Ω, so the source sees 10 + 12 = 22 Ω and supplies I = 44/22 = 2 A. That current divides in inverse proportion to resistance: I₃₀ = 2 × 20/(20 + 30) = 0.8 A, and the 20 Ω carries the other 1.2 A. Check: the parallel pair drops 2 × 12 = 24 V, and 24/30 = 0.8 A. The option 1.47 A puts the whole 44 V across the 30 Ω; 1.2 A has the divider upside down.",
+      "handbook": "Circuit Analysis, series and parallel combinations, current divider",
+      "difficulty": 2,
       "status": "draft"
     },
     {
       "id": "circuits-008",
       "area": "circuits",
       "topic": "parallel resistance",
-      "stem": "Three resistors of 4 Ω, 6 Ω and 12 Ω are connected in parallel. The equivalent resistance is most nearly:",
+      "stem": "For the circuit shown, the current I₁₂ in the 12 Ω resistor is most nearly:",
+      "figure": {
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 380 170\" width=\"380\" height=\"170\"><defs><marker id=\"arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#1F2933\"/></marker><marker id=\"arrow-accent\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#1F6FEB\"/></marker></defs><line x1=\"50\" y1=\"140\" x2=\"50\" y2=\"102\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"90\" r=\"12\" stroke=\"#1F2933\" stroke-width=\"2\" fill=\"none\"/><line x1=\"50\" y1=\"78\" x2=\"50\" y2=\"40\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"50\" y1=\"96\" x2=\"50\" y2=\"85\" stroke=\"#1F2933\" stroke-width=\"2\" marker-end=\"url(#arrow)\"/><text x=\"28\" y=\"94\" text-anchor=\"end\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"13\" font-weight=\"normal\" fill=\"#1F2933\">4 A</text><line x1=\"50\" y1=\"40\" x2=\"320\" y2=\"40\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"50\" y1=\"140\" x2=\"320\" y2=\"140\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"140\" y1=\"40\" x2=\"140\" y2=\"72\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M 140 72 L 140 75 L 134 78 L 146 84 L 134 90 L 146 96 L 134 102 L 140 105 L 140 108\" stroke=\"#1F2933\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><line x1=\"140\" y1=\"108\" x2=\"140\" y2=\"140\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"124\" y=\"94\" text-anchor=\"end\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"13\" font-weight=\"normal\" fill=\"#1F2933\">4 Ω</text><line x1=\"230\" y1=\"40\" x2=\"230\" y2=\"72\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M 230 72 L 230 75 L 224 78 L 236 84 L 224 90 L 236 96 L 224 102 L 230 105 L 230 108\" stroke=\"#1F2933\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><line x1=\"230\" y1=\"108\" x2=\"230\" y2=\"140\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"214\" y=\"94\" text-anchor=\"end\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"13\" font-weight=\"normal\" fill=\"#1F2933\">6 Ω</text><line x1=\"320\" y1=\"40\" x2=\"320\" y2=\"72\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M 320 72 L 320 75 L 314 78 L 326 84 L 314 90 L 326 96 L 314 102 L 320 105 L 320 108\" stroke=\"#1F2933\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><line x1=\"320\" y1=\"108\" x2=\"320\" y2=\"140\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"336\" y=\"94\" text-anchor=\"start\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"13\" font-weight=\"normal\" fill=\"#1F2933\">12 Ω</text><line x1=\"302\" y1=\"65\" x2=\"302\" y2=\"85\" stroke=\"#1F6FEB\" stroke-width=\"2\" marker-end=\"url(#arrow-accent)\"/><text x=\"290\" y=\"79\" text-anchor=\"middle\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#1F6FEB\">I₁₂</text></svg>",
+        "width": 380,
+        "height": 170,
+        "alt": "A 4 A current source feeding three resistors in parallel, 4 Ω, 6 Ω and 12 Ω; the current in the 12 Ω resistor is marked I₁₂."
+      },
       "options": [
-        "2 Ω",
-        "2.4 Ω",
-        "4 Ω",
-        "22 Ω"
+        "0.667 A",
+        "1.33 A",
+        "2 A",
+        "2.18 A"
       ],
       "answer": 0,
-      "explanation": "1/R = 1/4 + 1/6 + 1/12 = 3/12 + 2/12 + 1/12 = 6/12 = 1/2, so R = 2 Ω. A parallel equivalent is always smaller than the smallest branch, which rules out 4 Ω and 22 Ω at a glance; 2.4 Ω leaves out the 12 Ω branch.",
-      "handbook": "Circuit Analysis, series and parallel equivalent circuits",
-      "difficulty": 1,
+      "explanation": "Three resistors in parallel: 1/R = 1/4 + 1/6 + 1/12 = (3 + 2 + 1)/12 = 6/12, so R = 2 Ω and the common voltage is V = 4 A × 2 Ω = 8 V. Then I₁₂ = 8/12 = 0.667 A; the 4 Ω and 6 Ω carry 2 A and 1.33 A, which add to the 4 A supplied. With three branches the two-resistor divider formula does not apply directly: the option 2.18 A misuses it; 1.33 A splits the current equally.",
+      "handbook": "Circuit Analysis, parallel resistance (three-branch current divider)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
       "id": "circuits-009",
       "area": "circuits",
       "topic": "capacitors in series",
-      "stem": "A 6 µF capacitor and a 3 µF capacitor are connected in series. The equivalent capacitance is most nearly:",
+      "stem": "The capacitors in the circuit shown have been connected to the 18 V source for a long time. The voltage V₃ across the 3 µF capacitor is most nearly:",
+      "figure": {
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 150\" width=\"340\" height=\"150\"><line x1=\"60\" y1=\"120\" x2=\"60\" y2=\"92\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"60\" cy=\"80\" r=\"12\" stroke=\"#1F2933\" stroke-width=\"2\" fill=\"none\"/><line x1=\"60\" y1=\"68\" x2=\"60\" y2=\"40\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"60\" y=\"78.5\" text-anchor=\"middle\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1F2933\">+</text><text x=\"60\" y=\"89.5\" text-anchor=\"middle\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1F2933\">−</text><text x=\"38\" y=\"84\" text-anchor=\"end\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"13\" font-weight=\"normal\" fill=\"#1F2933\">18 V</text><line x1=\"60\" y1=\"40\" x2=\"106\" y2=\"40\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"106\" y1=\"31\" x2=\"106\" y2=\"49\" stroke=\"#1F2933\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"114\" y1=\"31\" x2=\"114\" y2=\"49\" stroke=\"#1F2933\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"114\" y1=\"40\" x2=\"160\" y2=\"40\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"110\" y=\"26\" text-anchor=\"middle\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"13\" font-weight=\"normal\" fill=\"#1F2933\">6 µF</text><line x1=\"160\" y1=\"40\" x2=\"206\" y2=\"40\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"206\" y1=\"31\" x2=\"206\" y2=\"49\" stroke=\"#1F2933\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"214\" y1=\"31\" x2=\"214\" y2=\"49\" stroke=\"#1F2933\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"214\" y1=\"40\" x2=\"260\" y2=\"40\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"210\" y=\"26\" text-anchor=\"middle\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"13\" font-weight=\"normal\" fill=\"#1F2933\">3 µF</text><line x1=\"260\" y1=\"40\" x2=\"260\" y2=\"120\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"60\" y1=\"120\" x2=\"260\" y2=\"120\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"168\" y=\"66\" text-anchor=\"middle\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1F2933\">+</text><text x=\"252\" y=\"66\" text-anchor=\"middle\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1F2933\">−</text><text x=\"210\" y=\"66\" text-anchor=\"middle\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#1F6FEB\">V₃</text></svg>",
+        "width": 340,
+        "height": 150,
+        "alt": "An 18 V source in series with a 6 µF capacitor and a 3 µF capacitor; the voltage across the 3 µF capacitor is marked V₃."
+      },
       "options": [
-        "2 µF",
-        "4.5 µF",
-        "9 µF",
-        "18 µF"
+        "6 V",
+        "9 V",
+        "12 V",
+        "18 V"
       ],
-      "answer": 0,
-      "explanation": "Capacitors in series combine like resistors in parallel: C = (6 × 3)/(6 + 3) = 2 µF, smaller than either. The option 9 µF is the parallel combination; 4.5 µF is the average, and 18 µF the product.",
-      "handbook": "Circuit Analysis, series and parallel capacitors",
-      "difficulty": 1,
+      "answer": 2,
+      "explanation": "Series capacitors carry the same charge. C_eq = (6 × 3)/(6 + 3) = 2 µF, so the charge is Q = C_eq V = 2 µF × 18 V = 36 µC on each capacitor. Then V₃ = Q/C₃ = 36/3 = 12 V and V₆ = 36/6 = 6 V; the smaller capacitor takes the larger share of the voltage. Equivalently V₃ = 18 × C₆/(C₆ + C₃) = 18 × 6/9. The option 6 V has the divider upside down; 9 V splits the voltage equally, which only equal capacitors do.",
+      "handbook": "Circuit Analysis, capacitors in series (charge, voltage division)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
@@ -573,18 +609,18 @@
     {
       "id": "circuits-014",
       "area": "circuits",
-      "topic": "Thevenin equivalent with a load",
-      "stem": "A circuit has a Thevenin equivalent of 16 V in series with 4 Ω. When a 12 Ω load is connected across its terminals, the load voltage is most nearly:",
+      "topic": "Thevenin equivalent and load power",
+      "stem": "A source has a Thevenin equivalent of 16 V in series with 4 Ω. A 12 Ω load is connected across its terminals. The power in the load, and the fraction of the maximum power this source could deliver to any load, are most nearly:",
       "options": [
-        "4 V",
-        "12 V",
-        "16 V",
-        "20 V"
+        "12 W, 75% of the maximum",
+        "12 W, 100% of the maximum",
+        "21.3 W, 133% of the maximum",
+        "16 W, 75% of the maximum"
       ],
-      "answer": 1,
-      "explanation": "The load forms a divider with R_th: V_L = V_th × R_L/(R_th + R_L) = 16 × 12/(4 + 12) = 12 V, with a load current of 1 A. The option 16 V is the open-circuit voltage, which the load never sees.",
-      "handbook": "Circuit Analysis, Thevenin equivalents and loading",
-      "difficulty": 1,
+      "answer": 0,
+      "explanation": "The load current is I = 16/(4 + 12) = 1 A, so P_L = I²R_L = 1² × 12 = 12 W (the load voltage is 12 V, three-quarters of the open-circuit 16 V). The most any load can take is P_max = V_th²/(4R_th) = 256/16 = 16 W, with R_L = R_th = 4 Ω. So the 12 Ω load gets 12/16 = 75% of the maximum, at a far better efficiency (75% of the source's power reaches it, against 50% at the matched load). The option 21.3 W puts the full 16 V across the load, forgetting the 4 Ω.",
+      "handbook": "Circuit Analysis, Thevenin equivalent (load power, maximum power transfer)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
@@ -624,18 +660,24 @@
     {
       "id": "circuits-017",
       "area": "circuits",
-      "topic": "mesh-current analysis",
-      "stem": "Two meshes of a circuit share a 4 Ω resistor. With both mesh currents taken clockwise, mesh analysis gives I₁ = 2.27 A and I₂ = 0.909 A. The current in the shared 4 Ω resistor is most nearly:",
+      "topic": "mesh analysis",
+      "stem": "For the circuit shown, with both mesh currents clockwise, the current through the shared 4 Ω resistor (downward) is most nearly:",
+      "figure": {
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 180\" width=\"360\" height=\"180\"><line x1=\"60\" y1=\"150\" x2=\"60\" y2=\"112\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"60\" cy=\"100\" r=\"12\" stroke=\"#1F2933\" stroke-width=\"2\" fill=\"none\"/><line x1=\"60\" y1=\"88\" x2=\"60\" y2=\"50\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"60\" y=\"98.5\" text-anchor=\"middle\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1F2933\">+</text><text x=\"60\" y=\"109.5\" text-anchor=\"middle\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1F2933\">−</text><text x=\"38\" y=\"104\" text-anchor=\"end\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"13\" font-weight=\"normal\" fill=\"#1F2933\">18 V</text><line x1=\"60\" y1=\"50\" x2=\"87\" y2=\"50\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M 87 50 L 90 50 L 93 56 L 99 44 L 105 56 L 111 44 L 117 56 L 120 50 L 123 50\" stroke=\"#1F2933\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><line x1=\"123\" y1=\"50\" x2=\"150\" y2=\"50\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"105\" y=\"38\" text-anchor=\"middle\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"13\" font-weight=\"normal\" fill=\"#1F2933\">6 Ω</text><line x1=\"150\" y1=\"50\" x2=\"177\" y2=\"50\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M 177 50 L 180 50 L 183 56 L 189 44 L 195 56 L 201 44 L 207 56 L 210 50 L 213 50\" stroke=\"#1F2933\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><line x1=\"213\" y1=\"50\" x2=\"240\" y2=\"50\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"195\" y=\"38\" text-anchor=\"middle\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"13\" font-weight=\"normal\" fill=\"#1F2933\">2 Ω</text><line x1=\"150\" y1=\"50\" x2=\"150\" y2=\"82\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M 150 82 L 150 85 L 144 88 L 156 94 L 144 100 L 156 106 L 144 112 L 150 115 L 150 118\" stroke=\"#1F2933\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><line x1=\"150\" y1=\"118\" x2=\"150\" y2=\"150\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"134\" y=\"104\" text-anchor=\"end\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"13\" font-weight=\"normal\" fill=\"#1F2933\">4 Ω</text><line x1=\"240\" y1=\"50\" x2=\"240\" y2=\"88\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"240\" cy=\"100\" r=\"12\" stroke=\"#1F2933\" stroke-width=\"2\" fill=\"none\"/><line x1=\"240\" y1=\"112\" x2=\"240\" y2=\"150\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"240\" y=\"98.5\" text-anchor=\"middle\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1F2933\">+</text><text x=\"240\" y=\"109.5\" text-anchor=\"middle\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1F2933\">−</text><text x=\"262\" y=\"104\" text-anchor=\"start\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"13\" font-weight=\"normal\" fill=\"#1F2933\">9 V</text><line x1=\"60\" y1=\"150\" x2=\"240\" y2=\"150\" stroke=\"#1F2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"100\" y=\"100\" text-anchor=\"middle\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#1F6FEB\">I₁</text><text x=\"200\" y=\"100\" text-anchor=\"middle\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#1F6FEB\">I₂</text></svg>",
+        "width": 360,
+        "height": 180,
+        "alt": "Two meshes: an 18 V source on the left, 6 Ω on top of the left mesh, a shared 4 Ω in the middle, 2 Ω on top of the right mesh, and a 9 V source on the right with its + terminal at the top; mesh currents I₁ and I₂ are marked clockwise."
+      },
       "options": [
-        "0.909 A",
-        "1.36 A",
-        "2.27 A",
-        "3.18 A"
+        "0.409 A",
+        "1.23 A",
+        "1.64 A",
+        "2.05 A"
       ],
-      "answer": 1,
-      "explanation": "A shared element carries the difference of the two mesh currents when both circulate the same way: I = I₁ − I₂ = 2.27 − 0.909 = 1.36 A, flowing in the direction of the larger mesh current. The option 3.18 A adds them, which is correct only when the mesh currents are defined in opposite directions.",
-      "handbook": "Circuit Analysis, mesh-current method",
-      "difficulty": 1,
+      "answer": 3,
+      "explanation": "Mesh 1 (left, clockwise): 18 − 6I₁ − 4(I₁ − I₂) = 0, so 10I₁ − 4I₂ = 18. Mesh 2 (right, clockwise): −4(I₂ − I₁) − 2I₂ − 9 = 0, so −4I₁ + 6I₂ = −9 (the 9 V source is a drop going clockwise, since its + terminal is at the top). Solving: I₁ = 1.64 A and I₂ = −0.409 A, the minus sign meaning I₂ actually circulates counterclockwise. The 4 Ω resistor carries I₁ downward and I₂ upward: I₁ − I₂ = 1.64 − (−0.409) = 2.05 A downward. The option 1.23 A subtracts the magnitudes, which would be right only if I₂ really did circulate clockwise; 1.64 A is mesh current 1 alone.",
+      "handbook": "Circuit Analysis, mesh-current method (shared element)",
+      "difficulty": 3,
       "status": "draft"
     },
     {
@@ -692,52 +734,52 @@
     {
       "id": "circuits-021",
       "area": "circuits",
-      "topic": "frequency and period",
-      "stem": "The voltage v(t) = 50 cos(314t + 30°) V has a period of most nearly:",
+      "topic": "sinusoids and phasors",
+      "stem": "The voltage v(t) = 50 cos(314t + 30°) V is applied to a circuit. Its frequency and its rms phasor are most nearly:",
       "options": [
-        "3.18 ms",
-        "10 ms",
-        "20 ms",
-        "50 ms"
+        "50 Hz and 35.4 ∠30° V",
+        "50 Hz and 50 ∠30° V",
+        "314 Hz and 35.4 ∠30° V",
+        "25 Hz and 35.4 ∠−30° V"
       ],
-      "answer": 2,
-      "explanation": "The angular frequency is ω = 314 rad/s, so f = ω/2π = 50 Hz and T = 1/f = 2π/314 = 0.02 s = 20 ms. The option 3.18 ms is 1/ω with the 2π left out; 50 ms confuses the amplitude with a period.",
-      "handbook": "Circuit Analysis, waveform analysis (frequency, period, angular frequency)",
+      "answer": 0,
+      "explanation": "The angular frequency is ω = 314 rad/s, so f = ω/2π = 50 Hz (the European mains frequency) and the period is 1/f = 20 ms. An rms phasor carries the rms magnitude, V_m/√2 = 50/√2 = 35.4 V, and the phase of the cosine, +30°: V = 35.4 ∠30° V. The option with 50 ∠30° V is the peak phasor, which some texts use, but the question asks for rms; 314 Hz confuses ω with f.",
+      "handbook": "Circuit Analysis, sinusoids (frequency, rms, phasor representation)",
       "difficulty": 1,
       "status": "draft"
     },
     {
       "id": "circuits-022",
       "area": "circuits",
-      "topic": "phase difference",
-      "stem": "In a circuit, v(t) = 10 cos(ωt + 40°) V and i(t) = 2 cos(ωt − 20°) A. The current:",
+      "topic": "AC power",
+      "stem": "In a circuit, v(t) = 10 cos(ωt + 40°) V and i(t) = 2 cos(ωt − 20°) A. The average power delivered and the power factor are most nearly:",
       "options": [
-        "leads the voltage by 20°",
-        "lags the voltage by 20°",
-        "leads the voltage by 60°",
-        "lags the voltage by 60°"
+        "5 W at 0.5 lagging",
+        "10 W at 0.5 lagging",
+        "5 W at 0.5 leading",
+        "10 W at 1.0"
       ],
-      "answer": 3,
-      "explanation": "Compare the phase angles of the two cosines: the current's angle, −20°, is 60° behind the voltage's +40°, so the current lags by 40° − (−20°) = 60°. A lagging current means an inductive circuit. The 20° options compare one angle to zero instead of to the other waveform.",
-      "handbook": "Circuit Analysis, waveform analysis (phase angle)",
-      "difficulty": 1,
+      "answer": 0,
+      "explanation": "The current lags the voltage by 40° − (−20°) = 60°, so the load is inductive and the power factor is cos 60° = 0.5 lagging. With peak values, P = ½ V_m I_m cos θ = ½ × 10 × 2 × 0.5 = 5 W (the same as V_rms I_rms cos θ). The apparent power is ½ × 10 × 2 = 10 VA and the reactive power is 10 sin 60° = 8.66 var. The option 10 W forgets the ½ that peak values need; 'leading' would need the current ahead of the voltage.",
+      "handbook": "Circuit Analysis, AC power (phase difference, power factor, average power)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
       "id": "circuits-023",
       "area": "circuits",
-      "topic": "wavelength",
-      "stem": "The wavelength in free space of a 100 MHz signal is most nearly:",
+      "topic": "impedance",
+      "stem": "A 1 kΩ resistor is in series with a 0.1 µF capacitor at 1,592 Hz. The magnitude and angle of the impedance are most nearly:",
       "options": [
-        "0.333 m",
-        "1.5 m",
-        "3 m",
-        "30 m"
+        "1,410 ∠−45° Ω",
+        "1,410 ∠45° Ω",
+        "2,000 ∠0° Ω",
+        "1,410 ∠−90° Ω"
       ],
-      "answer": 2,
-      "explanation": "λ = c/f = (3 × 10⁸ m/s)/(100 × 10⁶ Hz) = 3 m. The option 30 m belongs to 10 MHz, and 0.333 m to 900 MHz; 1.5 m is a half wavelength.",
-      "handbook": "Circuit Analysis, waveform analysis (wavelength)",
-      "difficulty": 1,
+      "answer": 0,
+      "explanation": "X_C = 1/(2πfC) = 1/(2π × 1,592 × 0.1 × 10⁻⁶) = 1,000 Ω, so Z = R − jX_C = 1,000 − j1,000 Ω. Its magnitude is √(1,000² + 1,000²) = 1,410 Ω and its angle is −arctan(1,000/1,000) = −45°: the current leads the voltage by 45°, as it must at the corner frequency of an RC pair, where R = X_C. The option with +45° would be an inductor; 2,000 Ω adds R and X_C arithmetically instead of in quadrature.",
+      "handbook": "Circuit Analysis, AC circuits (series RC impedance in polar form)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
@@ -794,35 +836,35 @@
     {
       "id": "circuits-027",
       "area": "circuits",
-      "topic": "phasor division",
-      "stem": "A voltage V = 100 ∠0° V is applied to an impedance Z = 25 ∠60° Ω. The current phasor is most nearly:",
+      "topic": "phasor analysis",
+      "stem": "A voltage V = 100 ∠0° V is applied across two parallel impedances, Z₁ = 25 ∠60° Ω and Z₂ = 50 ∠0° Ω. The total current drawn from the source is most nearly:",
       "options": [
-        "4 ∠60° A",
-        "2,500 ∠60° A",
-        "0.25 ∠−60° A",
-        "4 ∠−60° A"
+        "5.29 ∠−40.9° A",
+        "4 ∠−60° A",
+        "6 ∠−60° A",
+        "1.51 ∠−19.1° A"
       ],
-      "answer": 3,
-      "explanation": "I = V/Z: divide the magnitudes and subtract the angles, 100/25 = 4 A at 0° − 60° = −60°, so I = 4 ∠−60° A. The current lags the voltage, as it must for an impedance with a positive (inductive) angle. The option 4 ∠60° adds the angles, which is multiplication; 2,500 ∠60° multiplies the magnitudes.",
-      "handbook": "Circuit Analysis, phasors and impedance (Ohm's law for phasors)",
-      "difficulty": 1,
+      "answer": 0,
+      "explanation": "Each branch sees the full voltage. I₁ = 100∠0°/25∠60° = 4 ∠−60° A = 2 − j3.46 A; I₂ = 100/50 = 2 ∠0° A. Phasors add in rectangular form: I = 4 − j3.46 A = 5.29 ∠−40.9° A. The option 6 ∠−60° A adds the magnitudes, which only works for currents in phase; 1.51 ∠−19.1° A treats the impedances as if they were in series.",
+      "handbook": "Circuit Analysis, AC circuits (parallel branches, phasor addition)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
       "id": "circuits-028",
       "area": "circuits",
       "topic": "capacitive reactance",
-      "stem": "The reactance of a 10 µF capacitor at 60 Hz is most nearly:",
+      "stem": "A 100 Ω resistor in series with a 10 µF capacitor is connected to 120 V rms at 60 Hz. The rms current is most nearly:",
       "options": [
-        "26.5 Ω",
-        "265 Ω",
-        "377 Ω",
-        "3,770 Ω"
+        "0.329 A",
+        "0.423 A",
+        "0.452 A",
+        "1.2 A"
       ],
       "answer": 1,
-      "explanation": "X_C = 1/(2πfC) = 1/(2π × 60 × 10 × 10⁻⁶) = 265 Ω, and the impedance is −j265 Ω. The option 377 Ω is ω itself, and 3,770 Ω is ω × 10, the formula turned upside down; 26.5 Ω belongs to 100 µF.",
-      "handbook": "Circuit Analysis, impedance of capacitors",
-      "difficulty": 1,
+      "explanation": "X_C = 1/(2πfC) = 1/(2π × 60 × 10 × 10⁻⁶) = 265 Ω. The impedance magnitude is √(100² + 265²) = 283 Ω, so I = 120/283 = 0.423 A, leading the voltage by arctan(265/100) = 69.3°. The capacitor voltage is I X_C = 112 V and the resistor voltage 42.3 V; they add in quadrature to 120 V, not arithmetically. The option 0.329 A adds R and X_C directly; 0.452 A ignores the resistor.",
+      "handbook": "Circuit Analysis, AC circuits (capacitive reactance, series RC current)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
@@ -879,18 +921,18 @@
     {
       "id": "circuits-032",
       "area": "circuits",
-      "topic": "complex power",
-      "stem": "A load draws 5 A rms at 100 V rms with a power factor of 0.8 lagging. The reactive power absorbed by the load is most nearly:",
+      "topic": "power factor correction",
+      "stem": "A load draws 5 A rms at 100 V rms with a power factor of 0.8 lagging. The reactive power of the capacitor that raises the power factor to 0.95 is most nearly:",
       "options": [
-        "300 var",
-        "400 var",
-        "500 var",
-        "600 var"
+        "100 var",
+        "131 var",
+        "169 var",
+        "300 var"
       ],
-      "answer": 0,
-      "explanation": "Apparent power S = VI = 100 × 5 = 500 VA. Real power P = S × pf = 400 W. Reactive power Q = S × sin(arccos 0.8) = 500 × 0.6 = 300 var, positive because the load is lagging (inductive). Check: √(400² + 300²) = 500. The option 400 is the real power.",
-      "handbook": "Circuit Analysis, AC power (real, reactive and apparent power)",
-      "difficulty": 1,
+      "answer": 2,
+      "explanation": "Before correction: S = VI = 500 VA, P = 500 × 0.8 = 400 W and Q₁ = 500 × sin(cos⁻¹ 0.8) = 500 × 0.6 = 300 var. The real power does not change; at 0.95 the reactive power must be Q₂ = P tan(cos⁻¹ 0.95) = 400 × 0.329 = 131 var. The capacitor supplies the difference: Q_C = 300 − 131 = 169 var, which at 60 Hz is C = Q_C/(ωV²) = 44.7 µF. The option 300 var would correct to unity; 131 var is what remains, not what the capacitor adds.",
+      "handbook": "Circuit Analysis, AC power (power triangle, power factor correction)",
+      "difficulty": 3,
       "status": "draft"
     },
     {
@@ -913,18 +955,18 @@
     {
       "id": "circuits-034",
       "area": "circuits",
-      "topic": "average power in a resistor",
-      "stem": "A sinusoidal voltage with a peak value of 20 V is applied across a 10 Ω resistor. The average power dissipated is most nearly:",
+      "topic": "rms value and average power",
+      "stem": "The voltage v(t) = 5 + 20 cos ωt V is applied across a 10 Ω resistor. The average power dissipated is most nearly:",
       "options": [
-        "10 W",
         "20 W",
-        "28.3 W",
-        "40 W"
+        "22.5 W",
+        "31.2 W",
+        "36.6 W"
       ],
       "answer": 1,
-      "explanation": "Use the rms value: V_rms = 20/√2 = 14.1 V, so P = V_rms²/R = 200/10 = 20 W, or directly P = V_p²/(2R). The option 40 W uses the peak voltage as if it were rms; 10 W divides by 4 instead of 2.",
-      "handbook": "Circuit Analysis, AC power (average power with sinusoidal excitation)",
-      "difficulty": 1,
+      "explanation": "The rms value of a DC level plus a sinusoid combines their squares: V_rms² = 5² + 20²/2 = 25 + 200 = 225, so V_rms = 15 V. Average power P = V_rms²/R = 225/10 = 22.5 W: 2.5 W from the DC part and 20 W from the AC part, which add because the cross term averages to zero. The option 20 W ignores the DC; 36.6 W adds the rms values before squaring, which is wrong for components at different frequencies.",
+      "handbook": "Circuit Analysis, rms values (DC plus AC) and average power",
+      "difficulty": 2,
       "status": "draft"
     },
     {
@@ -1350,35 +1392,35 @@
     {
       "id": "linear-003",
       "area": "linear",
-      "topic": "RL time constant",
-      "stem": "A 50 mH inductor in series with 25 Ω is switched onto a DC source. The time for the current to reach its final value for practical purposes (within 1%) is most nearly:",
+      "topic": "RL transient",
+      "stem": "A 50 mH inductor in series with 25 Ω is switched onto a 10 V DC source at t = 0. The current 1.0 ms later is most nearly:",
       "options": [
-        "2 ms",
-        "6 ms",
-        "10 ms",
-        "20 ms"
+        "157 mA",
+        "243 mA",
+        "253 mA",
+        "400 mA"
       ],
-      "answer": 2,
-      "explanation": "The RL time constant is τ = L/R = 0.050/25 = 2 ms, and the current follows i(t) = I_final(1 − e^(−t/τ)), which is within 1% of final after about 5τ = 10 ms (e⁻⁵ = 0.0067). The option 2 ms is one τ, where the current is only at 63%; 6 ms is 3τ, about 95%.",
-      "handbook": "Linear Systems, transient response (first-order RL, time constant)",
-      "difficulty": 1,
+      "answer": 0,
+      "explanation": "The time constant is τ = L/R = 0.05/25 = 2 ms and the final current is V/R = 10/25 = 400 mA. The current rises as i(t) = I_final(1 − e^(−t/τ)), so at t = 1 ms = 0.5τ: i = 400 × (1 − e^(−0.5)) = 400 × 0.393 = 157 mA. It reaches 63% after one τ (2 ms) and is essentially final after 5τ = 10 ms. The option 253 mA is the value after one full time constant; 243 mA is the part still to rise.",
+      "handbook": "Linear Systems, first-order transients (RL circuit switched onto DC)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
       "id": "linear-004",
       "area": "linear",
-      "topic": "Laplace transforms",
-      "stem": "The Laplace transform of f(t) = e^(−3t) u(t) is:",
+      "topic": "inverse Laplace transform",
+      "stem": "The inverse Laplace transform of X(s) = (s + 1)/(s² + 4s + 13) is:",
       "options": [
-        "1/(s + 3)",
-        "1/(s − 3)",
-        "3/(s + 3)",
-        "1/(s² + 9)"
+        "e^(−2t)[cos 3t − (1/3) sin 3t] u(t)",
+        "e^(−2t)[cos 3t + sin 3t] u(t)",
+        "e^(−t) cos 3t u(t)",
+        "e^(−2t)[cos 3t − (1/3) sin 3t] for all t"
       ],
       "answer": 0,
-      "explanation": "From the transform table, L{e^(−at) u(t)} = 1/(s + a), so with a = 3 the transform is 1/(s + 3), with a pole at s = −3 that corresponds to a decay with time constant 1/3 s. 1/(s − 3) is the transform of the growing exponential e^(3t); 1/(s² + 9) belongs to (1/3) sin 3t.",
-      "handbook": "Linear Systems, Laplace transforms (transform pairs)",
-      "difficulty": 1,
+      "explanation": "Complete the square: s² + 4s + 13 = (s + 2)² + 9, so the poles are at s = −2 ± j3. Write the numerator in terms of (s + 2): s + 1 = (s + 2) − 1. Then X(s) = (s + 2)/[(s + 2)² + 3²] − (1/3) × 3/[(s + 2)² + 3²], and the table gives x(t) = e^(−2t)[cos 3t − (1/3) sin 3t] u(t): a damped oscillation at 3 rad/s decaying with time constant 0.5 s. The u(t) matters: Laplace transforms describe causal signals, zero for t < 0. The option with + sin 3t has the sign and the 1/3 wrong; e^(−t) cos 3t would need the poles at −1 ± j3.",
+      "handbook": "Linear Systems, Laplace transforms (completing the square, damped sinusoids)",
+      "difficulty": 3,
       "status": "draft"
     },
     {
@@ -1469,18 +1511,18 @@
     {
       "id": "linear-010",
       "area": "linear",
-      "topic": "second-order systems",
-      "stem": "A system has the characteristic equation s² + 6s + 25 = 0. Its natural frequency ω_n and damping ratio ζ are most nearly:",
+      "topic": "second-order step response",
+      "stem": "A system has the transfer function G(s) = 25/(s² + 6s + 25). Its percent overshoot to a unit step is most nearly:",
       "options": [
-        "ω_n = 5 rad/s, ζ = 0.6",
-        "ω_n = 25 rad/s, ζ = 6",
-        "ω_n = 5 rad/s, ζ = 1.2",
-        "ω_n = 6 rad/s, ζ = 0.24"
+        "9.48%",
+        "25%",
+        "37.2%",
+        "60%"
       ],
       "answer": 0,
-      "explanation": "Match s² + 2ζω_n s + ω_n² = 0: ω_n² = 25 gives ω_n = 5 rad/s, and 2ζω_n = 6 gives ζ = 6/(2 × 5) = 0.6. The system is underdamped (ζ < 1), with poles at −3 ± j4. The option with ζ = 1.2 forgets the factor 2; the one with ω_n = 25 takes ω_n² for ω_n.",
-      "handbook": "Linear Systems, transient response (second-order parameters)",
-      "difficulty": 1,
+      "explanation": "Match to the standard form ω_n²/(s² + 2ζω_n s + ω_n²): ω_n = √25 = 5 rad/s and 2ζω_n = 6, so ζ = 0.6. Overshoot depends only on ζ: M_p = 100 exp(−πζ/√(1 − ζ²)) = 100 exp(−π × 0.6/0.8) = 100 e^(−2.356) = 9.48%. The peak comes at t_p = π/ω_d = π/4 = 0.785 s and the response settles (2%) in about 4/(ζω_n) = 1.33 s. The option 37.2% uses ζ = 0.3 (forgetting the 2 in 2ζω_n); 60% is ζ itself as a percentage.",
+      "handbook": "Linear Systems, second-order systems (damping ratio, percent overshoot)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
@@ -1554,18 +1596,18 @@
     {
       "id": "linear-015",
       "area": "linear",
-      "topic": "settling time",
-      "stem": "A second-order system has ω_n = 5 rad/s and ζ = 0.6. Its 2% settling time is most nearly:",
+      "topic": "second-order time response",
+      "stem": "For the system G(s) = 25/(s² + 4s + 25) driven by a unit step, the peak time and the 2% settling time are most nearly:",
       "options": [
-        "0.333 s",
-        "0.8 s",
-        "1 s",
-        "1.33 s"
+        "t_p = 0.686 s, t_s = 2 s",
+        "t_p = 0.628 s, t_s = 2 s",
+        "t_p = 0.686 s, t_s = 0.8 s",
+        "t_p = 1.37 s, t_s = 1 s"
       ],
-      "answer": 3,
-      "explanation": "The envelope of the response decays as e^(−ζω_n t). The 2% settling time is t_s ≈ 4/(ζω_n) = 4/(0.6 × 5) = 1.33 s. The option 1 s is the 5% settling time (3/ζω_n); 0.333 s is one time constant of the envelope.",
-      "handbook": "Linear Systems, transient response (settling time)",
-      "difficulty": 1,
+      "answer": 0,
+      "explanation": "ω_n = 5 rad/s and 2ζω_n = 4 give ζ = 0.4. The damped frequency is ω_d = ω_n√(1 − ζ²) = 5 × 0.917 = 4.58 rad/s, so the first peak comes at t_p = π/ω_d = 0.686 s. The envelope decays as e^(−ζω_n t) = e^(−2t), so the 2% settling time is t_s ≈ 4/(ζω_n) = 4/2 = 2 s. The overshoot is 25.4%. The option with t_p = 0.628 s uses ω_n instead of ω_d; t_s = 0.8 s forgets ζ.",
+      "handbook": "Linear Systems, second-order systems (peak time, settling time)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
@@ -1605,35 +1647,35 @@
     {
       "id": "signal-004",
       "area": "signal",
-      "topic": "Z-transform pairs",
-      "stem": "The Z-transform of the unit step sequence u[n] is:",
+      "topic": "difference equations",
+      "stem": "A discrete-time system is described by y[n] = 0.5 y[n − 1] + x[n]. For a unit step input, the steady-state value of y[n] is:",
       "options": [
-        "1/(z − 1), for |z| < 1",
-        "z/(z + 1), for |z| > 1",
-        "1, for all z",
-        "z/(z − 1), for |z| > 1"
+        "2",
+        "1",
+        "0.5",
+        "it grows without bound"
       ],
-      "answer": 3,
-      "explanation": "U(z) = Σ z^(−n) for n ≥ 0 is a geometric series in z⁻¹ that converges for |z⁻¹| < 1, that is |z| > 1, to 1/(1 − z⁻¹) = z/(z − 1). The pole at z = 1 is the discrete-time counterpart of the Laplace pole at s = 0 for the continuous step. 1 for all z is the transform of the unit impulse δ[n].",
-      "handbook": "Signal Processing, Z-transforms (basic pairs and region of convergence)",
-      "difficulty": 1,
+      "answer": 0,
+      "explanation": "Take the z-transform: Y(z)(1 − 0.5z⁻¹) = X(z), so H(z) = 1/(1 − 0.5z⁻¹) = z/(z − 0.5), a single pole at z = 0.5, inside the unit circle, so the system is stable and a step input settles. At DC (z = 1) the gain is H(1) = 1/(1 − 0.5) = 2, so the step response tends to 2. Directly from the equation: in steady state y = 0.5y + 1 gives y = 2. The sequence is y[n] = 2 − (0.5)ⁿ: 1, 1.5, 1.75, 1.875, … The option 'grows without bound' would need the pole outside the unit circle, for example y[n] = 2y[n − 1] + x[n].",
+      "handbook": "Signal Processing, discrete-time systems (difference equations, z-transform, DC gain)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
       "id": "signal-005",
       "area": "signal",
-      "topic": "Z-transform pairs",
-      "stem": "The Z-transform of the sequence x[n] = (0.5)ⁿ u[n] is:",
+      "topic": "z-transform",
+      "stem": "A causal system has H(z) = z/(z − 0.5). Its response to the unit step u[n], evaluated at n = 3, is:",
       "options": [
-        "z/(z − 0.5)",
-        "z/(z + 0.5)",
-        "1/(z − 0.5)",
-        "0.5z/(z − 1)"
+        "1.875",
+        "0.125",
+        "2",
+        "1.5"
       ],
       "answer": 0,
-      "explanation": "For a geometric sequence aⁿ u[n], X(z) = Σ (a z⁻¹)ⁿ = 1/(1 − a z⁻¹) = z/(z − a) for |z| > |a|. With a = 0.5 the transform is z/(z − 0.5), with a pole at z = 0.5 inside the unit circle, as expected for a decaying sequence. z/(z + 0.5) is the alternating sequence (−0.5)ⁿ u[n].",
-      "handbook": "Signal Processing, Z-transforms (geometric sequences)",
-      "difficulty": 1,
+      "explanation": "The step's transform is z/(z − 1), so Y(z) = z²/[(z − 0.5)(z − 1)]. Partial fractions of Y(z)/z = z/[(z − 0.5)(z − 1)] = −1/(z − 0.5) + 2/(z − 1), so Y(z) = 2z/(z − 1) − z/(z − 0.5) and y[n] = 2 − (0.5)ⁿ for n ≥ 0. At n = 3: y[3] = 2 − 0.125 = 1.875. A check by recursion: h[n] = (0.5)ⁿ, and the step response is the running sum 1, 1.5, 1.75, 1.875. The option 0.125 is h[3]; 2 is the final value; 1.5 is y[1].",
+      "handbook": "Signal Processing, z-transform (step response by partial fractions)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
@@ -1758,35 +1800,35 @@
     {
       "id": "signal-013",
       "area": "signal",
-      "topic": "bandpass filter Q",
-      "stem": "A bandpass filter is centered at 1 kHz with a −3 dB bandwidth of 50 Hz. Its quality factor is most nearly:",
+      "topic": "bandpass filters",
+      "stem": "A bandpass filter is centred at 1 kHz with a quality factor of 20. Its −3 dB bandwidth and its upper half-power frequency are most nearly:",
       "options": [
-        "0.05",
-        "20",
-        "50",
-        "1,000"
+        "50 Hz and 1,025 Hz",
+        "50 Hz and 1,050 Hz",
+        "20 kHz and 11,000 Hz",
+        "25 Hz and 1,012 Hz"
       ],
-      "answer": 1,
-      "explanation": "Q = f₀/BW = 1,000/50 = 20. A high Q means a narrow passband relative to the center frequency; the same ratio describes a resonant RLC circuit. The option 0.05 is the reciprocal, BW/f₀.",
-      "handbook": "Signal Processing, analog filters (bandpass, quality factor)",
-      "difficulty": 1,
+      "answer": 0,
+      "explanation": "Q = f₀/BW, so BW = f₀/Q = 1,000/20 = 50 Hz. The half-power frequencies sit about BW/2 = 25 Hz either side of the centre: exactly, f₂ = BW/2 + √((BW/2)² + f₀²) = 25 + 1,000.3 = 1,025.3 Hz and f₁ = f₂ − BW = 975.31 Hz; the centre is their geometric mean, √(f₁f₂) = 1,000 Hz. For a high-Q filter the ±25 Hz approximation is as good as the exact answer. The option with 1,050 Hz puts the whole bandwidth above the centre.",
+      "handbook": "Signal Processing, analog filters (bandpass quality factor, half-power frequencies)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
       "id": "signal-014",
       "area": "signal",
-      "topic": "quantization",
-      "stem": "A 12-bit analog-to-digital converter has an input range of 0 to 5 V. Its resolution (one least-significant-bit step) is most nearly:",
+      "topic": "analog-to-digital conversion",
+      "stem": "A 12-bit analog-to-digital converter has an input range of 0 to 5 V. Its resolution, and the best signal-to-quantization-noise ratio it can give for a full-scale sinusoid, are most nearly:",
       "options": [
-        "1.22 mV",
-        "4.88 mV",
-        "19.5 mV",
-        "417 mV"
+        "1.22 mV and 74 dB",
+        "1.22 mV and 72.2 dB",
+        "417 mV and 74 dB",
+        "1.22 mV and 144 dB"
       ],
       "answer": 0,
-      "explanation": "A 12-bit converter has 2¹² = 4,096 levels, so one step is 5 V/4,096 = 1.22 mV. The quantization error is at most half a step, ±0.61 mV. The option 4.88 mV is for a 10-bit converter; 417 mV divides by 12 instead of 2¹².",
-      "handbook": "Signal Processing, sampling and quantization (ADC resolution)",
-      "difficulty": 1,
+      "explanation": "The converter has 2¹² = 4,096 steps, so one LSB is 5/4,096 = 1.22 mV. Quantization error is spread uniformly over ±½ LSB, with rms value LSB/√12, and for a full-scale sine wave the ratio of signal to that noise is SQNR = 6.02N + 1.76 dB = 6.02 × 12 + 1.76 = 74 dB. Each extra bit buys about 6 dB. The option 72.2 dB drops the 1.76 dB that the sinusoid's crest factor contributes; 417 mV divides by the number of bits instead of by the number of steps.",
+      "handbook": "Signal Processing, sampling and quantization (resolution, SQNR)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
@@ -3324,51 +3366,51 @@
       "id": "math-003",
       "area": "math",
       "topic": "logarithms",
-      "stem": "The solution of 2ˣ = 20 is x equal to most nearly:",
+      "stem": "The solution of 3^(2x − 1) = 50 is x equal to most nearly:",
       "options": [
-        "1.3",
-        "3",
-        "4.32",
-        "10"
+        "1.35",
+        "1.78",
+        "2.28",
+        "3.56"
       ],
       "answer": 2,
-      "explanation": "Take logarithms of both sides: x ln 2 = ln 20, so x = ln 20/ln 2 = log₂ 20 = 4.32. Check: 2⁴ = 16 and 2⁵ = 32, so x lies between 4 and 5. The option 1.3 is log₁₀ 20 and 3 is ln 20, each without the change of base.",
-      "handbook": "Mathematics, algebra (logarithms, change of base)",
-      "difficulty": 1,
+      "explanation": "Take logarithms of both sides (any base): (2x − 1) ln 3 = ln 50, so 2x − 1 = ln 50/ln 3 = 3.912/1.099 = 3.56, and x = (3.56 + 1)/2 = 2.28. Check: 3^(2 × 2.28 − 1) = 3^3.56 ≈ 50. The option 3.56 stops at 2x − 1; 1.78 forgets to add the 1 before halving.",
+      "handbook": "Mathematics, algebra (exponential equations, logarithms)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
       "id": "math-004",
       "area": "math",
       "topic": "quadratic equations",
-      "stem": "The roots of x² − 5x + 6 = 0 are:",
+      "stem": "For which values of k does 2x² + kx + 8 = 0 have exactly one real root?",
       "options": [
-        "−2 and −3",
-        "1 and 6",
-        "−1 and −6",
-        "2 and 3"
+        "k = 8 or k = −8",
+        "k = 4 or k = −4",
+        "k = 16 or k = −16",
+        "k = 0 only"
       ],
-      "answer": 3,
-      "explanation": "Factor: x² − 5x + 6 = (x − 2)(x − 3), so x = 2 or x = 3. Check with the quadratic formula: x = [5 ± √(25 − 24)]/2 = (5 ± 1)/2. The roots sum to 5 (−b/a) and multiply to 6 (c/a); −2 and −3 would give x² + 5x + 6.",
-      "handbook": "Mathematics, algebra (quadratic equations)",
-      "difficulty": 1,
+      "answer": 0,
+      "explanation": "A quadratic ax² + bx + c has one (repeated) real root when its discriminant b² − 4ac is zero. Here k² − 4(2)(8) = k² − 64 = 0, so k = ±8. With k = 8 the equation is 2(x + 2)² = 0, root x = −2; with k = −8 it is 2(x − 2)² = 0, root x = 2. For |k| < 8 the discriminant is negative and the roots are complex; for |k| > 8 there are two distinct real roots. The option ±4 forgets the factor 4a in the discriminant; ±16 uses (4ac)² by mistake.",
+      "handbook": "Mathematics, algebra (quadratic equations, the discriminant)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
       "id": "math-005",
       "area": "math",
       "topic": "trigonometric identities",
-      "stem": "If sin θ = 0.6, the value of cos 2θ is most nearly:",
+      "stem": "If tan θ = 3/4 and θ lies in the third quadrant, sin 2θ is:",
       "options": [
+        "−0.96",
         "0.28",
-        "0.64",
-        "0.8",
-        "0.96"
+        "0.96",
+        "1.2"
       ],
-      "answer": 0,
-      "explanation": "Use the double-angle identity cos 2θ = 1 − 2 sin²θ = 1 − 2(0.36) = 0.28. The same comes from cos²θ − sin²θ with cos θ = 0.8: 0.64 − 0.36 = 0.28. The option 0.8 is cos θ itself; 0.96 is sin 2θ = 2 sin θ cos θ.",
-      "handbook": "Mathematics, trigonometry (double-angle identities)",
-      "difficulty": 1,
+      "answer": 2,
+      "explanation": "In the third quadrant both sine and cosine are negative. From tan θ = 3/4 the reference triangle is 3-4-5, so sin θ = −3/5 and cos θ = −4/5. Then sin 2θ = 2 sin θ cos θ = 2(−3/5)(−4/5) = 24/25 = 0.96: positive, because 2θ lands in the first quadrant (θ is between 180° and 270°, so 2θ is between 360° and 540°, which is the same as 0° to 180°). The option −0.96 forgets that the two negative signs cancel; 0.28 is cos 2θ = cos²θ − sin²θ = 16/25 − 9/25; 1.2 is 2 sin θ without the cosine.",
+      "handbook": "Mathematics, trigonometry (double-angle identities, quadrants)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
@@ -3477,17 +3519,17 @@
       "id": "math-012",
       "area": "math",
       "topic": "geometric series",
-      "stem": "The sum of the infinite geometric series 1 + 1/2 + 1/4 + 1/8 + … is:",
+      "stem": "A ball is dropped from 2 m and rebounds to 60% of the height it fell from, every time. The total distance it travels before coming to rest is most nearly:",
       "options": [
-        "1",
-        "1.5",
-        "2",
-        "4"
+        "4.4 m",
+        "5 m",
+        "8 m",
+        "10 m"
       ],
       "answer": 2,
-      "explanation": "For |r| < 1 the infinite geometric series sums to a/(1 − r) = 1/(1 − 1/2) = 2. The partial sums 1, 1.5, 1.75, 1.875, … approach 2 without reaching it. The option 1.5 is the sum of the first two terms only.",
-      "handbook": "Mathematics, discrete mathematics (series)",
-      "difficulty": 1,
+      "explanation": "The first drop is 2 m. After that, every bounce is a rise and a fall of the same height: 2 × 1.2 + 2 × 0.72 + … = 2 × 2 × 0.6 (1 + 0.6 + 0.6² + …). The infinite geometric series 1 + r + r² + … sums to 1/(1 − r) for |r| < 1, here 1/0.4 = 2.5, so the bounces contribute 2 × 1.2 × 2.5 = 6 m and the total is 2 + 6 = 8 m. The option 5 m counts each bounce once (rise only); 10 m doubles the first drop as well, which happens only once; 4.4 m stops after the first bounce.",
+      "handbook": "Mathematics, sequences and series (infinite geometric series)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
@@ -3510,35 +3552,35 @@
     {
       "id": "math-014",
       "area": "math",
-      "topic": "distance in space",
-      "stem": "The distance between the points (1, 2, 3) and (4, 6, 3) is:",
+      "topic": "vectors",
+      "stem": "The angle between the vectors (1, 2, 2) and (2, −1, 2) is most nearly:",
       "options": [
-        "7",
-        "√7",
-        "5",
-        "25"
+        "26.4°",
+        "63.6°",
+        "90°",
+        "116°"
       ],
-      "answer": 2,
-      "explanation": "Distance = √[(4 − 1)² + (6 − 2)² + (3 − 3)²] = √(9 + 16 + 0) = √25 = 5. The z-coordinates are equal, so the points lie in a plane parallel to the xy-plane and the 3-4-5 triangle appears. The option 7 adds the coordinate differences; 25 is the squared distance.",
-      "handbook": "Mathematics, analytic geometry (distance formula)",
-      "difficulty": 1,
+      "answer": 1,
+      "explanation": "The dot product is 1(2) + 2(−1) + 2(2) = 4, and each vector has length √(1 + 4 + 4) = √9 = 3. So cos θ = 4/(3 × 3) = 0.444 and θ = cos⁻¹(0.444) = 63.6°. A zero dot product would mean 90°; the option 26.4° is the complement, from using sine where cosine belongs; 116° comes from a sign slip in the dot product, which gives the angle between one vector and the reverse of the other. The cross product gives the same angle through its magnitude, |a × b| = 9 sin θ.",
+      "handbook": "Mathematics, vector analysis (dot product, angle between vectors)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
       "id": "math-015",
       "area": "math",
-      "topic": "perpendicular lines",
-      "stem": "The slope of a line perpendicular to y = 2x + 1 is:",
+      "topic": "analytic geometry",
+      "stem": "The line through the point (2, −1) that is perpendicular to 3x − 4y = 12 has the equation:",
       "options": [
-        "−1/2",
-        "1/2",
-        "−2",
-        "2"
+        "4x + 3y = 5",
+        "3x − 4y = 10",
+        "4x + 3y = −5",
+        "3x + 4y = 2"
       ],
       "answer": 0,
-      "explanation": "Perpendicular lines have slopes whose product is −1, so the perpendicular slope is −1/2: the negative reciprocal of 2. A line with slope 2 would be parallel, and −2 is the negative but not the reciprocal.",
-      "handbook": "Mathematics, analytic geometry (slopes of perpendicular lines)",
-      "difficulty": 1,
+      "explanation": "Rewrite the given line as y = (3/4)x − 3: its slope is 3/4, so a perpendicular line has slope −4/3 (the negative reciprocal). Point-slope form through (2, −1): y + 1 = −(4/3)(x − 2), or 3y + 3 = −4x + 8, which is 4x + 3y = 5. Check: 4(2) + 3(−1) = 5. The option 3x − 4y = 10 is parallel to the given line, not perpendicular; 4x + 3y = −5 has the right slope but misses the point; 3x + 4y = 2 has slope −3/4, the negative but not the reciprocal.",
+      "handbook": "Mathematics, analytic geometry (slopes of perpendicular lines, point-slope form)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
@@ -3562,34 +3604,34 @@
       "id": "math-017",
       "area": "math",
       "topic": "differentiation",
-      "stem": "The derivative of f(x) = x² sin x is:",
+      "stem": "The slope of the tangent to y = x e^(−x) at x = 2 is most nearly:",
       "options": [
-        "2x cos x",
-        "2x sin x + x² cos x",
-        "2x sin x − x² cos x",
-        "x² cos x"
+        "−0.271",
+        "−0.135",
+        "0.135",
+        "0.271"
       ],
       "answer": 1,
-      "explanation": "Apply the product rule, (uv)′ = u′v + uv′, with u = x² and v = sin x: u′ = 2x and v′ = cos x, so f′(x) = 2x sin x + x² cos x. The option 2x cos x differentiates each factor and multiplies, which is not a rule; the sign in the third option belongs to the derivative of cos x, not sin x.",
-      "handbook": "Mathematics, differential calculus (product rule)",
-      "difficulty": 1,
+      "explanation": "Product rule with the chain rule on the exponential: y′ = e^(−x) + x(−e^(−x)) = (1 − x)e^(−x). At x = 2: y′ = (1 − 2)e^(−2) = −e^(−2) = −0.135. The curve rises until x = 1 (where y′ = 0, its maximum value 1/e) and falls after it, so a negative slope at x = 2 is expected. The option 0.271 is y(2) itself, not the slope; 0.135 has the sign wrong, from differentiating e^(−x) as +e^(−x).",
+      "handbook": "Mathematics, differential calculus (product rule, chain rule, tangent slope)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
       "id": "math-018",
       "area": "math",
       "topic": "definite integrals",
-      "stem": "The value of the integral of sin x from 0 to π is:",
+      "stem": "The value of ∫₁³ 2x/(x² + 1) dx is most nearly:",
       "options": [
-        "0",
-        "1",
-        "2",
-        "π"
+        "0.805",
+        "1.1",
+        "1.61",
+        "2.3"
       ],
       "answer": 2,
-      "explanation": "∫₀^π sin x dx = [−cos x]₀^π = −cos π − (−cos 0) = 1 + 1 = 2. Geometrically it is the area under one positive arch of the sine curve. The integral from 0 to 2π would be 0, since the second arch is negative.",
-      "handbook": "Mathematics, integral calculus (definite integrals)",
-      "difficulty": 1,
+      "explanation": "The numerator is the derivative of the denominator, so substitute u = x² + 1, du = 2x dx: the integral becomes ∫ du/u = ln u, with u running from 2 to 10. The value is ln 10 − ln 2 = ln 5 = 1.61. The option 2.3 forgets the lower limit; 0.805 halves it, as if the numerator were x rather than 2x; 1.1 is ln 3 − ln 1, from integrating 1/x without the substitution.",
+      "handbook": "Mathematics, integral calculus (substitution, logarithmic integrals)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
@@ -3613,51 +3655,51 @@
       "id": "math-020",
       "area": "math",
       "topic": "limits",
-      "stem": "The limit of sin(3x)/x as x approaches 0 is:",
+      "stem": "The limit of (e^(2x) − 1)/sin 3x as x approaches 0 is most nearly:",
       "options": [
-        "0",
-        "3",
+        "0.667",
         "1",
-        "undefined"
+        "1.5",
+        "2"
       ],
-      "answer": 1,
-      "explanation": "Write sin(3x)/x = 3 × sin(3x)/(3x). As x → 0, 3x → 0 and sin(3x)/(3x) → 1, so the limit is 3. L'Hôpital's rule gives the same: the ratio of derivatives is 3 cos(3x)/1 → 3. The form 0/0 is indeterminate, not undefined; the limit exists.",
-      "handbook": "Mathematics, calculus (limits, L'Hôpital's rule)",
-      "difficulty": 1,
+      "answer": 0,
+      "explanation": "Both numerator and denominator go to 0, so apply L'Hôpital's rule: differentiate each. (e^(2x) − 1)′ = 2e^(2x) and (sin 3x)′ = 3 cos 3x, and at x = 0 their ratio is 2/3 = 0.667. The same comes from the small-argument approximations e^(2x) − 1 ≈ 2x and sin 3x ≈ 3x. The option 1.5 inverts the ratio; 1 ignores the coefficients 2 and 3; plugging in x = 0 directly gives 0/0, which is not a value but a signal to use the rule.",
+      "handbook": "Mathematics, limits (L'Hôpital's rule, indeterminate forms)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
       "id": "math-021",
       "area": "math",
-      "topic": "partial derivatives",
-      "stem": "For f(x, y) = x²y + y³, the partial derivative ∂f/∂y is:",
+      "topic": "directional derivative",
+      "stem": "For f(x, y) = x²y³, the rate of change of f at the point (1, 1) in the direction of the vector (3, 4) is most nearly:",
       "options": [
-        "2xy + 3y²",
-        "2xy",
-        "x² + 3y²",
-        "x² + y³"
+        "0.72",
+        "3.4",
+        "3.6",
+        "18"
       ],
       "answer": 2,
-      "explanation": "Differentiate with respect to y while treating x as a constant: ∂(x²y)/∂y = x² and ∂(y³)/∂y = 3y², so ∂f/∂y = x² + 3y². The option 2xy + 3y² mixes in ∂f/∂x = 2xy; the partial with respect to x alone is 2xy.",
-      "handbook": "Mathematics, differential calculus (partial derivatives)",
-      "difficulty": 1,
+      "explanation": "The gradient is ∇f = (2xy³, 3x²y²), which at (1, 1) is (2, 3). The direction must be a unit vector: (3, 4)/5 = (0.6, 0.8). The directional derivative is their dot product, 2(0.6) + 3(0.8) = 3.6. The option 18 forgets to normalise the direction; 3.4 pairs the components the wrong way round. The greatest possible rate of change is |∇f| = √13 = 3.61, in the direction of the gradient itself.",
+      "handbook": "Mathematics, vector calculus (gradient, directional derivative)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
       "id": "math-022",
       "area": "math",
       "topic": "maxima and minima",
-      "stem": "The function f(x) = x³ − 3x has a local minimum at:",
+      "stem": "The function f(x) = x³ − 6x² + 9x + 1 has a local maximum at:",
       "options": [
-        "x = −1, where f = 2",
-        "x = 0, where f = 0",
-        "x = √3, where f = 0",
-        "x = 1, where f = −2"
+        "x = 1, where f = 5",
+        "x = 3, where f = 1",
+        "x = 2, where f = 3",
+        "x = 1, where f = 4"
       ],
-      "answer": 3,
-      "explanation": "f′(x) = 3x² − 3 = 0 gives x = ±1. The second derivative f″(x) = 6x is negative at x = −1 (a local maximum, f = 2) and positive at x = 1 (a local minimum, f = 1 − 3 = −2). x = 0 is an inflection point, where f″ changes sign, not an extremum.",
+      "answer": 0,
+      "explanation": "f′(x) = 3x² − 12x + 9 = 3(x − 1)(x − 3), so the critical points are x = 1 and x = 3. The second derivative f″(x) = 6x − 12 is −6 at x = 1 (concave down, a local maximum) and +6 at x = 3 (a local minimum). The maximum value is f(1) = 1 − 6 + 9 + 1 = 5; the minimum is f(3) = 27 − 54 + 27 + 1 = 1. x = 2 is the inflection point, where f″ = 0, and f(2) = 3 there. The option with f = 4 drops the constant term.",
       "handbook": "Mathematics, differential calculus (critical points, second-derivative test)",
-      "difficulty": 1,
+      "difficulty": 2,
       "status": "draft"
     },
     {
@@ -3680,18 +3722,18 @@
     {
       "id": "math-024",
       "area": "math",
-      "topic": "first-order linear ODE",
-      "stem": "The solution of dy/dt + 2y = 0 with y(0) = 3, evaluated at t = 1, is most nearly:",
+      "topic": "first-order ODE applications",
+      "stem": "A transformer casing cools according to dT/dt = −k(T − 20), with the temperature in °C. It is at 90 °C at t = 0 and at 60 °C ten minutes later. Its temperature after 20 minutes is most nearly:",
       "options": [
-        "0.406",
-        "1.1",
-        "1.5",
-        "1.82"
+        "22.9 °C",
+        "30 °C",
+        "34.3 °C",
+        "42.9 °C"
       ],
-      "answer": 0,
-      "explanation": "The equation is separable: dy/y = −2 dt, so ln y = −2t + C and y = 3e^(−2t) with the initial condition. At t = 1, y = 3e⁻² = 0.406. The option 1.1 uses e⁻¹, as if the coefficient were 1; 1.5 halves the initial value instead of decaying it exponentially.",
-      "handbook": "Mathematics, ordinary differential equations (first-order, separable)",
-      "difficulty": 1,
+      "answer": 3,
+      "explanation": "The solution of the linear first-order equation is T − 20 = (T₀ − 20)e^(−kt) = 70e^(−kt). At t = 10: 40 = 70e^(−10k), so e^(−10k) = 4/7 = 0.571. The excess over ambient shrinks by the same factor every ten minutes, so at t = 20: T = 20 + 70 × (4/7)² = 20 + 70 × 0.327 = 42.9 °C (k = ln(7/4)/10 = 0.056 per minute). The option 30 °C assumes the temperature keeps dropping 30 °C every ten minutes, which is linear, not exponential, cooling; 22.9 °C is the excess over ambient without the 20 °C added back; 34.3 °C applies the ratio to the whole temperature instead of to the excess.",
+      "handbook": "Mathematics, differential equations (first-order linear, exponential decay toward a limit)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
@@ -3731,35 +3773,35 @@
     {
       "id": "math-027",
       "area": "math",
-      "topic": "particular solutions",
-      "stem": "For the equation dy/dt + y = 2, the steady-state (particular) solution is:",
+      "topic": "nonhomogeneous ODE",
+      "stem": "The general solution of y″ + 4y = 8t is:",
       "options": [
-        "y = 2t",
-        "y = 2e^(−t)",
-        "y = 0",
-        "y = 2"
+        "y = C₁ cos 2t + C₂ sin 2t + 2t",
+        "y = C₁e^(2t) + C₂e^(−2t) + 2t",
+        "y = C₁ cos 2t + C₂ sin 2t + 8t",
+        "y = C₁ cos 4t + C₂ sin 4t + 2t"
       ],
-      "answer": 3,
-      "explanation": "For a constant forcing term try a constant: y_p = c gives 0 + c = 2, so y_p = 2. The complete solution is y = 2 + A e^(−t): the homogeneous part decays with time constant 1 and the response settles at 2. The option 2e^(−t) is a homogeneous solution, which satisfies dy/dt + y = 0, not = 2.",
-      "handbook": "Mathematics, ordinary differential equations (particular solution, constant forcing)",
-      "difficulty": 1,
+      "answer": 0,
+      "explanation": "The homogeneous equation y″ + 4y = 0 has characteristic roots r = ±j2, so y_h = C₁ cos 2t + C₂ sin 2t (real exponentials would need r² − 4 = 0). For the forcing 8t, try a particular solution of the same form, y_p = At + B: then y_p″ = 0 and 4(At + B) = 8t gives A = 2, B = 0, so y_p = 2t. The general solution is their sum. The option with 8t forgets to divide by the coefficient 4; cos 4t uses the coefficient instead of its square root.",
+      "handbook": "Mathematics, differential equations (second-order nonhomogeneous, undetermined coefficients)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
       "id": "math-028",
       "area": "math",
       "topic": "determinants",
-      "stem": "The determinant of the matrix [[2, 3], [1, 4]] (rows 2, 3 and 1, 4) is:",
+      "stem": "The determinant of the matrix with rows (1, 2, 3), (0, 1, 4) and (5, 6, 0) is:",
       "options": [
-        "5",
-        "8",
-        "11",
-        "−5"
+        "1",
+        "−1",
+        "25",
+        "0"
       ],
       "answer": 0,
-      "explanation": "For a 2 × 2 matrix, det = ad − bc = (2)(4) − (3)(1) = 8 − 3 = 5. A nonzero determinant means the matrix is invertible and the system it represents has a unique solution. The option 11 adds the products; 8 is the main-diagonal product alone.",
-      "handbook": "Mathematics, linear algebra (determinants)",
-      "difficulty": 1,
+      "explanation": "Expand along the first row: 1 × det[[1, 4], [6, 0]] − 2 × det[[0, 4], [5, 0]] + 3 × det[[0, 1], [5, 6]] = 1(0 − 24) − 2(0 − 20) + 3(0 − 5) = −24 + 40 − 15 = 1. Expanding along the first column, which has a zero, is quicker: 1(−24) + 5(8 − 3) = −24 + 25 = 1. Because the determinant is not zero, the matrix is invertible and a system with this coefficient matrix has exactly one solution for any right-hand side. A determinant of 0 would mean dependent rows and either no solution or infinitely many.",
+      "handbook": "Mathematics, linear algebra (3 × 3 determinants, cofactor expansion)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
@@ -3800,68 +3842,68 @@
       "id": "math-031",
       "area": "math",
       "topic": "dot product",
-      "stem": "The dot product of the vectors (1, 2, 3) and (4, −5, 6) is:",
+      "stem": "A constant force F = 3i − 2j + 4k N moves an object along the displacement d = 2i + 3j + k m. The work done by the force is most nearly:",
       "options": [
-        "−12",
-        "12",
-        "22",
-        "32"
+        "1.07 J",
+        "4 J",
+        "16 J",
+        "20.1 J"
       ],
       "answer": 1,
-      "explanation": "Multiply corresponding components and add: (1)(4) + (2)(−5) + (3)(6) = 4 − 10 + 18 = 12. A positive dot product means the angle between the vectors is less than 90°. The option 32 ignores the minus sign; 22 drops the middle term; −12 has the overall sign reversed.",
-      "handbook": "Mathematics, vector analysis (dot product)",
-      "difficulty": 1,
+      "explanation": "Work is the dot product of force and displacement: W = F·d = 3(2) + (−2)(3) + 4(1) = 6 − 6 + 4 = 4 J. Only the component of the force along the motion does work: that component is W/|d| = 4/√14 = 1.07 N over a 3.74 m path. The option 20.1 J multiplies the magnitudes as if the vectors were parallel; 16 J ignores the sign of the j term.",
+      "handbook": "Mathematics, vector analysis (dot product, work)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
       "id": "math-032",
       "area": "math",
       "topic": "cross product",
-      "stem": "The cross product (2, 1, 0) × (1, 3, 0) is:",
+      "stem": "The area of the triangle with vertices (1, 0, 0), (0, 2, 0) and (0, 0, 3) is most nearly:",
       "options": [
-        "(0, 0, −5)",
-        "(5, 0, 0)",
-        "(0, 0, 5)",
-        "(2, 3, 0)"
+        "1.87",
+        "3",
+        "3.5",
+        "7"
       ],
       "answer": 2,
-      "explanation": "Both vectors lie in the xy-plane, so their cross product points along z: the z-component is a_x b_y − a_y b_x = (2)(3) − (1)(1) = 5, giving (0, 0, 5). The sign follows the right-hand rule; reversing the order of the vectors gives (0, 0, −5). The magnitude 5 is also the area of the parallelogram the vectors span.",
-      "handbook": "Mathematics, vector analysis (cross product)",
-      "difficulty": 1,
+      "explanation": "Two edges from the first vertex are u = (−1, 2, 0) and v = (−1, 0, 3). Their cross product is u × v = (2 × 3 − 0 × 0, 0 × (−1) − (−1) × 3, (−1) × 0 − 2 × (−1)) = (6, 3, 2), whose magnitude √(36 + 9 + 4) = 7 is the area of the parallelogram they span. The triangle is half of it: 3.5. The option 7 is the parallelogram; 3 is the area of the triangle's projection onto the yz-plane, with legs 2 and 3, which is only part of the slanted face; 1.87 halves the length of a vector instead of the cross product.",
+      "handbook": "Mathematics, vector analysis (cross product, area of a triangle)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
       "id": "math-033",
       "area": "math",
       "topic": "gradient",
-      "stem": "The gradient of f(x, y) = x²y at the point (1, 2) is:",
+      "stem": "The temperature in a region is T(x, y, z) = x² + y² + z. At the point (1, 2, 5), the greatest rate of increase of T with distance is most nearly:",
       "options": [
-        "(2, 1)",
-        "(4, 2)",
-        "(1, 4)",
-        "(4, 1)"
+        "4.47 per unit length",
+        "4.58 per unit length",
+        "7 per unit length",
+        "21 per unit length"
       ],
-      "answer": 3,
-      "explanation": "∇f = (∂f/∂x, ∂f/∂y) = (2xy, x²). At (1, 2): (2 × 1 × 2, 1²) = (4, 1). The gradient points in the direction of steepest increase of f and is perpendicular to the level curve through the point. The option (4, 2) uses y for ∂f/∂y; (2, 1) forgets to multiply by y in the x-component.",
-      "handbook": "Mathematics, vector analysis (gradient)",
-      "difficulty": 1,
+      "answer": 1,
+      "explanation": "The gradient ∇T = (2x, 2y, 1) points in the direction of fastest increase and its magnitude is that rate. At (1, 2, 5): ∇T = (2, 4, 1) and |∇T| = √(4 + 16 + 1) = √21 = 4.58 per unit length, in the direction (2, 4, 1)/4.58. The option 7 adds the components instead of combining them in quadrature; 21 is the squared magnitude; 4.47 drops the z-component.",
+      "handbook": "Mathematics, vector calculus (gradient as the direction and rate of steepest increase)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
       "id": "prob-002",
       "area": "prob",
-      "topic": "central tendency",
-      "stem": "For the data set {2, 3, 3, 7, 10}, the median is:",
+      "topic": "sample statistics",
+      "stem": "For the sample {2, 3, 3, 7, 10}, the sample standard deviation is most nearly:",
       "options": [
-        "3",
+        "3.03",
+        "3.39",
         "5",
-        "7",
-        "10"
+        "11.5"
       ],
-      "answer": 0,
-      "explanation": "Sort the values (they already are) and take the middle one: with five values the median is the third, 3. The mean is (2 + 3 + 3 + 7 + 10)/5 = 5 and the mode is also 3. The median is less affected by the outlier 10 than the mean is, which is why it is preferred for skewed data.",
-      "handbook": "Probability and Statistics, measures of central tendency",
-      "difficulty": 1,
+      "answer": 1,
+      "explanation": "The mean is (2 + 3 + 3 + 7 + 10)/5 = 5 (the median is 3 and the mode 3; the mean is pulled up by the 10). The squared deviations are 9, 4, 4, 4 and 25, summing to 46. The sample variance divides by n − 1: s² = 46/4 = 11.5, so s = √11.5 = 3.39. The option 3.03 divides by n = 5, the population formula; 11.5 is the variance, not its square root; 5 is the mean.",
+      "handbook": "Probability and Statistics, descriptive statistics (mean, median, mode, sample standard deviation)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
@@ -3987,17 +4029,17 @@
       "id": "prob-010",
       "area": "prob",
       "topic": "uniform distribution",
-      "stem": "A random variable is uniformly distributed between 0 and 10. Its variance is most nearly:",
+      "stem": "Resistors from a line have values uniformly distributed between 95 Ω and 105 Ω. The probability that a resistor lies within 2 Ω of 100 Ω, and the standard deviation of the values, are most nearly:",
       "options": [
-        "2.89",
-        "5",
-        "8.33",
-        "100"
+        "0.4 and 2.89 Ω",
+        "0.2 and 2.89 Ω",
+        "0.4 and 5 Ω",
+        "0.4 and 8.33 Ω"
       ],
-      "answer": 2,
-      "explanation": "For a continuous uniform distribution on [a, b], the mean is (a + b)/2 = 5 and the variance is (b − a)²/12 = 100/12 = 8.33, so the standard deviation is 2.89. The option 5 is the mean; 2.89 is the standard deviation; 100 is (b − a)² without the 12.",
-      "handbook": "Probability and Statistics, probability distributions (continuous uniform)",
-      "difficulty": 1,
+      "answer": 0,
+      "explanation": "For a uniform distribution the probability of a band is its width over the whole range: (102 − 98)/(105 − 95) = 4/10 = 0.4. The variance of a uniform distribution on [a, b] is (b − a)²/12 = 100/12 = 8.33 Ω², so the standard deviation is √8.33 = 2.89 Ω. The option 5 Ω is the half-range, which is the maximum deviation, not the standard one; 8.33 Ω is the variance with the wrong unit; 0.2 counts only one side of the band.",
+      "handbook": "Probability and Statistics, continuous distributions (uniform: probability, variance)",
+      "difficulty": 2,
       "status": "draft"
     },
     {
