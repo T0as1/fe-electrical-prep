@@ -40,8 +40,8 @@ def fmt(x: float, unit: str = "", sig: int = 3) -> str:
             if "." in s:
                 s = s.rstrip("0").rstrip(".")
     s = s.replace("-", "−")
-    if unit == "%":
-        return f"{s}%"
+    if unit in ("%", "°"):
+        return f"{s}{unit}"
     return f"{s} {unit}".strip()
 
 

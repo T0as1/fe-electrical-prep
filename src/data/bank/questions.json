@@ -2091,6 +2091,533 @@
       "handbook": "Electronics, power electronics (capacitor-filter ripple)",
       "difficulty": 2,
       "status": "draft"
+    },
+    {
+      "id": "controls-002",
+      "area": "controls",
+      "topic": "closed-loop transfer function",
+      "stem": "A plant G(s) = 10/(s + 2) is placed in a unity negative-feedback loop. The closed-loop pole is at s equal to:",
+      "options": [
+        "−2",
+        "−8",
+        "−10",
+        "−12"
+      ],
+      "answer": 3,
+      "explanation": "For unity feedback, T(s) = G/(1 + G) = 10/(s + 2 + 10) = 10/(s + 12), so the closed-loop pole is at s = −12. Feedback moved the pole from −2 to −12, making the response six times faster, while the DC gain fell from 5 to 10/12 = 0.833. The option −2 is the open-loop pole.",
+      "handbook": "Control Systems, block diagrams (closed-loop transfer function)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "controls-003",
+      "area": "controls",
+      "topic": "feedback gain",
+      "stem": "A forward block with gain 5 has negative feedback through a block with gain 0.2. The overall gain from input to output is most nearly:",
+      "options": [
+        "0.833",
+        "1",
+        "2.5",
+        "5"
+      ],
+      "answer": 2,
+      "explanation": "With negative feedback, T = G/(1 + GH) = 5/(1 + 5 × 0.2) = 5/2 = 2.5. The option 5 ignores the feedback altogether; 0.833 assumes unity feedback; 1 is the loop gain GH, not the closed-loop gain.",
+      "handbook": "Control Systems, block diagrams (negative feedback)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "controls-004",
+      "area": "controls",
+      "topic": "block diagram reduction",
+      "stem": "Two blocks with gains 2 and 4 are connected in cascade inside a unity negative-feedback loop. The closed-loop gain is most nearly:",
+      "options": [
+        "0.857",
+        "0.889",
+        "1",
+        "8"
+      ],
+      "answer": 1,
+      "explanation": "Cascaded blocks multiply: G = 2 × 4 = 8. With unity negative feedback, T = G/(1 + G) = 8/9 = 0.889. As the forward gain grows, the closed-loop gain approaches 1, the reciprocal of the feedback gain. The option 0.857 adds the cascaded gains instead of multiplying; 8 is the open-loop gain.",
+      "handbook": "Control Systems, block diagrams (cascade and feedback reduction)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "controls-005",
+      "area": "controls",
+      "topic": "steady-state error",
+      "stem": "A unity-feedback system has the open-loop transfer function G(s) = 8/[(s + 1)(s + 2)]. Its steady-state error to a unit step input is most nearly:",
+      "options": [
+        "0",
+        "0.2",
+        "0.25",
+        "0.8"
+      ],
+      "answer": 1,
+      "explanation": "There is no integrator in the loop, so the system is type 0. Its position error constant is K_p = lim s→0 G(s) = 8/(1 × 2) = 4, and the step error is e_ss = 1/(1 + K_p) = 1/5 = 0.2. Only an integrator in the loop (type 1 or higher) drives the step error to zero. The option 0.25 is 1/K_p, the error formula for the wrong input type; 0.8 is the steady-state output, not the error.",
+      "handbook": "Control Systems, controller performance (steady-state error, type 0)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "controls-006",
+      "area": "controls",
+      "topic": "system type and ramp error",
+      "stem": "A unity-feedback system has G(s) = 10/[s(s + 1)]. Its steady-state error to a unit ramp input is most nearly:",
+      "options": [
+        "0",
+        "0.0909",
+        "0.1",
+        "1"
+      ],
+      "answer": 2,
+      "explanation": "The open loop has one integrator, so the system is type 1: zero error to a step, finite error to a ramp. The velocity error constant is K_v = lim s→0 sG(s) = 10, and e_ss = 1/K_v = 0.1. A parabolic input would give infinite error. The option 0.0909 uses the step formula 1/(1 + K); 0 would need a type 2 system.",
+      "handbook": "Control Systems, controller performance (system type, velocity error constant)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "controls-007",
+      "area": "controls",
+      "topic": "Routh-Hurwitz criterion",
+      "stem": "A closed-loop system has the characteristic equation s³ + 3s² + 2s + K = 0. The largest value of K for which the system is stable is most nearly:",
+      "options": [
+        "2",
+        "3",
+        "6",
+        "12"
+      ],
+      "answer": 2,
+      "explanation": "Routh array: row s³: 1, 2; row s²: 3, K; row s¹: (3 × 2 − K)/3; row s⁰: K. Stability needs every first-column entry positive: K > 0 and 6 − K > 0, so 0 < K < 6. At K = 6 the s¹ row vanishes and the poles sit on the imaginary axis at ±j√2, sustained oscillation. The option 12 doubles the limit; 3 and 2 are coefficients, not the bound.",
+      "handbook": "Control Systems, stability (Routh-Hurwitz criterion)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "controls-008",
+      "area": "controls",
+      "topic": "Routh-Hurwitz criterion",
+      "stem": "The characteristic polynomial of a system is s³ + s² + 2s + 8. The number of poles in the right half-plane is:",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": 2,
+      "explanation": "Routh array: row s³: 1, 2; row s²: 1, 8; row s¹: (1 × 2 − 1 × 8)/1 = −6; row s⁰: 8. The first column runs 1, 1, −6, 8: two sign changes (1 to −6, −6 to 8), so two poles lie in the right half-plane and the system is unstable. A necessary check first: all coefficients are positive, which is not sufficient on its own, as this example shows.",
+      "handbook": "Control Systems, stability (counting right-half-plane poles)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "controls-009",
+      "area": "controls",
+      "topic": "gain margin",
+      "stem": "At the frequency where the open-loop phase of a system reaches −180°, the open-loop gain magnitude is 0.25. The gain margin is most nearly:",
+      "options": [
+        "−12 dB",
+        "6 dB",
+        "12 dB",
+        "24.1 dB"
+      ],
+      "answer": 2,
+      "explanation": "The gain margin is how much the loop gain can grow before |GH| = 1 at the phase crossover: GM = 1/0.25 = 4, or 20 log₁₀ 4 = 12 dB. A positive gain margin in dB means the closed loop is stable with that much room. The option −12 dB is the gain itself in dB, with the sign the wrong way round; 6 dB would be a gain of 0.5.",
+      "handbook": "Control Systems, Bode plots (gain margin)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "controls-010",
+      "area": "controls",
+      "topic": "phase margin",
+      "stem": "At the gain-crossover frequency, where the open-loop magnitude is 0 dB, the open-loop phase of a system is −135°. The phase margin is:",
+      "options": [
+        "−45°",
+        "45°",
+        "135°",
+        "225°"
+      ],
+      "answer": 1,
+      "explanation": "Phase margin is the extra phase lag that would bring the loop to −180° at the gain crossover: PM = 180° − 135° = 45°, a common design target that corresponds to a damping ratio of roughly 0.45 for a second-order loop. A negative phase margin would mean the phase has already passed −180° with gain above unity, an unstable closed loop.",
+      "handbook": "Control Systems, Bode plots (phase margin)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "controls-011",
+      "area": "controls",
+      "topic": "root locus asymptotes",
+      "stem": "The open-loop transfer function KG(s) = K/[s(s + 2)(s + 4)] has no finite zeros. As K increases, the three root-locus branches approach asymptotes that intersect the real axis at σ equal to most nearly:",
+      "options": [
+        "−6",
+        "−3",
+        "−2",
+        "−1"
+      ],
+      "answer": 2,
+      "explanation": "With n = 3 poles and m = 0 zeros there are n − m = 3 asymptotes at angles ±60° and 180°. They meet at the centroid σ = (Σ poles − Σ zeros)/(n − m) = (0 − 2 − 4)/3 = −2. Two branches head into the right half-plane along the ±60° asymptotes, which is why this system goes unstable at high gain. The option −6 is the sum of the poles without dividing by 3; −3 is the midpoint of the outer poles.",
+      "handbook": "Control Systems, stability (root locus asymptotes and centroid)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "controls-012",
+      "area": "controls",
+      "topic": "root locus breakaway",
+      "stem": "For the open-loop transfer function K/[s(s + 2)] with unity feedback, the two root-locus branches leave the real axis at s equal to:",
+      "options": [
+        "0",
+        "−1",
+        "−2",
+        "they never leave the real axis"
+      ],
+      "answer": 1,
+      "explanation": "The closed-loop poles are the roots of s² + 2s + K = 0, that is s = −1 ± √(1 − K). For K < 1 they are real and move toward each other from 0 and −2; at K = 1 they meet at s = −1, the breakaway point, and for K > 1 they move vertically as a complex pair with real part −1. The same point comes from dK/ds = 0 with K = −s(s + 2): −2s − 2 = 0 gives s = −1.",
+      "handbook": "Control Systems, stability (root locus breakaway point)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "controls-013",
+      "area": "controls",
+      "topic": "PID control actions",
+      "stem": "In a PID controller, the integral term primarily:",
+      "options": [
+        "eliminates steady-state error to a step input, at some cost to stability margins",
+        "adds damping and reduces overshoot",
+        "increases the bandwidth without affecting stability",
+        "removes measurement noise from the error signal"
+      ],
+      "answer": 0,
+      "explanation": "Integral action keeps accumulating the error until it is zero, which drives the steady-state step error to zero; its −90° of phase lag, however, reduces the phase margin, so too much integral gain makes the loop oscillatory. Damping and overshoot reduction come from the derivative term, which anticipates the error's trend; derivative action amplifies noise rather than removing it.",
+      "handbook": "Control Systems, controller performance (PID actions)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "controls-014",
+      "area": "controls",
+      "topic": "proportional control",
+      "stem": "A first-order plant G(s) = 1/(s + 1) is controlled by a proportional controller with gain 9 in a unity negative-feedback loop. The closed-loop time constant is most nearly:",
+      "options": [
+        "0.1 s",
+        "0.111 s",
+        "0.9 s",
+        "1 s"
+      ],
+      "answer": 0,
+      "explanation": "T(s) = 9/(s + 1 + 9) = 9/(s + 10), so the closed-loop pole is at −10 and the time constant is 1/10 = 0.1 s, ten times faster than the plant's 1 s. The steady-state output to a unit step is 9/10 = 0.9: proportional control alone leaves a 10% error. The option 1 s is the open-loop time constant; 0.9 is the DC gain mistaken for a time.",
+      "handbook": "Control Systems, controller performance (proportional control of a first-order plant)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "controls-015",
+      "area": "controls",
+      "topic": "time delay in the loop",
+      "stem": "A loop contains a pure time delay of 0.1 s, with transfer function e^(−0.1s). At ω = 10 rad/s the delay contributes a phase of most nearly:",
+      "options": [
+        "−180°",
+        "−90°",
+        "−57.3°",
+        "−5.73°"
+      ],
+      "answer": 2,
+      "explanation": "A pure delay has unit magnitude at every frequency and a phase of −ωT radians: −10 × 0.1 = −1 rad = −57.3°. The phase lag grows without bound as frequency rises, which is why delays erode phase margin and limit the achievable bandwidth. The option −5.73° forgets to multiply by ω; −90° is a single pole's limiting phase.",
+      "handbook": "Control Systems, frequency response (phase of a time delay)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "controls-016",
+      "area": "controls",
+      "topic": "sinusoidal steady state",
+      "stem": "A stable system G(s) = 2/(s + 2) is driven by the input sin(2t). Its steady-state output is most nearly:",
+      "options": [
+        "0.707 sin(2t − 45°)",
+        "sin(2t − 45°)",
+        "0.707 sin(2t + 45°)",
+        "2 sin(2t − 90°)"
+      ],
+      "answer": 0,
+      "explanation": "In sinusoidal steady state the output is |G(jω)| sin(ωt + ∠G(jω)). At ω = 2: G(j2) = 2/(j2 + 2), magnitude 2/√8 = 0.707 and angle −atan(2/2) = −45°, so y(t) = 0.707 sin(2t − 45°). The transient part decays with time constant 0.5 s and is gone in steady state. The option with +45° has the sign of the phase wrong; a first-order lag always delays.",
+      "handbook": "Control Systems, frequency response (steady-state sinusoidal response)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "controls-017",
+      "area": "controls",
+      "topic": "second-order closed loop",
+      "stem": "A unity-feedback system has the open-loop transfer function G(s) = 25/[s(s + 2)]. The damping ratio of the closed-loop system is most nearly:",
+      "options": [
+        "0.1",
+        "0.2",
+        "0.4",
+        "1"
+      ],
+      "answer": 1,
+      "explanation": "The closed-loop transfer function is 25/(s² + 2s + 25). Matching s² + 2ζω_n s + ω_n²: ω_n = √25 = 5 rad/s and 2ζω_n = 2, so ζ = 2/(2 × 5) = 0.2: lightly damped, with about 53% overshoot. Raising the gain raises ω_n but lowers ζ, the usual trade-off of proportional control. The option 0.4 forgets the factor 2 in 2ζω_n.",
+      "handbook": "Control Systems, controller performance (closed-loop damping ratio)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "controls-018",
+      "area": "controls",
+      "topic": "sensitivity of feedback systems",
+      "stem": "A negative-feedback amplifier has forward gain A = 10,000 and feedback factor β = 0.01. If A drops by 10% because of temperature, the closed-loop gain changes by most nearly:",
+      "options": [
+        "0.01%",
+        "0.099%",
+        "1%",
+        "10%"
+      ],
+      "answer": 1,
+      "explanation": "The closed-loop gain is A/(1 + Aβ) = 10,000/101 = 99.0, close to 1/β. Its sensitivity to A is 1/(1 + Aβ) = 1/101, so a 10% change in A produces only 10%/101 = 0.099% in the closed-loop gain. This desensitizing is the main reason to use feedback: the gain is set by the passive β network, not by the active device. The option 10% would be the open-loop case.",
+      "handbook": "Control Systems, feedback (sensitivity and loop gain)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "comms-002",
+      "area": "comms",
+      "topic": "AM bandwidth",
+      "stem": "A carrier is amplitude modulated by an audio signal containing frequencies up to 5 kHz. The bandwidth of the transmitted AM signal is most nearly:",
+      "options": [
+        "2.5 kHz",
+        "5 kHz",
+        "10 kHz",
+        "20 kHz"
+      ],
+      "answer": 2,
+      "explanation": "Conventional AM produces an upper and a lower sideband, each as wide as the message, so the transmitted bandwidth is 2 f_m = 2 × 5 = 10 kHz. Single-sideband transmission would need only 5 kHz, which is why SSB is used where spectrum is scarce. 20 kHz would be the bandwidth for a 10 kHz message.",
+      "handbook": "Communications, modulation (AM bandwidth)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "comms-003",
+      "area": "comms",
+      "topic": "AM power",
+      "stem": "An AM transmitter has a carrier power of 100 W and is modulated by a single tone with a modulation index of 0.8. The total transmitted power is most nearly:",
+      "options": [
+        "32 W",
+        "132 W",
+        "164 W",
+        "180 W"
+      ],
+      "answer": 1,
+      "explanation": "For tone modulation, P_total = P_c(1 + m²/2) = 100 × (1 + 0.64/2) = 132 W: the carrier is unchanged and the two sidebands together carry P_c m²/2 = 32 W, only 24.2% of the total, which is why AM is power-inefficient. The option 180 W uses m instead of m²/2; 164 W forgets the factor 2.",
+      "handbook": "Communications, modulation (AM power and sideband power)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "comms-004",
+      "area": "comms",
+      "topic": "Carson's rule",
+      "stem": "An FM broadcast signal has a peak frequency deviation of 75 kHz and a maximum modulating frequency of 15 kHz. By Carson's rule its bandwidth is most nearly:",
+      "options": [
+        "30 kHz",
+        "90 kHz",
+        "150 kHz",
+        "180 kHz"
+      ],
+      "answer": 3,
+      "explanation": "Carson's rule: B ≈ 2(Δf + f_m) = 2(75 + 15) = 180 kHz, which captures about 98% of the signal power; the FM broadcast channel spacing of 200 kHz leaves a guard band around it. The option 150 kHz counts only the deviation; 30 kHz is the AM bandwidth for the same message.",
+      "handbook": "Communications, modulation (FM bandwidth, Carson's rule)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "comms-005",
+      "area": "comms",
+      "topic": "FM modulation index",
+      "stem": "An FM signal has a peak frequency deviation of 50 kHz when modulated by a 10 kHz tone. Its modulation index is most nearly:",
+      "options": [
+        "0.2",
+        "2.5",
+        "5",
+        "10"
+      ],
+      "answer": 2,
+      "explanation": "β = Δf/f_m = 50/10 = 5. The index is also the peak phase deviation in radians, and for β > 1 the signal is wideband FM with many significant sidebands at multiples of f_m. The option 0.2 is the reciprocal; 10 is twice the index.",
+      "handbook": "Communications, modulation (FM modulation index)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "comms-006",
+      "area": "comms",
+      "topic": "symbol rate and bit rate",
+      "stem": "A modem uses 16-QAM at a symbol rate of 2,400 symbols per second (2,400 baud). Its bit rate is most nearly:",
+      "options": [
+        "2,400 bit/s",
+        "4,800 bit/s",
+        "9,600 bit/s",
+        "38,400 bit/s"
+      ],
+      "answer": 2,
+      "explanation": "16-QAM has 16 constellation points, so each symbol carries log₂ 16 = 4 bits: 2,400 × 4 = 9,600 bit/s. The option 2,400 confuses baud with bits per second; 38,400 multiplies by the number of points instead of its logarithm.",
+      "handbook": "Communications, digital communications (M-ary modulation, baud versus bit rate)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "comms-007",
+      "area": "comms",
+      "topic": "Nyquist capacity",
+      "stem": "A noiseless channel has a bandwidth of 4 kHz and uses 8 signal levels. The maximum data rate is most nearly:",
+      "options": [
+        "8 kbit/s",
+        "12 kbit/s",
+        "24 kbit/s",
+        "64 kbit/s"
+      ],
+      "answer": 2,
+      "explanation": "Nyquist's formula for a noiseless channel: C = 2B log₂ M = 2 × 4,000 × log₂ 8 = 8,000 × 3 = 24 kbit/s. The symbol rate cannot exceed 2B, and each symbol carries log₂ M bits. The option 8 kbit/s is binary signaling; 64 kbit/s uses M in place of log₂ M.",
+      "handbook": "Communications, digital communications (Nyquist bit rate)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "comms-008",
+      "area": "comms",
+      "topic": "Shannon capacity",
+      "stem": "A telephone channel has a bandwidth of 3 kHz and a signal-to-noise ratio of 30 dB. Its Shannon capacity is most nearly:",
+      "options": [
+        "6 kbit/s",
+        "14.7 kbit/s",
+        "29.9 kbit/s",
+        "90 kbit/s"
+      ],
+      "answer": 2,
+      "explanation": "Convert the SNR to a ratio first: 30 dB = 10³ = 1,000. Then C = B log₂(1 + S/N) = 3,000 × log₂(1,001) = 3,000 × 9.97 = 29.9 kbit/s. The option 14.7 kbit/s plugs the decibel value in directly; 90 kbit/s multiplies bandwidth by the dB figure.",
+      "handbook": "Communications, digital communications (Shannon-Hartley capacity)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "comms-009",
+      "area": "comms",
+      "topic": "pulse-code modulation",
+      "stem": "A voice signal is sampled at 8 kHz and each sample is quantized to 8 bits. The PCM bit rate is most nearly:",
+      "options": [
+        "8 kbit/s",
+        "16 kbit/s",
+        "64 kbit/s",
+        "128 kbit/s"
+      ],
+      "answer": 2,
+      "explanation": "Bit rate = sampling rate × bits per sample = 8,000 × 8 = 64 kbit/s, the standard rate of one digital telephone channel (DS0). The option 8 kbit/s is the sample rate alone; 128 kbit/s would be 16-bit samples.",
+      "handbook": "Communications, digital communications (PCM bit rate)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "comms-010",
+      "area": "comms",
+      "topic": "quantization noise",
+      "stem": "A full-scale sinusoid is quantized by a uniform 12-bit quantizer. The signal-to-quantization-noise ratio is most nearly:",
+      "options": [
+        "72.2 dB",
+        "74 dB",
+        "82.2 dB",
+        "120 dB"
+      ],
+      "answer": 1,
+      "explanation": "For a full-scale sine wave and a uniform quantizer, SQNR ≈ 6.02n + 1.76 dB = 6.02 × 12 + 1.76 = 74 dB. Each extra bit halves the step size and adds about 6 dB. The option 72.2 dB drops the 1.76 dB sine-wave term; 120 dB uses 10 dB per bit.",
+      "handbook": "Communications, digital communications (quantization SNR)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "comms-011",
+      "area": "comms",
+      "topic": "time-division multiplexing",
+      "stem": "A TDM system interleaves 24 voice channels of 64 kbit/s each and adds one framing bit per frame at the 8 kHz frame rate. The aggregate bit rate is most nearly:",
+      "options": [
+        "0.192 Mbit/s",
+        "1.536 Mbit/s",
+        "1.544 Mbit/s",
+        "3.072 Mbit/s"
+      ],
+      "answer": 2,
+      "explanation": "Payload: 24 × 64 = 1,536 kbit/s. Framing: one bit per frame × 8,000 frames/s = 8 kbit/s. Total: 1,544 kbit/s = 1.544 Mbit/s, the T1 rate. The option 1.536 Mbit/s leaves out the framing bit; 0.192 Mbit/s multiplies channels by bits per sample instead of bit rate.",
+      "handbook": "Communications, multiplexing (TDM frame rate and aggregate bit rate)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "comms-012",
+      "area": "comms",
+      "topic": "frequency-division multiplexing",
+      "stem": "Ten channels, each 4 kHz wide, are frequency-division multiplexed with 1 kHz guard bands between adjacent channels. The minimum total bandwidth is most nearly:",
+      "options": [
+        "40 kHz",
+        "41 kHz",
+        "49 kHz",
+        "50 kHz"
+      ],
+      "answer": 2,
+      "explanation": "Ten channels occupy 10 × 4 = 40 kHz, and between ten channels there are nine gaps of 1 kHz: 40 + 9 = 49 kHz. Guard bands keep the channels' filters from overlapping. The option 50 kHz counts ten guard bands; 40 kHz counts none.",
+      "handbook": "Communications, multiplexing (FDM with guard bands)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "comms-013",
+      "area": "comms",
+      "topic": "free-space path loss",
+      "stem": "The free-space path loss between two antennas 100 m apart at 2.4 GHz is most nearly:",
+      "options": [
+        "60 dB",
+        "74 dB",
+        "80 dB",
+        "100 dB"
+      ],
+      "answer": 2,
+      "explanation": "FSPL = (4πd/λ)², or in decibels 20 log₁₀(d) + 20 log₁₀(f) + 20 log₁₀(4π/c) = 20 log(100) + 20 log(2.4 × 10⁹) − 147.6 = 40 + 187.6 − 147.6 = 80 dB. The loss grows 6 dB for every doubling of distance or of frequency. The option 60 dB belongs to 10 m; 100 dB to 1 km.",
+      "handbook": "Communications, wireless (free-space path loss)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "comms-014",
+      "area": "comms",
+      "topic": "link budget",
+      "stem": "A transmitter delivers 20 dBm to an antenna with 6 dBi gain. The receiving antenna has 2 dBi gain and the path loss is 100 dB. The received power is most nearly:",
+      "options": [
+        "−88 dBm",
+        "−80 dBm",
+        "−74 dBm",
+        "−72 dBm"
+      ],
+      "answer": 3,
+      "explanation": "In decibels the link budget adds: P_r = P_t + G_t + G_r − L = 20 + 6 + 2 − 100 = −72 dBm, which is about 63 pW. Antenna gains add to the budget; losses subtract. The option −80 dBm ignores both antennas; −88 dBm subtracts the gains.",
+      "handbook": "Communications, wireless (link budget)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "comms-015",
+      "area": "comms",
+      "topic": "antenna gain",
+      "stem": "A directional antenna has a gain of 16 dBi. Relative to an isotropic radiator, it concentrates power in its main beam by a factor of most nearly:",
+      "options": [
+        "1.6",
+        "6.31",
+        "16",
+        "39.8"
+      ],
+      "answer": 3,
+      "explanation": "Gain in dBi is a power ratio in decibels: G = 10^(16/10) = 39.8, so the antenna delivers about 40 times the power density of an isotropic radiator in its preferred direction. The option 6.31 uses 20 log (a voltage ratio) instead of 10 log; 16 reads the dB value as the ratio itself.",
+      "handbook": "Communications, wireless (antenna gain in dBi)",
+      "difficulty": 1,
+      "status": "draft"
     }
   ]
 }
