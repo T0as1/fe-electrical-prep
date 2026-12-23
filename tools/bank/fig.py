@@ -18,6 +18,7 @@ question record as `figure.svg` and drawn by the app. Conventions:
 from __future__ import annotations
 
 import math
+import re
 from dataclasses import dataclass, field
 from html import escape
 
@@ -48,7 +49,12 @@ def _rich(s: str, size: float) -> str:
                 j = s.index("}", i + 2)
                 sub, i = s[i + 2 : j], j + 1
             else:
-                sub, i = s[i + 1], i + 2
+                m = re.match(r"[A-Za-z0-9]+", s[i + 1 :])
+                if not m:
+                    plain += ch
+                    i += 1
+                    continue
+                sub, i = m.group(0), i + 1 + len(m.group(0))
             if plain:
                 chunks.append(("plain", plain))
                 plain = ""
@@ -252,6 +258,55 @@ class Fig:
         self.add(f'<line x1="{_f(ax)}" y1="{_f(ay)}" x2="{_f(bx)}" y2="{_f(by)}" stroke="{ACCENT}" stroke-width="2" marker-end="url(#arrow-accent)"/>')
         self.text(mx - nx * (offset + 12) * side, my - ny * (offset + 12) * side + 4, label, color=ACCENT, weight="bold")
 
+    def diode(self, x1, y1, x2, y2, label: str | None = None, zener=False, side=1, offset=18) -> None:
+        """Diode conducting from (x1, y1) to (x2, y2): anode at the start, cathode bar at the end."""
+        dx, dy, nx, ny, L = _unit(x1, y1, x2, y2)
+        mx, my = (x1 + x2) / 2, (y1 + y2) / 2
+        h, w = 9, 8  # half-height of the triangle, half-length
+        a = (mx - dx * w, my - dy * w)
+        b = (mx + dx * w, my + dy * w)
+        self.line(x1, y1, *a)
+        self.path(f"M {_f(a[0]+nx*h)} {_f(a[1]+ny*h)} L {_f(b[0])} {_f(b[1])} L {_f(a[0]-nx*h)} {_f(a[1]-ny*h)} Z", fill=INK)
+        self.line(b[0] + nx * h, b[1] + ny * h, b[0] - nx * h, b[1] - ny * h, width=2.5)
+        if zener:
+            self.line(b[0] + nx * h, b[1] + ny * h, b[0] + nx * h - dx * 4, b[1] + ny * h - dy * 4, width=2.5)
+            self.line(b[0] - nx * h, b[1] - ny * h, b[0] - nx * h + dx * 4, b[1] - ny * h + dy * 4, width=2.5)
+        self.line(b[0], b[1], x2, y2)
+        self._label(x1, y1, x2, y2, label, side, offset)
+
+    def npn(self, x, y, label: str | None = None) -> dict[str, tuple[float, float]]:
+        """An npn BJT with its base bar at x, centred on y, collector up-right and emitter down-right."""
+        self.line(x, y - 14, x, y + 14, width=3)
+        self.line(x, y - 6, x + 16, y - 20)
+        self.line(x, y + 6, x + 16, y + 20)
+        self.markers = True
+        self.add(f'<line x1="{_f(x+4)}" y1="{_f(y+9.5)}" x2="{_f(x+15)}" y2="{_f(y+19)}" stroke="{INK}" stroke-width="2" marker-end="url(#arrow)"/>')
+        self.circle(x + 5, y, 22, width=1.5)
+        if label:
+            self.text(x + 32, y + 4, label, anchor="start")
+        return {"b": (x - 22, y), "c": (x + 16, y - 28), "e": (x + 16, y + 28)}
+
+    def nmos(self, x, y, label: str | None = None) -> dict[str, tuple[float, float]]:
+        """An n-channel enhancement MOSFET: gate at the left, drain up-right, source down-right."""
+        self.line(x - 6, y - 12, x - 6, y + 12, width=2.5)  # gate plate
+        for yy in (-11, 0, 11):
+            self.line(x, yy + y - 4, x, yy + y + 4, width=3)  # channel segments
+        self.line(x, y - 11, x + 16, y - 11); self.line(x + 16, y - 11, x + 16, y - 28)
+        self.line(x, y + 11, x + 16, y + 11); self.line(x + 16, y + 11, x + 16, y + 28)
+        self.line(x + 16, y, x + 16, y + 11)
+        self.markers = True
+        self.add(f'<line x1="{_f(x+15)}" y1="{_f(y)}" x2="{_f(x+2)}" y2="{_f(y)}" stroke="{INK}" stroke-width="2" marker-end="url(#arrow)"/>')
+        self.line(x - 6, y, x - 22, y)
+        if label:
+            self.text(x + 30, y + 4, label, anchor="start")
+        return {"g": (x - 22, y), "d": (x + 16, y - 28), "s": (x + 16, y + 28)}
+
+    def supply(self, x, y, label: str) -> None:
+        """A supply rail stub pointing up with its voltage written above it."""
+        self.line(x, y, x, y - 12)
+        self.line(x - 8, y - 12, x + 8, y - 12, width=2.5)
+        self.text(x, y - 18, label, size=12)
+
     def opamp(self, x, y, size=44, flip=False) -> dict[str, tuple[float, float]]:
         """Triangle op amp centred at (x, y) pointing right. Returns the terminal points: minus, plus, out."""
         h = size / 2
@@ -333,7 +388,7 @@ class Fig:
         self.line(x - r * 0.7, y - r * 0.7, x + r * 0.7, y + r * 0.7, width=1.2)
         self.line(x - r * 0.7, y + r * 0.7, x + r * 0.7, y - r * 0.7, width=1.2)
         for where, s in (signs or {}).items():
-            px, py = {"left": (x - r - 5, y - 5), "top": (x + 9, y - r - 2), "bottom": (x + 9, y + r + 9), "right": (x + r + 5, y - 5)}[where]
+            px, py = {"left": (x - r - 6, y + 15), "top": (x + 9, y - r - 2), "bottom": (x + 9, y + r + 9), "right": (x + r + 5, y - 5)}[where]
             self.text(px, py, s, size=12, weight="bold")
 
     # ------------------------------------------------------------ output
