@@ -4573,6 +4573,567 @@
       "handbook": "Properties of Electrical Materials, chemical (galvanic corrosion, sacrificial anodes)",
       "difficulty": 1,
       "status": "draft"
+    },
+    {
+      "id": "power-003",
+      "area": "power",
+      "topic": "single-phase complex power",
+      "stem": "A single-phase load draws 10 A from a 240 V supply at a power factor of 0.6 lagging. The reactive power absorbed by the load is most nearly:",
+      "options": [
+        "1,440 var",
+        "1,920 var",
+        "2,400 var",
+        "3,200 var"
+      ],
+      "answer": 1,
+      "explanation": "Apparent power S = VI = 240 × 10 = 2,400 VA. Real power P = S × pf = 1,440 W, and reactive power Q = S × sin θ = S × √(1 − pf²) = 2,400 × 0.8 = 1,920 var, lagging (inductive). Check: √(P² + Q²) = √(1,440² + 1,920²) = 2,400 VA. The option 1,440 var is the real power; 2,400 var is the apparent power.",
+      "handbook": "Power Systems, power theory (real, reactive and apparent power)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "power-004",
+      "area": "power",
+      "topic": "power factor correction",
+      "stem": "A 50 kW load operates at a power factor of 0.7 lagging. The capacitor bank (in kvar) required to raise the power factor to 0.95 lagging is most nearly:",
+      "options": [
+        "12.5 kvar",
+        "16.4 kvar",
+        "34.6 kvar",
+        "51 kvar"
+      ],
+      "answer": 2,
+      "explanation": "The capacitors supply the difference in reactive power at constant real power: Q_C = P(tan θ₁ − tan θ₂), with θ₁ = cos⁻¹ 0.7 = 45.6° and θ₂ = cos⁻¹ 0.95 = 18.2°. Q_C = 50 × (1.02 − 0.329) = 34.6 kvar. The option 51 kvar corrects all the way to unity power factor; 16.4 kvar is the reactive power that remains after correction.",
+      "handbook": "Power Systems, power theory (power factor correction)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "power-005",
+      "area": "power",
+      "topic": "wye-connected load",
+      "stem": "A balanced wye-connected load with 10 ∠30° Ω per phase is supplied from a 208 V (line-to-line) three-phase source. The line current is most nearly:",
+      "options": [
+        "6.93 A",
+        "12 A",
+        "20.8 A",
+        "36 A"
+      ],
+      "answer": 1,
+      "explanation": "In a wye connection the phase voltage is the line voltage divided by √3: V_phase = 208/√3 = 120 V, and the line current equals the phase current: I = V_phase/|Z| = 120/10 = 12 A, lagging the phase voltage by 30°. The option 20.8 A applies the line voltage directly to the phase impedance; 6.93 A divides by √3 twice.",
+      "handbook": "Power Systems, power theory (balanced wye loads)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "power-006",
+      "area": "power",
+      "topic": "delta-connected load",
+      "stem": "Each phase of a balanced delta-connected load carries 20 A. The line current supplied to the load is most nearly:",
+      "options": [
+        "11.5 A",
+        "20 A",
+        "34.6 A",
+        "60 A"
+      ],
+      "answer": 2,
+      "explanation": "In a delta connection the line voltage equals the phase voltage, but each line current is the phasor difference of two phase currents 120° apart, so I_line = √3 × I_phase = 1.732 × 20 = 34.6 A. The option 20 A is correct only for a wye connection, where line and phase currents are the same; 11.5 A divides instead of multiplying.",
+      "handbook": "Power Systems, power theory (balanced delta loads)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "power-007",
+      "area": "power",
+      "topic": "three-phase power",
+      "stem": "A balanced three-phase load draws a line current of 100 A at 0.9 power factor from a 4,160 V (line-to-line) feeder. The total real power is most nearly:",
+      "options": [
+        "374 kW",
+        "648 kW",
+        "721 kW",
+        "1,120 kW"
+      ],
+      "answer": 1,
+      "explanation": "P = √3 × V_L × I_L × pf = 1.732 × 4,160 × 100 × 0.9 = 648,000 W = 648 kW, whether the load is wye or delta. The option 374 kW omits the √3; 721 kW is the apparent power in kVA; 1,120 kW multiplies by 3 instead of √3, which is only right with phase voltage and phase current.",
+      "handbook": "Power Systems, power theory (three-phase power)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "power-008",
+      "area": "power",
+      "topic": "transformer short-circuit current",
+      "stem": "A 50 MVA, 138 kV/13.8 kV three-phase transformer has an impedance of 10% on its own base. With an infinite bus on the 138 kV side, the three-phase fault current at the 13.8 kV terminals is most nearly:",
+      "options": [
+        "2,092 A",
+        "20,920 A",
+        "36,230 A",
+        "209,200 A"
+      ],
+      "answer": 1,
+      "explanation": "Base current on the low side: I_base = S/(√3 V) = 50 × 10⁶/(1.732 × 13,800) = 2,092 A. A fault fed through 0.10 pu impedance from a 1.0 pu source draws 1.0/0.10 = 10 pu, so I_fault = 10 × 2,092 = 20,920 A. The option 2,092 A is the rated current, not the fault current; 36,230 A omits the √3 in the base current.",
+      "handbook": "Power Systems, transformers (per-unit impedance and fault current)",
+      "difficulty": 3,
+      "status": "draft"
+    },
+    {
+      "id": "power-009",
+      "area": "power",
+      "topic": "per-unit impedance",
+      "stem": "On a 100 MVA, 13.8 kV base, a line impedance of 0.5 Ω corresponds to a per-unit value of most nearly:",
+      "options": [
+        "0.0362 pu",
+        "0.263 pu",
+        "0.525 pu",
+        "3.81 pu"
+      ],
+      "answer": 1,
+      "explanation": "Z_base = V_base²/S_base = (13,800)²/(100 × 10⁶) = 1.9 Ω, so Z_pu = Z_actual/Z_base = 0.5/1.9 = 0.263 pu. Per-unit values let transformers drop out of the calculation, since a properly chosen base gives the same per-unit impedance on both sides. The option 3.81 is the ratio upside down.",
+      "handbook": "Power Systems, transformers (per-unit system, base impedance)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "power-010",
+      "area": "power",
+      "topic": "change of base",
+      "stem": "A transformer's nameplate gives its impedance as 8% on its own 25 MVA rating. On a 100 MVA system base at the same voltage, the impedance is:",
+      "options": [
+        "2%",
+        "8%",
+        "16%",
+        "32%"
+      ],
+      "answer": 3,
+      "explanation": "Per-unit impedance scales directly with the power base and inversely with the square of the voltage base: Z_new = Z_old × (S_new/S_old) × (V_old/V_new)² = 0.08 × (100/25) × 1 = 0.32 = 32%. A larger power base means a larger base current, so the same ohms are a bigger fraction of the base. The option 2% divides instead of multiplying.",
+      "handbook": "Power Systems, transformers (per-unit change of base)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "power-011",
+      "area": "power",
+      "topic": "short-circuit test",
+      "stem": "In a short-circuit test on a transformer, rated current of 10 A flows when 120 V is applied to the primary with the secondary shorted, and the wattmeter reads 400 W. The equivalent leakage reactance referred to the primary is most nearly:",
+      "options": [
+        "4 Ω",
+        "8 Ω",
+        "11.3 Ω",
+        "12 Ω"
+      ],
+      "answer": 2,
+      "explanation": "The short-circuit test gives the series branch: |Z_eq| = V/I = 120/10 = 12 Ω and R_eq = P/I² = 400/100 = 4 Ω, so X_eq = √(Z² − R²) = √(12² − 4²) = 11.3 Ω. Because the applied voltage is small, the core branch draws negligible current and the 400 W is almost entirely copper loss. The option 12 Ω is the impedance magnitude; 4 Ω is the resistance.",
+      "handbook": "Power Systems, transformers (short-circuit and open-circuit tests)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "power-012",
+      "area": "power",
+      "topic": "transformer efficiency",
+      "stem": "A 10 kVA transformer has a core loss of 100 W and a full-load copper loss of 200 W. Its efficiency at full load and 0.8 power factor is most nearly:",
+      "options": [
+        "96.4%",
+        "97.1%",
+        "97.6%",
+        "98.8%"
+      ],
+      "answer": 0,
+      "explanation": "Output power = 10,000 VA × 0.8 = 8,000 W. Efficiency = P_out/(P_out + P_core + P_cu) = 8,000/(8,000 + 100 + 200) = 96.4%. The core loss is constant at rated voltage and the copper loss scales with the square of the load current. The option 97.1% uses the kVA rating as if it were watts; 97.6% forgets the core loss.",
+      "handbook": "Power Systems, transformers (efficiency, core and copper losses)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "power-013",
+      "area": "power",
+      "topic": "voltage regulation",
+      "stem": "A transformer's secondary voltage is 240 V at no load and 230 V at rated load. Its voltage regulation is most nearly:",
+      "options": [
+        "2.17%",
+        "4.17%",
+        "4.35%",
+        "10%"
+      ],
+      "answer": 2,
+      "explanation": "Voltage regulation = (V_no-load − V_full-load)/V_full-load = (240 − 230)/230 = 4.35%. The drop is caused by the load current through the transformer's leakage reactance and winding resistance; a lagging load makes it worse, a leading load can make it negative. The option 4.17% divides by the no-load voltage, which is the wrong reference.",
+      "handbook": "Power Systems, transformers (voltage regulation)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "power-014",
+      "area": "power",
+      "topic": "feeder voltage drop",
+      "stem": "A single-phase feeder has a resistance of 0.5 Ω and a reactance of 1.0 Ω. When it carries 50 A at 0.8 power factor lagging, the voltage drop along the feeder is most nearly:",
+      "options": [
+        "20 V",
+        "30 V",
+        "50 V",
+        "55.9 V"
+      ],
+      "answer": 2,
+      "explanation": "For a lagging load the drop in voltage magnitude is approximately I(R cos θ + X sin θ) = 50 × (0.5 × 0.8 + 1.0 × 0.6) = 50 × 1.0 = 50 V. Both the resistive and the reactive parts of the line matter, weighted by the load's power factor. The option 55.9 V is I|Z|, the magnitude of the phasor drop, which is not aligned with the receiving-end voltage; 20 V counts the resistance only.",
+      "handbook": "Power Systems, transmission and distribution (voltage drop)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "power-015",
+      "area": "power",
+      "topic": "line losses",
+      "stem": "Each conductor of a three-phase line has a resistance of 0.2 Ω. When the line carries 100 A per phase, the total power lost in the line is most nearly:",
+      "options": [
+        "2 kW",
+        "3.46 kW",
+        "6 kW",
+        "18 kW"
+      ],
+      "answer": 2,
+      "explanation": "Each of the three conductors dissipates I²R = 100² × 0.2 = 2,000 W, so the line loses 3 × 2,000 = 6,000 W = 6 kW. The option 2 kW counts one conductor only; 3.46 kW multiplies by √3, which belongs in the power formula, not in a loss count over three conductors.",
+      "handbook": "Power Systems, transmission and distribution (I²R losses)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "power-016",
+      "area": "power",
+      "topic": "high-voltage transmission",
+      "stem": "A fixed amount of power is to be transmitted over a line. If the transmission voltage is raised by a factor of 10 while the conductors stay the same, the I²R losses in the line:",
+      "options": [
+        "fall by a factor of 100",
+        "fall by a factor of 10",
+        "stay the same",
+        "rise by a factor of 10"
+      ],
+      "answer": 0,
+      "explanation": "For a given power and power factor, the current is inversely proportional to the voltage, so ten times the voltage means one tenth of the current. The losses are proportional to the square of the current, so they fall by a factor of 10² = 100. This is why bulk power is transmitted at hundreds of kilovolts and stepped down near the loads; the cost is insulation and clearance, which grow with voltage.",
+      "handbook": "Power Systems, transmission and distribution (losses and transmission voltage)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "power-017",
+      "area": "power",
+      "topic": "synchronous speed",
+      "stem": "The synchronous speed of a four-pole induction motor connected to a 60 Hz supply is:",
+      "options": [
+        "900 rpm",
+        "1,200 rpm",
+        "1,800 rpm",
+        "3,600 rpm"
+      ],
+      "answer": 2,
+      "explanation": "n_s = 120f/P = 120 × 60/4 = 1,800 rpm. The stator field rotates once per cycle for a two-pole machine, and each added pair of poles divides the speed. The rotor of an induction motor turns slightly slower than this; a synchronous motor turns at exactly this speed. The option 3,600 rpm is the two-pole speed; 1,200 rpm is six poles.",
+      "handbook": "Power Systems, motors and generators (synchronous speed)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "power-018",
+      "area": "power",
+      "topic": "slip",
+      "stem": "A four-pole, 60 Hz induction motor runs at 1,746 rpm at full load. Its slip is most nearly:",
+      "options": [
+        "1.5%",
+        "3%",
+        "5%",
+        "6%"
+      ],
+      "answer": 1,
+      "explanation": "Synchronous speed is 120 × 60/4 = 1,800 rpm, so slip s = (n_s − n_r)/n_s = (1,800 − 1,746)/1,800 = 3%. Slip is what induces current in the rotor and produces torque: at synchronous speed the slip and the torque would both be zero. Full-load slip of a few percent is typical for a standard motor. The rotor-current frequency is s × f = 1.8 Hz.",
+      "handbook": "Power Systems, motors and generators (induction motor slip)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "power-019",
+      "area": "power",
+      "topic": "motor input current",
+      "stem": "A single-phase motor delivers 10 hp at 85% efficiency from a 230 V supply at a power factor of 0.85. The current it draws is most nearly:",
+      "options": [
+        "32.4 A",
+        "38.2 A",
+        "44.9 A",
+        "52.8 A"
+      ],
+      "answer": 2,
+      "explanation": "Output power = 10 hp × 746 W/hp = 7,460 W. Input power = output/efficiency = 7,460/0.85 = 8,776 W. Current I = P_in/(V × pf) = 8,776/(230 × 0.85) = 44.9 A. The option 38.2 A forgets the efficiency (the losses must also be supplied); 32.4 A forgets both the efficiency and the power factor.",
+      "handbook": "Power Systems, motors and generators (efficiency and input current)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "power-020",
+      "area": "power",
+      "topic": "generator frequency",
+      "stem": "A six-pole synchronous generator is driven at 1,200 rpm. The frequency of its output voltage is:",
+      "options": [
+        "20 Hz",
+        "50 Hz",
+        "60 Hz",
+        "120 Hz"
+      ],
+      "answer": 2,
+      "explanation": "f = P × n/120 = 6 × 1,200/120 = 60 Hz; equivalently, three pole pairs pass each stator coil every revolution, and 1,200 rpm is 20 revolutions per second, giving 60 cycles per second. The option 20 Hz forgets the poles; 120 Hz counts every pole instead of every pole pair.",
+      "handbook": "Power Systems, motors and generators (synchronous machine frequency)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "power-021",
+      "area": "power",
+      "topic": "DC motor back emf",
+      "stem": "A DC motor with an armature resistance of 0.5 Ω draws an armature current of 20 A from a 120 V supply. The back emf generated by the armature is:",
+      "options": [
+        "100 V",
+        "110 V",
+        "120 V",
+        "130 V"
+      ],
+      "answer": 1,
+      "explanation": "For a motor, the supply voltage equals the back emf plus the armature drop: V_t = E_a + I_a R_a, so E_a = 120 − 20 × 0.5 = 110 V. The back emf is proportional to flux and speed, which is how the motor settles at a speed where it draws just enough current for its load. The option 130 V adds the drop, which is the generator relation (V_t = E_a − I_a R_a solved for E_a).",
+      "handbook": "Power Systems, motors and generators (DC machine armature equation)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "power-022",
+      "area": "power",
+      "topic": "continuous-load sizing",
+      "stem": "A branch circuit supplies a continuous load of 20 A. The minimum rating of its overcurrent protective device, by the usual 125% rule for continuous loads, is:",
+      "options": [
+        "16 A",
+        "20 A",
+        "25 A",
+        "30 A"
+      ],
+      "answer": 2,
+      "explanation": "A continuous load is one expected to run for three hours or more; to keep the conductors and the breaker from running hot, the breaker rating and conductor ampacity must be at least 125% of the continuous load: 1.25 × 20 A = 25 A. A 20 A breaker would be loaded to 100% continuously, which is not permitted; 30 A exceeds the minimum and would need conductors rated for it.",
+      "handbook": "Power Systems, protection (overcurrent device sizing, continuous loads)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "power-023",
+      "area": "power",
+      "topic": "protective coordination",
+      "stem": "In a properly coordinated radial distribution system, a fault at the end of a branch circuit should be cleared by:",
+      "options": [
+        "the main breaker at the substation, so that the whole feeder is de-energized for safety",
+        "all the devices between the source and the fault, operating simultaneously",
+        "the device with the largest current rating, since it carries the most fault current",
+        "the protective device nearest the fault on its source side, leaving the rest of the system in service"
+      ],
+      "answer": 3,
+      "explanation": "Selective coordination means that for any fault, only the smallest possible part of the system is interrupted: the device immediately upstream of the fault operates first, and the upstream devices have longer time-current curves (or higher pickups) so that they trip only if the downstream device fails. The curves are plotted together on a time-current graph, and a margin is kept between them at every current.",
+      "handbook": "Power Systems, protection (selective coordination, time-current curves)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "power-024",
+      "area": "power",
+      "topic": "differential protection",
+      "stem": "A differential relay protecting a power transformer operates when:",
+      "options": [
+        "the current entering the protected zone differs from the current leaving it by more than the relay's setting",
+        "the current through the transformer exceeds its rated value for a set time",
+        "the transformer's oil temperature exceeds a limit",
+        "the system frequency drops below its nominal value"
+      ],
+      "answer": 0,
+      "explanation": "Differential protection compares the currents at the boundaries of a zone through current transformers, scaled for the turns ratio. For load current and for faults outside the zone, what goes in comes out and the difference is near zero; an internal fault diverts current, the difference exceeds the setting and the relay trips both sides instantly. Overcurrent relays respond to current magnitude and time, not to the difference; temperature and frequency have their own protective devices.",
+      "handbook": "Power Systems, protection (differential relays, zones of protection)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "em-002",
+      "area": "em",
+      "topic": "Coulomb's law",
+      "stem": "Two point charges of 2 μC and 3 μC are 0.1 m apart in free space. The magnitude of the force between them is most nearly:",
+      "options": [
+        "0.0539 N",
+        "0.539 N",
+        "5.39 N",
+        "53.9 N"
+      ],
+      "answer": 2,
+      "explanation": "F = q₁q₂/(4πε₀r²) = (8.99 × 10⁹)(2 × 10⁻⁶)(3 × 10⁻⁶)/(0.1)² = 5.39 N, repulsive since both charges are positive. The distance must be squared: the option 0.539 N divides by r once; 53.9 N divides by r³.",
+      "handbook": "Electromagnetics, electrostatics (Coulomb's law)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "em-003",
+      "area": "em",
+      "topic": "field of a point charge",
+      "stem": "The electric field magnitude at a distance of 0.2 m from a 5 nC point charge in free space is most nearly:",
+      "options": [
+        "225 V/m",
+        "1,120 V/m",
+        "5,620 V/m",
+        "11,200 V/m"
+      ],
+      "answer": 1,
+      "explanation": "E = Q/(4πε₀r²) = (8.99 × 10⁹)(5 × 10⁻⁹)/(0.2)² = 44.9/0.04 = 1,120 V/m, directed radially away from the positive charge. The option 225 V/m divides by r instead of r²; 5,620 V/m divides by r³.",
+      "handbook": "Electromagnetics, electrostatics (electric field of a point charge)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "em-004",
+      "area": "em",
+      "topic": "Gauss's law",
+      "stem": "A closed surface encloses a total charge of 10 nC. The net electric flux through the surface is most nearly:",
+      "options": [
+        "89.9 V·m",
+        "113 V·m",
+        "1,130 V·m",
+        "14,200 V·m"
+      ],
+      "answer": 2,
+      "explanation": "Gauss's law: the net flux of E through any closed surface equals the enclosed charge divided by ε₀, regardless of the surface's shape or where the charge sits inside it: Φ_E = Q/ε₀ = 10 × 10⁻⁹/(8.854 × 10⁻¹²) = 1,130 V·m (N·m²/C). The option 89.9 divides by 4π, which belongs in Coulomb's constant, not in Gauss's law.",
+      "handbook": "Electromagnetics, electrostatics (Gauss's law)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "em-005",
+      "area": "em",
+      "topic": "Ampère's law",
+      "stem": "A long straight wire carries 10 A. The magnetic flux density at a point 5 cm from the wire's axis, in air, is most nearly:",
+      "options": [
+        "4 μT",
+        "40 μT",
+        "80 μT",
+        "400 μT"
+      ],
+      "answer": 1,
+      "explanation": "By Ampère's law, the field circles the wire with H = I/(2πr) = 10/(2π × 0.05) = 31.8 A/m, and B = μ₀H = (4π × 10⁻⁷)(10)/(2π × 0.05) = 40 μT. That is roughly the strength of the Earth's field. The option 80 μT drops the factor of 2; 4 μT and 400 μT misplace the decimal point.",
+      "handbook": "Electromagnetics, magnetostatics (Ampère's law, field of a long wire)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "em-006",
+      "area": "em",
+      "topic": "Faraday's law",
+      "stem": "The magnetic flux linking a 200-turn coil rises uniformly from zero to 2 mWb in 10 ms. The magnitude of the voltage induced in the coil is:",
+      "options": [
+        "0.2 V",
+        "4 V",
+        "40 V",
+        "400 V"
+      ],
+      "answer": 2,
+      "explanation": "Faraday's law: e = N dΦ/dt = 200 × (2 × 10⁻³ Wb)/(10 × 10⁻³ s) = 200 × 0.2 = 40 V, with a polarity (Lenz's law) that opposes the change in flux. The option 0.2 V is the rate of change of flux for a single turn; the turns multiply it.",
+      "handbook": "Electromagnetics, magnetostatics (Faraday's law of induction)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "em-007",
+      "area": "em",
+      "topic": "solenoid inductance",
+      "stem": "A 500-turn air-core solenoid is 10 cm long with a cross-sectional area of 1.0 cm². Its inductance is most nearly:",
+      "options": [
+        "0.628 μH",
+        "31.4 μH",
+        "314 μH",
+        "3,140 μH"
+      ],
+      "answer": 2,
+      "explanation": "L = μ₀N²A/l = (4π × 10⁻⁷)(500)²(1.0 × 10⁻⁴)/0.10 = 0.000314 H = 314 μH. Inductance grows with the square of the turns, because the turns both produce the flux and link it. The option 0.628 μH uses N instead of N²; the others misplace the area or length conversion by a factor of 10.",
+      "handbook": "Electromagnetics, magnetostatics (inductance of a solenoid)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "em-008",
+      "area": "em",
+      "topic": "skin depth",
+      "stem": "The skin depth of copper (σ = 5.8 × 10⁷ S/m, μ = μ₀) at 1 MHz is most nearly:",
+      "options": [
+        "6.61 μm",
+        "66.1 μm",
+        "209 μm",
+        "661 μm"
+      ],
+      "answer": 1,
+      "explanation": "δ = 1/√(πfμσ) = 1/√(π × 10⁶ × 4π × 10⁻⁷ × 5.8 × 10⁷) = 0.0000661 m = 66.1 μm. At high frequency the current crowds into a layer about one skin depth thick at the conductor's surface, so the AC resistance of a thick wire is far above its DC resistance. Skin depth falls with the square root of frequency: at 100 MHz it is 6.61 μm, at 10 kHz 661 μm.",
+      "handbook": "Electromagnetics, magnetostatics (skin effect)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "em-009",
+      "area": "em",
+      "topic": "Maxwell's equations",
+      "stem": "Which of Maxwell's equations expresses the fact that magnetic field lines always close on themselves, so that there are no isolated magnetic poles?",
+      "options": [
+        "∇ · B = 0",
+        "∇ · D = ρ",
+        "∇ × E = −∂B/∂t",
+        "∇ × H = J + ∂D/∂t"
+      ],
+      "answer": 0,
+      "explanation": "The divergence of B is zero everywhere: as much flux enters any closed surface as leaves it, so field lines have no beginning or end and a north pole never exists without a south pole. ∇ · D = ρ is Gauss's law, with electric field lines starting and ending on charges; ∇ × E = −∂B/∂t is Faraday's law; ∇ × H = J + ∂D/∂t is Ampère's law with Maxwell's displacement-current term.",
+      "handbook": "Electromagnetics, Maxwell's equations (differential form)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "em-010",
+      "area": "em",
+      "topic": "wavelength in a dielectric",
+      "stem": "A 300 MHz plane wave propagates in a lossless, non-magnetic dielectric with a relative permittivity of 4. Its wavelength in the dielectric is:",
+      "options": [
+        "0.25 m",
+        "0.5 m",
+        "1 m",
+        "2 m"
+      ],
+      "answer": 1,
+      "explanation": "In free space λ₀ = c/f = 3 × 10⁸/(300 × 10⁶) = 1 m. In the dielectric the phase velocity is c/√ε_r, so the wavelength shrinks by the same factor: λ = λ₀/√ε_r = 1/2 = 0.5 m, while the frequency stays the same. The option 0.25 m divides by ε_r instead of its square root; 2 m goes the wrong way.",
+      "handbook": "Electromagnetics, electrodynamics (plane waves in dielectrics)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "em-011",
+      "area": "em",
+      "topic": "characteristic impedance",
+      "stem": "A lossless transmission line has an inductance of 250 nH/m and a capacitance of 100 pF/m. Its characteristic impedance is:",
+      "options": [
+        "25 Ω",
+        "50 Ω",
+        "100 Ω",
+        "2,500 Ω"
+      ],
+      "answer": 1,
+      "explanation": "Z₀ = √(L/C) = √(250 × 10⁻⁹/100 × 10⁻¹²) = √2,500 = 50 Ω, the ratio of voltage to current for a wave traveling in one direction. The option 2,500 Ω is L/C without the square root. The same line's propagation velocity is 1/√(LC) = 2 × 10⁸ m/s.",
+      "handbook": "Electromagnetics, transmission lines (characteristic impedance)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "em-012",
+      "area": "em",
+      "topic": "reflection and VSWR",
+      "stem": "A 50 Ω transmission line is terminated in a 100 Ω resistive load. The voltage standing wave ratio on the line is:",
+      "options": [
+        "0.333",
+        "1.33",
+        "2",
+        "3"
+      ],
+      "answer": 2,
+      "explanation": "The reflection coefficient at the load is Γ = (Z_L − Z₀)/(Z_L + Z₀) = (100 − 50)/(100 + 50) = 0.333, and VSWR = (1 + |Γ|)/(1 − |Γ|) = 1.33/0.667 = 2. A matched load gives Γ = 0 and VSWR = 1; an open or short gives |Γ| = 1 and an infinite VSWR. The option 0.333 is the reflection coefficient itself.",
+      "handbook": "Electromagnetics, transmission lines (reflection coefficient, standing wave ratio)",
+      "difficulty": 2,
+      "status": "draft"
     }
   ]
 }
