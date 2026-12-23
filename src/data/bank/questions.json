@@ -1751,6 +1751,346 @@
       "handbook": "Signal Processing, discrete-time signals (periodicity)",
       "difficulty": 2,
       "status": "draft"
+    },
+    {
+      "id": "electronics-003",
+      "area": "electronics",
+      "topic": "semiconductor doping",
+      "stem": "Silicon is doped with a small amount of phosphorus, which has five valence electrons. The result is:",
+      "options": [
+        "n-type silicon, with electrons as the majority carriers",
+        "p-type silicon, with holes as the majority carriers",
+        "intrinsic silicon, with equal electron and hole concentrations",
+        "an insulator, because the extra electrons fill the valence band"
+      ],
+      "answer": 0,
+      "explanation": "A group V atom (phosphorus, arsenic, antimony) brings one more valence electron than silicon's four. The fifth electron is loosely bound and is donated to the conduction band, so the dopant is a donor and the material is n-type: electrons are the majority carriers, holes the minority. A group III atom such as boron does the opposite: it accepts an electron, leaves a hole, and makes p-type silicon.",
+      "handbook": "Electronics, solid-state fundamentals (donors and acceptors)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "electronics-004",
+      "area": "electronics",
+      "topic": "diode equation",
+      "stem": "A silicon diode at room temperature (thermal voltage 26 mV, ideality factor 1) is forward biased well above the thermal voltage. If its forward voltage is raised by 60 mV, its current increases by a factor of most nearly:",
+      "options": [
+        "2",
+        "2.31",
+        "10.1",
+        "100"
+      ],
+      "answer": 2,
+      "explanation": "In forward bias the diode equation reduces to I ≈ I_s e^(V/nV_T), so a change ΔV multiplies the current by e^(ΔV/V_T) = e^(60/26) = e^2.31 = 10.1. This is the familiar rule that the current rises tenfold for every 60 mV (2.3 V_T), or doubles for every 18 mV. The option 2.31 is the exponent itself; 2 is the doubling that takes only 18 mV.",
+      "handbook": "Electronics, discrete devices (diode equation, thermal voltage)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "electronics-005",
+      "area": "electronics",
+      "topic": "half-wave rectifier",
+      "stem": "An ideal diode half-wave rectifies a sinusoid of 10 V peak into a resistive load. The average (DC) value of the load voltage is most nearly:",
+      "options": [
+        "3.18 V",
+        "5 V",
+        "6.37 V",
+        "7.07 V"
+      ],
+      "answer": 0,
+      "explanation": "The load sees the positive half cycles only. Averaging a half sine over the full period gives V_avg = V_p/π = 10/3.14 = 3.18 V. A full-wave rectifier would give twice that, 2V_p/π = 6.37 V. The option 7.07 V is the rms of the unrectified sine, and 5 V is the rms of the half-wave output.",
+      "handbook": "Electronics, power electronics (rectifier average value)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "electronics-006",
+      "area": "electronics",
+      "topic": "BJT bias point",
+      "stem": "An npn transistor with β = 100 has a base current of 20 µA. Its collector is fed from a 12 V supply through a 3 kΩ resistor. Assuming the transistor is in the active region, V_CE is most nearly:",
+      "options": [
+        "2 V",
+        "6 V",
+        "11.9 V",
+        "12 V"
+      ],
+      "answer": 1,
+      "explanation": "I_C = βI_B = 100 × 20 µA = 2 mA. The collector resistor drops I_C R_C = 2 mA × 3 kΩ = 6 V, so V_CE = 12 − 6 = 6 V, comfortably above the 0.2 V saturation level, which confirms the active-region assumption. The option 11.9 V uses the base current instead of the collector current for the drop across R_C; 12 V would mean no collector current at all.",
+      "handbook": "Electronics, discrete devices (BJT DC analysis)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "electronics-007",
+      "area": "electronics",
+      "topic": "BJT operating regions",
+      "stem": "In a measured npn transistor circuit, the base-emitter junction is forward biased with a substantial base current, and V_CE is 0.15 V. The transistor is operating in the:",
+      "options": [
+        "active region",
+        "saturation region",
+        "cutoff region",
+        "breakdown region"
+      ],
+      "answer": 1,
+      "explanation": "With both junctions forward biased, V_CE collapses to about 0.1 to 0.3 V and the collector current is set by the external circuit, not by βI_B: that is saturation, the ON state of a transistor switch. In the active region V_CE is well above 0.3 V and I_C = βI_B; in cutoff there is no base current and no collector current.",
+      "handbook": "Electronics, discrete devices (BJT regions of operation)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "electronics-008",
+      "area": "electronics",
+      "topic": "MOSFET saturation current",
+      "stem": "An n-channel enhancement MOSFET has threshold voltage V_t = 1 V and conduction parameter K = 0.5 mA/V², with I_D = K(V_GS − V_t)² in saturation. With V_GS = 3 V and V_DS = 5 V, the drain current is most nearly:",
+      "options": [
+        "1 mA",
+        "2 mA",
+        "4 mA",
+        "4.5 mA"
+      ],
+      "answer": 1,
+      "explanation": "Check the region first: V_DS = 5 V exceeds V_GS − V_t = 2 V, so the device is in saturation. I_D = K(V_GS − V_t)² = 0.5 mA/V² × (3 − 1)² = 2 mA. The option 1 mA forgets to square the overdrive voltage; 4.5 mA forgets to subtract the threshold.",
+      "handbook": "Electronics, discrete devices (MOSFET saturation-region current)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "electronics-009",
+      "area": "electronics",
+      "topic": "MOSFET operating regions",
+      "stem": "An n-channel enhancement MOSFET has V_t = 1 V. It is biased with V_GS = 3 V and V_DS = 1 V. The device is operating in the:",
+      "options": [
+        "cutoff region",
+        "triode (ohmic) region",
+        "saturation region",
+        "breakdown region"
+      ],
+      "answer": 1,
+      "explanation": "The channel exists because V_GS = 3 V is above V_t. It pinches off only when V_DS ≥ V_GS − V_t = 2 V; here V_DS = 1 V is below that, so the device is in the triode (ohmic, linear) region, where it behaves like a voltage-controlled resistor. Raising V_DS past 2 V would move it into saturation, where I_D becomes nearly independent of V_DS.",
+      "handbook": "Electronics, discrete devices (MOSFET regions of operation)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "electronics-010",
+      "area": "electronics",
+      "topic": "small-signal model",
+      "stem": "A BJT is biased at a collector current of 2 mA at room temperature (V_T = 26 mV). Its small-signal transconductance g_m is most nearly:",
+      "options": [
+        "0.769 mS",
+        "2 mS",
+        "13 mS",
+        "76.9 mS"
+      ],
+      "answer": 3,
+      "explanation": "g_m = I_C/V_T = 2 mA/26 mV = 76.9 mS, and with β = 100 the input resistance is r_π = β/g_m = 1,300 Ω. The transconductance depends only on the bias current, not on the transistor type, which is why the bias point is chosen first. The option 13 mS is 1/g_m = 13 Ω misread as a conductance.",
+      "handbook": "Electronics, discrete devices (hybrid-π small-signal parameters)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "electronics-011",
+      "area": "electronics",
+      "topic": "common-emitter amplifier",
+      "stem": "A common-emitter amplifier has a 3 kΩ collector resistor and an un-bypassed 300 Ω emitter resistor. With r_e small compared with the emitter resistor, the voltage gain is most nearly:",
+      "options": [
+        "−100",
+        "−10",
+        "−1",
+        "10"
+      ],
+      "answer": 1,
+      "explanation": "With emitter degeneration the gain is A_v ≈ −R_C/(R_E + r_e) ≈ −R_C/R_E = −3,000/300 = −10: set by a resistor ratio and nearly independent of the transistor, at the cost of raw gain. The sign is negative because a common-emitter stage inverts. The option 10 forgets the inversion; −100 is roughly what bypassing R_E would give.",
+      "handbook": "Electronics, amplifiers (common-emitter gain with emitter degeneration)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "electronics-012",
+      "area": "electronics",
+      "topic": "gain-bandwidth product",
+      "stem": "An operational amplifier has a gain-bandwidth product of 1 MHz. Used as a non-inverting amplifier with a closed-loop gain of 20, its small-signal bandwidth is most nearly:",
+      "options": [
+        "2.5 kHz",
+        "50 kHz",
+        "500 kHz",
+        "1,000 kHz"
+      ],
+      "answer": 1,
+      "explanation": "For an op-amp with a single dominant pole, closed-loop gain times bandwidth is constant: BW = GBW/A_CL = 1 MHz/20 = 50 kHz. Halving the gain doubles the bandwidth. The option 1,000 kHz is the unity-gain bandwidth itself; 2.5 kHz divides by the gain twice.",
+      "handbook": "Electronics, amplifiers and op-amps (gain-bandwidth product)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "electronics-013",
+      "area": "electronics",
+      "topic": "non-inverting amplifier",
+      "stem": "An ideal op-amp is connected as a non-inverting amplifier with R_f = 90 kΩ from the output to the inverting input and R_1 = 10 kΩ from the inverting input to ground. With 0.20 V at the non-inverting input, the output is most nearly:",
+      "options": [
+        "−1.8 V",
+        "1.8 V",
+        "2 V",
+        "20 V"
+      ],
+      "answer": 2,
+      "explanation": "The non-inverting gain is 1 + R_f/R_1 = 1 + 9 = 10, so V_out = 10 × 0.20 = 2 V, in phase with the input. The option 1.8 V uses the inverting-amplifier magnitude R_f/R_1 = 9; −1.8 V is the inverting amplifier's output.",
+      "handbook": "Electronics, operational amplifiers (non-inverting configuration)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "electronics-014",
+      "area": "electronics",
+      "topic": "summing amplifier",
+      "stem": "An inverting summing amplifier has feedback resistor R_f = 10 kΩ. Input v₁ = 1.0 V is applied through 10 kΩ and input v₂ = 2.0 V through 20 kΩ. The output is most nearly:",
+      "options": [
+        "−3 V",
+        "−2 V",
+        "−1 V",
+        "2 V"
+      ],
+      "answer": 1,
+      "explanation": "The inverting input is a virtual ground, so the input currents add: v_out = −R_f(v₁/R₁ + v₂/R₂) = −10 kΩ × (1.0/10 kΩ + 2.0/20 kΩ) = −10 kΩ × (0.1 mA + 0.1 mA) = −2 V. Each input is weighted by R_f/R_i: unity for v₁ and one half for v₂. The option −3 V adds the voltages without the weights; 2 V forgets the inversion.",
+      "handbook": "Electronics, operational amplifiers (summing amplifier)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "electronics-015",
+      "area": "electronics",
+      "topic": "op-amp integrator",
+      "stem": "An inverting op-amp integrator has R = 10 kΩ and C = 0.1 µF, with the capacitor initially uncharged. A 1.0 V step is applied at t = 0. The output at t = 2 ms is most nearly:",
+      "options": [
+        "−2 V",
+        "−1 V",
+        "−0.2 V",
+        "2 V"
+      ],
+      "answer": 0,
+      "explanation": "v_out = −(1/RC) ∫ v_in dt. RC = 10 kΩ × 0.1 µF = 1 ms, so the output ramps at −1.0 V/1 ms = −1,000 V/s and reaches −1,000 × 0.002 = −2 V at t = 2 ms. The ramp continues until the op-amp's output saturates near its supply rail. The option −1 V halves the slope; 2 V forgets the inversion; −0.2 V treats the 2 ms as if RC were 10 ms.",
+      "handbook": "Electronics, operational amplifiers (integrator)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "electronics-016",
+      "area": "electronics",
+      "topic": "slew rate",
+      "stem": "An op-amp has a slew rate of 1 V/µs. The highest frequency at which it can produce an undistorted 10 V peak sine wave is most nearly:",
+      "options": [
+        "7.96 kHz",
+        "15.9 kHz",
+        "100 kHz",
+        "159 kHz"
+      ],
+      "answer": 1,
+      "explanation": "The steepest slope of V_p sin(ωt) is ωV_p, at the zero crossings. Setting ωV_p = SR gives f_max = SR/(2πV_p) = (10⁶ V/s)/(2π × 10 V) = 15.9 kHz; above it the output turns into a triangle wave. The option 100 kHz leaves out the 2π; 7.96 kHz uses the 20 V peak-to-peak value where the peak belongs.",
+      "handbook": "Electronics, operational amplifiers (slew-rate limiting)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "electronics-017",
+      "area": "electronics",
+      "topic": "common-mode rejection ratio",
+      "stem": "A differential amplifier has a differential gain of 1,000 and a common-mode gain of 0.01. Its common-mode rejection ratio is most nearly:",
+      "options": [
+        "50 dB",
+        "60 dB",
+        "80 dB",
+        "100 dB"
+      ],
+      "answer": 3,
+      "explanation": "CMRR = A_d/A_cm = 1,000/0.01 = 10⁵, or in decibels 20 log₁₀(10⁵) = 100 dB. A high CMRR means that a signal common to both inputs, such as mains hum picked up by both leads, is largely rejected. The option 60 dB is the differential gain alone; 50 dB uses the power form 10 log on a voltage ratio.",
+      "handbook": "Electronics, operational amplifiers (CMRR)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "electronics-018",
+      "area": "electronics",
+      "topic": "Wheatstone bridge",
+      "stem": "A Wheatstone bridge is excited by 10 V. Three arms are 1,000 Ω and the fourth, a strain gauge, is 1,010 Ω. The open-circuit output voltage between the two mid-points is most nearly:",
+      "options": [
+        "10 mV",
+        "24.9 mV",
+        "50 mV",
+        "100 mV"
+      ],
+      "answer": 1,
+      "explanation": "Each half of the bridge is a voltage divider. The reference side gives 10 × 1,000/2,000 = 5.000 V; the gauge side gives 10 × 1,010/2,010 = 5.025 V. The difference is 24.9 mV. For small changes the output is about V ΔR/(4R) = 10 × 10/4,000 = 25 mV, the usual linear approximation. The option 100 mV forgets the factor of 4; 50 mV uses 2 instead of 4.",
+      "handbook": "Electronics, instrumentation (Wheatstone bridge)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "electronics-019",
+      "area": "electronics",
+      "topic": "digital-to-analog conversion",
+      "stem": "An 8-bit digital-to-analog converter has a 5.00 V reference and output V_out = (code/256) × V_ref. For the input code 0x80 the output is most nearly:",
+      "options": [
+        "0.0195 V",
+        "1.25 V",
+        "2.5 V",
+        "5 V"
+      ],
+      "answer": 2,
+      "explanation": "0x80 = 128, the most significant bit alone, so V_out = 128/256 × 5.00 = 2.5 V: the MSB is worth half of full scale, and each lower bit half of the one above. One LSB is 5.00/256 = 19.5 mV. The option 0.0195 V is one LSB; 5 V would need the code 0xFF, and even that gives 255/256 of the reference.",
+      "handbook": "Electronics, instrumentation (DAC output and resolution)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "electronics-020",
+      "area": "electronics",
+      "topic": "buck converter",
+      "stem": "A buck (step-down) converter operating in continuous conduction has a 24 V input and a switching duty cycle of 0.40. Its output voltage is most nearly:",
+      "options": [
+        "9.6 V",
+        "14.4 V",
+        "40 V",
+        "60 V"
+      ],
+      "answer": 0,
+      "explanation": "In continuous conduction the buck converter's output is V_out = D V_in = 0.40 × 24 = 9.6 V, because the inductor's average voltage over a cycle must be zero: D(V_in − V_out) = (1 − D)V_out. The option 40 V is the boost converter's relation V_in/(1 − D); 14.4 V uses the off-time fraction.",
+      "handbook": "Electronics, power electronics (buck converter)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "electronics-021",
+      "area": "electronics",
+      "topic": "boost converter",
+      "stem": "A boost (step-up) converter operating in continuous conduction has a 12 V input and a duty cycle of 0.60. Its output voltage is most nearly:",
+      "options": [
+        "7.2 V",
+        "19.2 V",
+        "20 V",
+        "30 V"
+      ],
+      "answer": 3,
+      "explanation": "For the boost converter V_out = V_in/(1 − D) = 12/(1 − 0.60) = 30 V. During the on-time the inductor stores energy from the source; during the off-time it releases it in series with the source into the output, which is why the output exceeds the input. The option 7.2 V is the buck relation; 20 V divides by D instead of 1 − D.",
+      "handbook": "Electronics, power electronics (boost converter)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "electronics-022",
+      "area": "electronics",
+      "topic": "rectifier ripple",
+      "stem": "A full-wave rectifier fed from a 60 Hz supply charges a 1,000 µF filter capacitor that supplies a 100 mA load. The peak-to-peak ripple voltage is most nearly:",
+      "options": [
+        "0.265 V",
+        "0.417 V",
+        "0.833 V",
+        "1.67 V"
+      ],
+      "answer": 2,
+      "explanation": "Between charging peaks the capacitor supplies the load for about one ripple period, which for full-wave rectification is 1/(2f) = 8.33 ms. The voltage droops by ΔV = IΔt/C = I/(2fC) = 0.100/(2 × 60 × 10⁻³) = 0.833 V. The option 1.67 V is the half-wave result, where the capacitor must last a full period; 0.265 V puts a 2π where none belongs.",
+      "handbook": "Electronics, power electronics (capacitor-filter ripple)",
+      "difficulty": 2,
+      "status": "draft"
     }
   ]
 }
