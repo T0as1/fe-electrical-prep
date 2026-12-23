@@ -6,7 +6,12 @@
       "area": "math",
       "topic": "complex numbers",
       "stem": "The quotient (3 + j4) / (1 − j2) is most nearly:",
-      "options": ["−1 + j2", "1 − j2", "2.2 + j0.4", "−1 − j2"],
+      "options": [
+        "−1 + j2",
+        "1 − j2",
+        "2.2 + j0.4",
+        "−1 − j2"
+      ],
       "answer": 0,
       "explanation": "Multiply numerator and denominator by the conjugate of the denominator, (1 + j2). Numerator: (3 + j4)(1 + j2) = 3 + j6 + j4 + j²8 = 3 − 8 + j10 = −5 + j10. Denominator: 1² + 2² = 5. The quotient is −1 + j2.",
       "handbook": "Mathematics, complex numbers (conjugates and division)",
@@ -18,7 +23,12 @@
       "area": "math",
       "topic": "differential calculus",
       "stem": "The maximum value of f(x) = 6x − x² is most nearly:",
-      "options": ["6", "9", "12", "18"],
+      "options": [
+        "6",
+        "9",
+        "12",
+        "18"
+      ],
       "answer": 1,
       "explanation": "Set the derivative to zero: f′(x) = 6 − 2x = 0 gives x = 3. The second derivative f″(x) = −2 is negative, so x = 3 is a maximum. f(3) = 18 − 9 = 9.",
       "handbook": "Mathematics, differential calculus (critical points, second-derivative test)",
@@ -30,7 +40,12 @@
       "area": "prob",
       "topic": "probability without replacement",
       "stem": "A box holds 10 resistors, 3 of them defective. Two resistors are drawn at random without replacement. The probability that both are defective is most nearly:",
-      "options": ["0.067", "0.090", "0.100", "0.300"],
+      "options": [
+        "0.067",
+        "0.090",
+        "0.100",
+        "0.300"
+      ],
       "answer": 0,
       "explanation": "The first draw is defective with probability 3/10. Given that, 2 defective resistors remain among 9, so the second is defective with probability 2/9. P = (3/10)(2/9) = 6/90 = 0.067. The option 0.090 is the with-replacement answer, 0.3².",
       "handbook": "Probability and Statistics, conditional probability and the multiplication rule",
@@ -59,7 +74,12 @@
       "area": "econ",
       "topic": "time value of money",
       "stem": "The present worth of $1,000 received at the end of each year for 5 years, at 10% interest compounded annually, is most nearly:",
-      "options": ["$3,791", "$4,329", "$5,000", "$6,105"],
+      "options": [
+        "$3,791",
+        "$4,329",
+        "$5,000",
+        "$6,105"
+      ],
       "answer": 0,
       "explanation": "P = A (P/A, 10%, 5) = 1,000 × [1 − 1.1⁻⁵] / 0.10 = 1,000 × 3.7908 = $3,791. The option $6,105 is the future worth of the same series (F/A = 6.105), $5,000 ignores interest, and $4,329 uses 5% interest.",
       "handbook": "Engineering Economics, uniform series present worth factor and the interest tables",
@@ -71,7 +91,12 @@
       "area": "materials",
       "topic": "resistance and temperature",
       "stem": "A copper winding measures 10.0 Ω at 20 °C. With a temperature coefficient of resistance of 0.00393 per °C, its resistance at 70 °C is most nearly:",
-      "options": ["10.2 Ω", "12.0 Ω", "12.8 Ω", "13.9 Ω"],
+      "options": [
+        "10.2 Ω",
+        "12.0 Ω",
+        "12.8 Ω",
+        "13.9 Ω"
+      ],
       "answer": 1,
       "explanation": "R = R₀ [1 + α (T − T₀)] = 10.0 × [1 + 0.00393 × (70 − 20)] = 10.0 × 1.1965 = 11.97 Ω, most nearly 12.0 Ω.",
       "handbook": "Properties of Electrical Materials, resistivity and its temperature coefficient",
@@ -117,7 +142,12 @@
       "area": "software",
       "topic": "algorithm complexity",
       "stem": "The worst-case time complexity of binary search on a sorted array of n elements is:",
-      "options": ["O(1)", "O(log n)", "O(n)", "O(n log n)"],
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n log n)"
+      ],
       "answer": 1,
       "explanation": "Each comparison halves the range still to be searched, so at most ⌈log₂ n⌉ + 1 comparisons are needed. Linear search is O(n); sorting the array first would be O(n log n).",
       "handbook": "Software Engineering, algorithms and complexity (big-O notation)",
@@ -129,7 +159,12 @@
       "area": "linear",
       "topic": "first-order frequency response",
       "stem": "A first-order RC low-pass filter has R = 10 kΩ and C = 0.1 µF. Its cutoff (−3 dB) frequency is most nearly:",
-      "options": ["15.9 Hz", "159 Hz", "628 Hz", "1,000 Hz"],
+      "options": [
+        "15.9 Hz",
+        "159 Hz",
+        "628 Hz",
+        "1,000 Hz"
+      ],
       "answer": 1,
       "explanation": "The time constant is τ = RC = 10⁴ × 10⁻⁷ = 1 ms. The cutoff frequency is f_c = 1 / (2πτ) = 1 / (2π × 0.001) = 159 Hz. The option 1,000 Hz is 1/τ without the 2π.",
       "handbook": "Linear Systems, frequency response of first-order systems",
@@ -141,7 +176,12 @@
       "area": "signal",
       "topic": "sampling and aliasing",
       "stem": "A 7 kHz sine wave is sampled at 10 kHz and then reconstructed with an ideal low-pass filter. The reconstructed signal appears at a frequency of most nearly:",
-      "options": ["2 kHz", "3 kHz", "7 kHz", "17 kHz"],
+      "options": [
+        "2 kHz",
+        "3 kHz",
+        "7 kHz",
+        "17 kHz"
+      ],
       "answer": 1,
       "explanation": "Sampling below twice the signal frequency folds the signal to an alias at |f − f_s| = |7 − 10| = 3 kHz, which lies inside the reconstruction band of 0 to 5 kHz. Avoiding the alias needs f_s > 14 kHz.",
       "handbook": "Signal Processing, sampling theorem and aliasing",
@@ -153,7 +193,12 @@
       "area": "electronics",
       "topic": "operational amplifiers",
       "stem": "An inverting amplifier uses an ideal op-amp with input resistor R_in = 10 kΩ and feedback resistor R_f = 47 kΩ. With 0.50 V at the input, the output is most nearly:",
-      "options": ["−0.106 V", "−2.35 V", "+2.35 V", "−2.85 V"],
+      "options": [
+        "−0.106 V",
+        "−2.35 V",
+        "+2.35 V",
+        "−2.85 V"
+      ],
       "answer": 1,
       "explanation": "The inverting gain is −R_f / R_in = −47 / 10 = −4.7, so V_out = −4.7 × 0.50 = −2.35 V. The option −2.85 V uses the non-inverting gain magnitude (1 + 4.7); −0.106 V inverts the resistor ratio.",
       "handbook": "Electronics, operational amplifier configurations (inverting amplifier)",
@@ -165,7 +210,12 @@
       "area": "electronics",
       "topic": "zener voltage regulation",
       "stem": "A 5.1 V zener diode regulates a 12 V supply through a 330 Ω series resistor and feeds a 1 kΩ load. With the zener in regulation, the zener current is most nearly:",
-      "options": ["5.1 mA", "15.8 mA", "20.9 mA", "36.4 mA"],
+      "options": [
+        "5.1 mA",
+        "15.8 mA",
+        "20.9 mA",
+        "36.4 mA"
+      ],
       "answer": 1,
       "explanation": "Series-resistor current: (12 − 5.1) / 330 = 20.9 mA. Load current: 5.1 / 1,000 = 5.1 mA. The zener carries the difference: 20.9 − 5.1 = 15.8 mA. The option 20.9 mA forgets the load; 36.4 mA treats the supply as if the zener were absent.",
       "handbook": "Electronics, diode circuits (zener regulator)",
@@ -177,7 +227,12 @@
       "area": "power",
       "topic": "three-phase power",
       "stem": "A balanced three-phase load draws 30 kW at 0.8 power factor lagging from a 480 V (line-to-line) supply. The line current is most nearly:",
-      "options": ["36.1 A", "45.1 A", "62.5 A", "78.1 A"],
+      "options": [
+        "36.1 A",
+        "45.1 A",
+        "62.5 A",
+        "78.1 A"
+      ],
       "answer": 1,
       "explanation": "I_L = P / (√3 × V_L × pf) = 30,000 / (1.732 × 480 × 0.8) = 45.1 A. The option 36.1 A drops the power factor; 78.1 A treats the load as single-phase at 480 V.",
       "handbook": "Power Systems, three-phase power relations",
@@ -189,7 +244,12 @@
       "area": "power",
       "topic": "ideal transformer",
       "stem": "An ideal 2,400 V / 240 V single-phase transformer supplies 24 A to a load on the 240 V side. The primary current is most nearly:",
-      "options": ["0.24 A", "2.4 A", "24 A", "240 A"],
+      "options": [
+        "0.24 A",
+        "2.4 A",
+        "24 A",
+        "240 A"
+      ],
       "answer": 1,
       "explanation": "The turns ratio is a = 2,400 / 240 = 10, and current scales inversely: I_primary = I_secondary / a = 24 / 10 = 2.4 A. Power is conserved: 240 V × 24 A = 2,400 V × 2.4 A = 5.76 kVA.",
       "handbook": "Power Systems, ideal transformer relations",
@@ -201,7 +261,12 @@
       "area": "em",
       "topic": "capacitance",
       "stem": "A parallel-plate capacitor has plates of area 0.010 m² separated by 1.0 mm of a dielectric with relative permittivity 4. Its capacitance is most nearly:",
-      "options": ["35.4 pF", "88.5 pF", "354 pF", "1,416 pF"],
+      "options": [
+        "35.4 pF",
+        "88.5 pF",
+        "354 pF",
+        "1,416 pF"
+      ],
       "answer": 2,
       "explanation": "C = ε_r ε₀ A / d = 4 × 8.854 × 10⁻¹² × 0.010 / 0.001 = 3.54 × 10⁻¹⁰ F = 354 pF. The option 88.5 pF forgets ε_r; 35.4 pF uses a 1 cm gap.",
       "handbook": "Electromagnetics, electrostatics (parallel-plate capacitance)",
@@ -213,7 +278,12 @@
       "area": "controls",
       "topic": "second-order closed-loop response",
       "stem": "A unity-feedback system has the forward transfer function G(s) = K / [s(s + 4)]. The gain K that gives a closed-loop damping ratio of 0.5 is most nearly:",
-      "options": ["2", "4", "8", "16"],
+      "options": [
+        "2",
+        "4",
+        "8",
+        "16"
+      ],
       "answer": 3,
       "explanation": "The closed-loop characteristic equation is s² + 4s + K = 0. Matching s² + 2ζω_n s + ω_n²: 2ζω_n = 4 and ω_n² = K. With ζ = 0.5, ω_n = 4 rad/s, so K = 16.",
       "handbook": "Control Systems, second-order system parameters (damping ratio, natural frequency)",
@@ -225,7 +295,12 @@
       "area": "comms",
       "topic": "amplitude modulation",
       "stem": "A 10 V peak carrier is amplitude-modulated by a single 6 V peak tone. The modulation index is most nearly:",
-      "options": ["0.36", "0.60", "1.60", "1.67"],
+      "options": [
+        "0.36",
+        "0.60",
+        "1.60",
+        "1.67"
+      ],
       "answer": 1,
       "explanation": "m = A_m / A_c = 6 / 10 = 0.60. The total transmitted power is then P_c (1 + m² / 2) = 1.18 P_c. The option 1.67 inverts the ratio; 0.36 squares it.",
       "handbook": "Communications, amplitude modulation (modulation index, sideband power)",
@@ -237,7 +312,12 @@
       "area": "networks",
       "topic": "IPv4 subnetting",
       "stem": "The network address of the host 192.168.10.77 with a /26 subnet mask is:",
-      "options": ["192.168.10.0", "192.168.10.64", "192.168.10.77", "192.168.10.96"],
+      "options": [
+        "192.168.10.0",
+        "192.168.10.64",
+        "192.168.10.77",
+        "192.168.10.96"
+      ],
       "answer": 1,
       "explanation": "A /26 mask leaves 6 host bits, so subnets in the last octet step by 64: .0, .64, .128, .192. Host .77 falls in the block starting at .64. Its broadcast address is .127 and the usable host range is .65 to .126.",
       "handbook": "Computer Networks, IPv4 addressing and subnet masks",
@@ -249,10 +329,559 @@
       "area": "digital",
       "topic": "number representation",
       "stem": "The 8-bit two's-complement representation of −37 is:",
-      "options": ["0x25", "0xA5", "0xDA", "0xDB"],
+      "options": [
+        "0x25",
+        "0xA5",
+        "0xDA",
+        "0xDB"
+      ],
       "answer": 3,
       "explanation": "37 in binary is 0010 0101 (0x25). Invert every bit: 1101 1010 (0xDA, the ones' complement). Add 1: 1101 1011 = 0xDB. The option 0xA5 is sign-magnitude, with only the sign bit set.",
       "handbook": "Digital Systems, number systems (two's complement)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "circuits-003",
+      "area": "circuits",
+      "topic": "Kirchhoff's voltage law",
+      "stem": "A single loop contains a 24 V source and three resistors of 2 Ω, 4 Ω and 6 Ω in series. The voltage across the 4 Ω resistor is most nearly:",
+      "options": [
+        "4 V",
+        "8 V",
+        "12 V",
+        "16 V"
+      ],
+      "answer": 1,
+      "explanation": "KVL around the loop: 24 = I(2 + 4 + 6), so I = 24/12 = 2 A, the same in every element of a series loop. The 4 Ω resistor drops V = IR = 2 × 4 = 8 V. The three drops, 4 V, 8 V and 12 V, add back to 24 V. The option 16 V uses only the 2 Ω and 4 Ω in the divider and forgets the 6 Ω, a common slip.",
+      "handbook": "Circuit Analysis, Kirchhoff's laws and the voltage divider",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "circuits-004",
+      "area": "circuits",
+      "topic": "Kirchhoff's voltage law",
+      "stem": "A loop contains a 12 V source, a 5 V source connected so that it opposes the 12 V source, and resistors of 3 Ω and 4 Ω. The loop current is most nearly:",
+      "options": [
+        "1 A",
+        "1.71 A",
+        "2.43 A",
+        "3.43 A"
+      ],
+      "answer": 0,
+      "explanation": "Going around the loop, the two sources oppose, so the net driving voltage is 12 − 5 = 7 V across a total resistance of 3 + 4 = 7 Ω: I = 7/7 = 1 A. The option 2.43 A adds the sources instead of subtracting them; 1.71 A ignores the 5 V source.",
+      "handbook": "Circuit Analysis, Kirchhoff's voltage law",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "circuits-005",
+      "area": "circuits",
+      "topic": "Kirchhoff's current law",
+      "stem": "At a node, 4 A enters through one branch and 7 A enters through a second. A third branch carries 3 A away from the node. The current in the fourth branch is:",
+      "options": [
+        "3 A toward the node",
+        "8 A away from the node",
+        "8 A toward the node",
+        "14 A away from the node"
+      ],
+      "answer": 1,
+      "explanation": "KCL: the currents entering a node equal the currents leaving it. Entering: 4 + 7 = 11 A. Leaving so far: 3 A. The fourth branch must carry the remaining 11 − 3 = 8 A away from the node. The option 14 A adds all three currents as if they all entered.",
+      "handbook": "Circuit Analysis, Kirchhoff's current law",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "circuits-006",
+      "area": "circuits",
+      "topic": "current divider",
+      "stem": "A 6 A current source feeds two resistors in parallel, 3 Ω and 6 Ω. The current in the 6 Ω resistor is most nearly:",
+      "options": [
+        "1 A",
+        "2 A",
+        "3 A",
+        "4 A"
+      ],
+      "answer": 1,
+      "explanation": "In a current divider the current takes the path of least resistance in proportion: I₆ = I × R₃/(R₃ + R₆) = 6 × 3/(3 + 6) = 2 A, and the 3 Ω branch carries the other 4 A. Check: both branches see the same voltage, 2 × 6 = 4 × 3 = 12 V. The option 4 A applies the divider with the resistances swapped.",
+      "handbook": "Circuit Analysis, current divider",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "circuits-007",
+      "area": "circuits",
+      "topic": "series and parallel resistance",
+      "stem": "A 10 Ω resistor is in series with the parallel combination of 20 Ω and 30 Ω. The equivalent resistance is most nearly:",
+      "options": [
+        "12 Ω",
+        "22 Ω",
+        "35 Ω",
+        "60 Ω"
+      ],
+      "answer": 1,
+      "explanation": "Parallel first: 20 ∥ 30 = (20 × 30)/(20 + 30) = 12 Ω. Then the series 10 Ω adds: 10 + 12 = 22 Ω. The option 60 Ω adds all three in series; 35 Ω averages the parallel pair instead of combining it.",
+      "handbook": "Circuit Analysis, series and parallel equivalent circuits",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "circuits-008",
+      "area": "circuits",
+      "topic": "parallel resistance",
+      "stem": "Three resistors of 4 Ω, 6 Ω and 12 Ω are connected in parallel. The equivalent resistance is most nearly:",
+      "options": [
+        "2 Ω",
+        "2.4 Ω",
+        "4 Ω",
+        "22 Ω"
+      ],
+      "answer": 0,
+      "explanation": "1/R = 1/4 + 1/6 + 1/12 = 3/12 + 2/12 + 1/12 = 6/12 = 1/2, so R = 2 Ω. A parallel equivalent is always smaller than the smallest branch, which rules out 4 Ω and 22 Ω at a glance; 2.4 Ω leaves out the 12 Ω branch.",
+      "handbook": "Circuit Analysis, series and parallel equivalent circuits",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "circuits-009",
+      "area": "circuits",
+      "topic": "capacitors in series",
+      "stem": "A 6 µF capacitor and a 3 µF capacitor are connected in series. The equivalent capacitance is most nearly:",
+      "options": [
+        "2 µF",
+        "4.5 µF",
+        "9 µF",
+        "18 µF"
+      ],
+      "answer": 0,
+      "explanation": "Capacitors in series combine like resistors in parallel: C = (6 × 3)/(6 + 3) = 2 µF, smaller than either. The option 9 µF is the parallel combination; 4.5 µF is the average, and 18 µF the product.",
+      "handbook": "Circuit Analysis, series and parallel capacitors",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "circuits-010",
+      "area": "circuits",
+      "topic": "ladder network",
+      "stem": "Working back from the far end of a ladder: two 4 Ω resistors in series are in parallel with an 8 Ω resistor, and that combination is in series with another 8 Ω resistor to the source. The resistance seen by the source is most nearly:",
+      "options": [
+        "8 Ω",
+        "12 Ω",
+        "16 Ω",
+        "24 Ω"
+      ],
+      "answer": 1,
+      "explanation": "Start farthest from the source: 4 + 4 = 8 Ω. That 8 Ω in parallel with the 8 Ω gives 4 Ω. Add the series 8 Ω: 12 Ω. The option 24 Ω adds everything in series; 16 Ω forgets that the two 8 Ω paths are in parallel.",
+      "handbook": "Circuit Analysis, series and parallel equivalent circuits",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "circuits-011",
+      "area": "circuits",
+      "topic": "Norton equivalent",
+      "stem": "A 20 V source in series with 5 Ω feeds a pair of output terminals that are shunted by a 20 Ω resistor. The Norton current of the circuit seen at the terminals is most nearly:",
+      "options": [
+        "0.8 A",
+        "1 A",
+        "4 A",
+        "5 A"
+      ],
+      "answer": 2,
+      "explanation": "The Norton current is the short-circuit current at the terminals. With the terminals shorted, the 20 Ω shunt is bypassed and I_N = 20/5 = 4 A. The same answer comes from Thevenin: V_th = 20 × 20/25 = 16 V, R_th = 5 ∥ 20 = 4 Ω, I_N = V_th/R_th = 4 A. The option 0.8 A divides V_th by the shunt resistor instead of R_th.",
+      "handbook": "Circuit Analysis, Thevenin and Norton equivalents",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "circuits-012",
+      "area": "circuits",
+      "topic": "maximum power transfer",
+      "stem": "A source has a Thevenin equivalent of 16 V in series with 4 Ω. The maximum power it can deliver to a resistive load is most nearly:",
+      "options": [
+        "8 W",
+        "16 W",
+        "32 W",
+        "64 W"
+      ],
+      "answer": 1,
+      "explanation": "Maximum power transfer occurs when R_L = R_th = 4 Ω. The load then sees half the Thevenin voltage, 8 V, and P_max = V_th²/(4 R_th) = 16²/(4 × 4) = 16 W. The option 64 W is V²/R, forgetting that the source resistance drops half the voltage.",
+      "handbook": "Circuit Analysis, maximum power transfer",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "circuits-013",
+      "area": "circuits",
+      "topic": "Thevenin resistance",
+      "stem": "A 2 A current source is in parallel with a 10 Ω resistor; a 5 Ω resistor connects that pair to the output terminals. The Thevenin resistance seen at the terminals is most nearly:",
+      "options": [
+        "3.33 Ω",
+        "5 Ω",
+        "10 Ω",
+        "15 Ω"
+      ],
+      "answer": 3,
+      "explanation": "To find R_th, turn off the independent source: a current source becomes an open circuit. Looking in from the terminals, the 5 Ω is in series with the 10 Ω, so R_th = 15 Ω. (The Thevenin voltage is 2 A × 10 Ω = 20 V.) The option 3.33 Ω puts the resistors in parallel, which would be right only if the source were a voltage source turned into a short.",
+      "handbook": "Circuit Analysis, Thevenin equivalent with current sources",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "circuits-014",
+      "area": "circuits",
+      "topic": "Thevenin equivalent with a load",
+      "stem": "A circuit has a Thevenin equivalent of 16 V in series with 4 Ω. When a 12 Ω load is connected across its terminals, the load voltage is most nearly:",
+      "options": [
+        "4 V",
+        "12 V",
+        "16 V",
+        "20 V"
+      ],
+      "answer": 1,
+      "explanation": "The load forms a divider with R_th: V_L = V_th × R_L/(R_th + R_L) = 16 × 12/(4 + 12) = 12 V, with a load current of 1 A. The option 16 V is the open-circuit voltage, which the load never sees.",
+      "handbook": "Circuit Analysis, Thevenin equivalents and loading",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "circuits-015",
+      "area": "circuits",
+      "topic": "node-voltage analysis",
+      "stem": "A node is connected to a 12 V source through a 2 Ω resistor and to ground through a 6 Ω resistor. A 3 A current source also injects current into the node. The node voltage is most nearly:",
+      "options": [
+        "9 V",
+        "10.8 V",
+        "13.5 V",
+        "18 V"
+      ],
+      "answer": 2,
+      "explanation": "KCL at the node, currents leaving: (V − 12)/2 + V/6 − 3 = 0. Multiply by 6: 3V − 36 + V − 18 = 0, so 4V = 54 and V = 13.5 V. The option 9 V leaves out the current source; 18 V treats the 3 A as flowing through 6 Ω alone.",
+      "handbook": "Circuit Analysis, node-voltage method",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "circuits-016",
+      "area": "circuits",
+      "topic": "mesh-current analysis",
+      "stem": "Two meshes share a 4 Ω resistor. Mesh 1 contains a 10 V source and a 2 Ω resistor in addition to the shared resistor; mesh 2 contains a 6 Ω resistor and the shared resistor. The current in the 6 Ω resistor is most nearly:",
+      "options": [
+        "0.909 A",
+        "1 A",
+        "1.67 A",
+        "2.27 A"
+      ],
+      "answer": 0,
+      "explanation": "Mesh equations with both mesh currents clockwise: mesh 1, 10 = 2I₁ + 4(I₁ − I₂), so 6I₁ − 4I₂ = 10; mesh 2, 0 = 6I₂ + 4(I₂ − I₁), so −4I₁ + 10I₂ = 0, giving I₁ = 2.5I₂. Substituting: 15I₂ − 4I₂ = 10, I₂ = 0.909 A, and I₁ = 2.27 A. The 6 Ω resistor carries I₂ alone. The option 2.27 A is the mesh-1 current; 1.67 A puts the whole 10 V across the 6 Ω.",
+      "handbook": "Circuit Analysis, mesh-current method",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "circuits-017",
+      "area": "circuits",
+      "topic": "mesh-current analysis",
+      "stem": "Two meshes of a circuit share a 4 Ω resistor. With both mesh currents taken clockwise, mesh analysis gives I₁ = 2.27 A and I₂ = 0.909 A. The current in the shared 4 Ω resistor is most nearly:",
+      "options": [
+        "0.909 A",
+        "1.36 A",
+        "2.27 A",
+        "3.18 A"
+      ],
+      "answer": 1,
+      "explanation": "A shared element carries the difference of the two mesh currents when both circulate the same way: I = I₁ − I₂ = 2.27 − 0.909 = 1.36 A, flowing in the direction of the larger mesh current. The option 3.18 A adds them, which is correct only when the mesh currents are defined in opposite directions.",
+      "handbook": "Circuit Analysis, mesh-current method",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "circuits-018",
+      "area": "circuits",
+      "topic": "node-voltage analysis",
+      "stem": "A node connects to a +10 V source through 5 Ω, to a −5 V source through 10 Ω, and to ground through 10 Ω. The node voltage is most nearly:",
+      "options": [
+        "2.5 V",
+        "3.75 V",
+        "5 V",
+        "7.5 V"
+      ],
+      "answer": 1,
+      "explanation": "KCL, currents leaving the node: (V − 10)/5 + (V + 5)/10 + V/10 = 0. Multiply by 10: 2V − 20 + V + 5 + V = 0, so 4V = 15 and V = 3.75 V. The option 2.5 V is the average of the two sources with the ground branch ignored; 5 V forgets the negative sign of the −5 V source.",
+      "handbook": "Circuit Analysis, node-voltage method",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "circuits-019",
+      "area": "circuits",
+      "topic": "rms of a pulse train",
+      "stem": "A rectangular pulse train switches between 0 V and 10 V with a 25% duty cycle. Its rms value is most nearly:",
+      "options": [
+        "2.5 V",
+        "5 V",
+        "7.07 V",
+        "10 V"
+      ],
+      "answer": 1,
+      "explanation": "The square of the waveform is 100 V² for a quarter of each period and 0 for the rest, so the mean square is 100 × 0.25 = 25 V² and V_rms = √25 = 5 V. The average value is 10 × 0.25 = 2.5 V, which is not the rms. The option 7.07 V applies the sinusoid rule to a pulse.",
+      "handbook": "Circuit Analysis, waveform analysis (rms and average values)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "circuits-020",
+      "area": "circuits",
+      "topic": "rms of a sawtooth",
+      "stem": "A sawtooth voltage rises linearly from 0 V to 12 V and resets. Its rms value is most nearly:",
+      "options": [
+        "4 V",
+        "6 V",
+        "6.93 V",
+        "8.49 V"
+      ],
+      "answer": 2,
+      "explanation": "For a waveform that ramps linearly from 0 to V_p, the mean square is V_p²/3, so V_rms = V_p/√3 = 12/1.732 = 6.93 V. The average is V_p/2 = 6 V. The option 8.49 V uses the sinusoid factor √2; 4 V divides by 3 instead of √3.",
+      "handbook": "Circuit Analysis, waveform analysis (rms of triangular waves)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "circuits-021",
+      "area": "circuits",
+      "topic": "frequency and period",
+      "stem": "The voltage v(t) = 50 cos(314t + 30°) V has a period of most nearly:",
+      "options": [
+        "3.18 ms",
+        "10 ms",
+        "20 ms",
+        "50 ms"
+      ],
+      "answer": 2,
+      "explanation": "The angular frequency is ω = 314 rad/s, so f = ω/2π = 50 Hz and T = 1/f = 2π/314 = 0.02 s = 20 ms. The option 3.18 ms is 1/ω with the 2π left out; 50 ms confuses the amplitude with a period.",
+      "handbook": "Circuit Analysis, waveform analysis (frequency, period, angular frequency)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "circuits-022",
+      "area": "circuits",
+      "topic": "phase difference",
+      "stem": "In a circuit, v(t) = 10 cos(ωt + 40°) V and i(t) = 2 cos(ωt − 20°) A. The current:",
+      "options": [
+        "leads the voltage by 20°",
+        "lags the voltage by 20°",
+        "leads the voltage by 60°",
+        "lags the voltage by 60°"
+      ],
+      "answer": 3,
+      "explanation": "Compare the phase angles of the two cosines: the current's angle, −20°, is 60° behind the voltage's +40°, so the current lags by 40° − (−20°) = 60°. A lagging current means an inductive circuit. The 20° options compare one angle to zero instead of to the other waveform.",
+      "handbook": "Circuit Analysis, waveform analysis (phase angle)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "circuits-023",
+      "area": "circuits",
+      "topic": "wavelength",
+      "stem": "The wavelength in free space of a 100 MHz signal is most nearly:",
+      "options": [
+        "0.333 m",
+        "1.5 m",
+        "3 m",
+        "30 m"
+      ],
+      "answer": 2,
+      "explanation": "λ = c/f = (3 × 10⁸ m/s)/(100 × 10⁶ Hz) = 3 m. The option 30 m belongs to 10 MHz, and 0.333 m to 900 MHz; 1.5 m is a half wavelength.",
+      "handbook": "Circuit Analysis, waveform analysis (wavelength)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "circuits-024",
+      "area": "circuits",
+      "topic": "rms with a DC offset",
+      "stem": "The voltage v(t) = 3 + 4 cos ωt V has an rms value of most nearly:",
+      "options": [
+        "2.83 V",
+        "4.12 V",
+        "5 V",
+        "7 V"
+      ],
+      "answer": 1,
+      "explanation": "The rms of a DC level plus a sinusoid adds their mean squares: V_rms² = 3² + 4²/2 = 9 + 8 = 17, so V_rms = 4.12 V. The option 5 V treats the peak 4 V as if it were already rms (√(9 + 16)); 2.83 V is the AC part alone; 7 V adds the peaks.",
+      "handbook": "Circuit Analysis, waveform analysis (rms of composite waveforms)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "circuits-025",
+      "area": "circuits",
+      "topic": "phasor addition",
+      "stem": "The sum of the phasors 3 + j4 and 5 ∠−90° is most nearly:",
+      "options": [
+        "3.16 ∠−18.4°",
+        "3.16 ∠18.4°",
+        "9.49 ∠71.6°",
+        "10 ∠−36.9°"
+      ],
+      "answer": 0,
+      "explanation": "Convert to rectangular and add: 5 ∠−90° = 0 − j5, so the sum is 3 + j4 − j5 = 3 − j1. In polar form that is √(3² + 1²) = 3.16 at an angle of atan(−1/3) = −18.4°. The option 9.49 ∠71.6° adds 5 ∠+90° instead; magnitudes of phasors never add directly unless they are in phase.",
+      "handbook": "Circuit Analysis, phasors (rectangular and polar forms)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "circuits-026",
+      "area": "circuits",
+      "topic": "phasor to time domain",
+      "stem": "A current phasor is I = 2 ∠−45° A (rms) in a circuit operating at ω = 377 rad/s. The time-domain current is:",
+      "options": [
+        "i(t) = 2 cos(377t − 45°) A",
+        "i(t) = 2.83 cos(377t − 45°) A",
+        "i(t) = 2.83 cos(377t + 45°) A",
+        "i(t) = 2 cos(45t − 377°) A"
+      ],
+      "answer": 1,
+      "explanation": "An rms phasor of 2 A corresponds to a peak of 2√2 = 2.83 A, and the phasor angle becomes the phase of the cosine: i(t) = 2.83 cos(377t − 45°) A. The option with amplitude 2 forgets the rms-to-peak conversion; the +45° option flips the sign of the phase.",
+      "handbook": "Circuit Analysis, phasors (rms and peak, time-domain conversion)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "circuits-027",
+      "area": "circuits",
+      "topic": "phasor division",
+      "stem": "A voltage V = 100 ∠0° V is applied to an impedance Z = 25 ∠60° Ω. The current phasor is most nearly:",
+      "options": [
+        "4 ∠−60° A",
+        "4 ∠60° A",
+        "2,500 ∠60° A",
+        "0.25 ∠−60° A"
+      ],
+      "answer": 0,
+      "explanation": "I = V/Z: divide the magnitudes and subtract the angles, 100/25 = 4 A at 0° − 60° = −60°, so I = 4 ∠−60° A. The current lags the voltage, as it must for an impedance with a positive (inductive) angle. The option 4 ∠60° adds the angles, which is multiplication; 2,500 ∠60° multiplies the magnitudes.",
+      "handbook": "Circuit Analysis, phasors and impedance (Ohm's law for phasors)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "circuits-028",
+      "area": "circuits",
+      "topic": "capacitive reactance",
+      "stem": "The reactance of a 10 µF capacitor at 60 Hz is most nearly:",
+      "options": [
+        "26.5 Ω",
+        "265 Ω",
+        "377 Ω",
+        "3,770 Ω"
+      ],
+      "answer": 1,
+      "explanation": "X_C = 1/(2πfC) = 1/(2π × 60 × 10 × 10⁻⁶) = 265 Ω, and the impedance is −j265 Ω. The option 377 Ω is ω itself, and 3,770 Ω is ω × 10, the formula turned upside down; 26.5 Ω belongs to 100 µF.",
+      "handbook": "Circuit Analysis, impedance of capacitors",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "circuits-029",
+      "area": "circuits",
+      "topic": "series RLC impedance",
+      "stem": "A series circuit has R = 50 Ω, L = 0.1 H and C = 20 µF and operates at ω = 1,000 rad/s. Its impedance is most nearly:",
+      "options": [
+        "70.7 ∠45° Ω",
+        "100 ∠0° Ω",
+        "158 ∠71.6° Ω",
+        "70.7 ∠−45° Ω"
+      ],
+      "answer": 0,
+      "explanation": "X_L = ωL = 1,000 × 0.1 = 100 Ω and X_C = 1/(ωC) = 1/(1,000 × 20 × 10⁻⁶) = 50 Ω. Z = R + j(X_L − X_C) = 50 + j(100 − 50) = 50 + j50 Ω = 70.7 ∠45° Ω; the net reactance is inductive. The option 158 ∠71.6° Ω adds the reactances instead of subtracting; 100 ∠0° Ω adds resistance and reactance arithmetically.",
+      "handbook": "Circuit Analysis, impedance of series RLC circuits",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "circuits-030",
+      "area": "circuits",
+      "topic": "resonance",
+      "stem": "A series circuit has L = 2 mH and C = 5 nF. Its resonant frequency is most nearly:",
+      "options": [
+        "5,033 Hz",
+        "50,330 Hz",
+        "316,200 Hz",
+        "503,300 Hz"
+      ],
+      "answer": 1,
+      "explanation": "At resonance X_L = X_C, which gives ω₀ = 1/√(LC) = 1/√(2 × 10⁻³ × 5 × 10⁻⁹) = 1/√(10⁻¹¹) = 316,200 rad/s, so f₀ = ω₀/2π = 50,330 Hz. The option 316,200 is ω₀ reported as if it were in hertz.",
+      "handbook": "Circuit Analysis, resonance in series RLC circuits",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "circuits-031",
+      "area": "circuits",
+      "topic": "bandwidth and quality factor",
+      "stem": "A series RLC circuit has R = 10 Ω, L = 1 mH and C = 1 µF. Its half-power bandwidth is most nearly:",
+      "options": [
+        "1,592 rad/s",
+        "10,000 rad/s",
+        "31,620 rad/s",
+        "62,830 rad/s"
+      ],
+      "answer": 1,
+      "explanation": "For a series RLC circuit the bandwidth is BW = R/L = 10/(1 × 10⁻³) = 10,000 rad/s, or 1,592 Hz. The resonant frequency is ω₀ = 1/√(LC) = 31,620 rad/s and the quality factor Q = ω₀L/R = 3.16, so BW = ω₀/Q checks. The option 31,620 rad/s is ω₀ itself; 1,592 is the bandwidth in hertz, not rad/s.",
+      "handbook": "Circuit Analysis, resonance (bandwidth and quality factor)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "circuits-032",
+      "area": "circuits",
+      "topic": "complex power",
+      "stem": "A load draws 5 A rms at 100 V rms with a power factor of 0.8 lagging. The reactive power absorbed by the load is most nearly:",
+      "options": [
+        "300 var",
+        "400 var",
+        "500 var",
+        "600 var"
+      ],
+      "answer": 0,
+      "explanation": "Apparent power S = VI = 100 × 5 = 500 VA. Real power P = S × pf = 400 W. Reactive power Q = S × sin(arccos 0.8) = 500 × 0.6 = 300 var, positive because the load is lagging (inductive). Check: √(400² + 300²) = 500. The option 400 is the real power.",
+      "handbook": "Circuit Analysis, AC power (real, reactive and apparent power)",
+      "difficulty": 1,
+      "status": "draft"
+    },
+    {
+      "id": "circuits-033",
+      "area": "circuits",
+      "topic": "power factor correction",
+      "stem": "A 1 kW load operates at 0.6 power factor lagging. The reactive power a capacitor must supply to raise the power factor to 0.9 lagging is most nearly:",
+      "options": [
+        "0.484 kvar",
+        "0.849 kvar",
+        "1.33 kvar",
+        "1.82 kvar"
+      ],
+      "answer": 1,
+      "explanation": "At 0.6 pf the load's reactive power is Q₁ = P tan(arccos 0.6) = 1,000 × 1.333 = 1,330 var. At 0.9 pf it must be Q₂ = 1,000 × tan(arccos 0.9) = 1,000 × 0.484 = 484 var. The capacitor supplies the difference, 1,330 − 484 = 849 var ≈ 0.849 kvar. Real power is unchanged by the correction. The option 1.33 kvar would correct to unity power factor.",
+      "handbook": "Circuit Analysis, AC power (power factor correction)",
+      "difficulty": 2,
+      "status": "draft"
+    },
+    {
+      "id": "circuits-034",
+      "area": "circuits",
+      "topic": "average power in a resistor",
+      "stem": "A sinusoidal voltage with a peak value of 20 V is applied across a 10 Ω resistor. The average power dissipated is most nearly:",
+      "options": [
+        "10 W",
+        "20 W",
+        "28.3 W",
+        "40 W"
+      ],
+      "answer": 1,
+      "explanation": "Use the rms value: V_rms = 20/√2 = 14.1 V, so P = V_rms²/R = 200/10 = 20 W, or directly P = V_p²/(2R). The option 40 W uses the peak voltage as if it were rms; 10 W divides by 4 instead of 2.",
+      "handbook": "Circuit Analysis, AC power (average power with sinusoidal excitation)",
       "difficulty": 1,
       "status": "draft"
     }
